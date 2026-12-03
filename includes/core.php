@@ -645,7 +645,7 @@ function parse_path( $path, $home_path, $prefix, $qr_prefix, $wallet_prefix = ''
  * Targets, time windows and rules
  * ------------------------------------------------------------------------ */
 
-/** Post meta with the remembered permalink of a link target, see post_permalink(). */
+/** Post meta with the remembered permalink of a link target, see target_permalink(). */
 const PERMALINK_META = '_clean_short_links_permalink';
 
 /**
@@ -657,7 +657,7 @@ const PERMALINK_META = '_clean_short_links_permalink';
  * @param \WP_Post $post Post.
  * @return string
  */
-function post_permalink( \WP_Post $post ) {
+function target_permalink( \WP_Post $post ) {
 	if ( post_type_exists( $post->post_type ) ) {
 		$url = (string) get_permalink( $post );
 		if ( '' !== $url && get_post_meta( $post->ID, PERMALINK_META, true ) !== $url ) {

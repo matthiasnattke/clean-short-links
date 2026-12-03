@@ -853,7 +853,7 @@ function save_link( array $data ) {
 	}
 	$target_post = target_post_id( $target ) ? get_post( target_post_id( $target ) ) : null;
 	if ( $target_post && 'publish' === $target_post->post_status ) {
-		post_permalink( $target_post ); // Remember it while the post type is known.
+		target_permalink( $target_post ); // Remember it while the post type is known.
 	}
 
 	// Short addresses: the old main address becomes an alias or is retired.
@@ -1310,7 +1310,7 @@ function target_url( $target, $depth = 0 ) {
 		if ( ! $post || 'publish' !== $post->post_status ) {
 			return null;
 		}
-		$url = post_permalink( $post );
+		$url = target_permalink( $post );
 		return $url ? $url : null;
 	}
 	return '' !== $target ? $target : null;
@@ -1325,7 +1325,7 @@ add_action(
 		if ( wp_is_post_revision( $post_id ) || 'publish' !== $post->post_status || ! links_for_post( (int) $post_id ) ) {
 			return;
 		}
-		post_permalink( $post );
+		target_permalink( $post );
 	},
 	20,
 	2

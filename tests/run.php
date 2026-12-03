@@ -1409,16 +1409,16 @@ test( 'permalink is remembered and used where the post type is unknown', functio
 	$post->post_type = 'podcast';
 
 	$GLOBALS['csl_types'] = array( 'post', 'page' ); // Short domain: no podcast plugin.
-	same( 'https://example.org/?p=5749', post_permalink( $post ), 'nothing remembered yet' );
+	same( 'https://example.org/?p=5749', target_permalink( $post ), 'nothing remembered yet' );
 
 	$GLOBALS['csl_types'] = array( 'post', 'page', 'podcast' ); // The link's own site.
-	same( 'https://example.org/2013/09/20/folge-5749/', post_permalink( $post ), 'own site' );
+	same( 'https://example.org/2013/09/20/folge-5749/', target_permalink( $post ), 'own site' );
 	same( 1, $GLOBALS['csl_meta_writes'], 'remembered once' );
-	post_permalink( $post );
+	target_permalink( $post );
 	same( 1, $GLOBALS['csl_meta_writes'], 'not written again while unchanged' );
 
 	$GLOBALS['csl_types'] = array( 'post', 'page' );
-	same( 'https://example.org/2013/09/20/folge-5749/', post_permalink( $post ), 'short domain uses the remembered permalink' );
+	same( 'https://example.org/2013/09/20/folge-5749/', target_permalink( $post ), 'short domain uses the remembered permalink' );
 } );
 
 $fail = $GLOBALS['fail'];
