@@ -34,6 +34,7 @@ const OS_KEYS = array( 'ios', 'android', 'windows', 'macos', 'linux' );
 add_action(
 	'init',
 	function () {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The translations ship with the plugin (languages/); WordPress only loads them on its own for plugins from WordPress.org.
 		load_plugin_textdomain( 'clean-short-links', false, dirname( plugin_basename( CLEAN_SHORT_LINKS_FILE ) ) . '/languages' );
 	}
 );
