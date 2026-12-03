@@ -155,7 +155,7 @@ msgstr ""
 msgid "Short link"
 msgstr ""
 
-#: includes/admin.php:102 includes/admin.php:487 includes/admin.php:1828 includes/admin.php:1893 includes/store.php:1337
+#: includes/admin.php:102 includes/admin.php:487 includes/admin.php:1828 includes/admin.php:1893 includes/store.php:1357
 msgid "Home page"
 msgstr ""
 
@@ -861,7 +861,7 @@ msgstr ""
 msgid "Export all invitations as CSV"
 msgstr ""
 
-#: includes/admin.php:1111 includes/rest.php:275 includes/rest.php:304 includes/store.php:786
+#: includes/admin.php:1111 includes/rest.php:275 includes/rest.php:304 includes/store.php:787
 msgid "This short link no longer exists."
 msgstr ""
 
@@ -1670,16 +1670,16 @@ msgstr ""
 msgid "Answers with %1$d instead of %2$d – maybe a cache or another plugin is in the way."
 msgstr ""
 
-#: includes/core.php:759
+#: includes/core.php:783
 msgid "Newsletter"
 msgstr ""
 
 #. translators: E-mail share option
-#: includes/core.php:760 includes/social.php:145
+#: includes/core.php:784 includes/social.php:145
 msgid "E-mail"
 msgstr ""
 
-#: includes/core.php:761
+#: includes/core.php:785
 msgid "Print"
 msgstr ""
 
@@ -1955,7 +1955,7 @@ msgstr ""
 msgid "Saved together with the content, or right away with the button."
 msgstr ""
 
-#: includes/rest.php:379 includes/store.php:850
+#: includes/rest.php:379 includes/store.php:851
 msgid "The short link could not be saved."
 msgstr ""
 
@@ -1981,63 +1981,63 @@ msgstr[1] ""
 msgid "Visits per day"
 msgstr ""
 
-#: includes/store.php:722
+#: includes/store.php:723
 msgid "Use letters, digits and dashes only."
 msgstr ""
 
-#: includes/store.php:731
+#: includes/store.php:732
 msgid "This is the address of the link-in-bio page."
 msgstr ""
 
-#: includes/store.php:740
+#: includes/store.php:741
 msgid "This short address was used before and is retired."
 msgstr ""
 
-#: includes/store.php:740 includes/store.php:794
+#: includes/store.php:741 includes/store.php:795
 msgid "This short address is already taken."
 msgstr ""
 
-#: includes/store.php:759
+#: includes/store.php:760
 msgid "a reserved word"
 msgstr ""
 
 #. translators: %s: title of the page or post
-#: includes/store.php:764 includes/store.php:769
+#: includes/store.php:765 includes/store.php:770
 #, php-format
 msgid "“%s”"
 msgstr ""
 
-#: includes/store.php:791
+#: includes/store.php:792
 msgid "The short address is not valid."
 msgstr ""
 
-#: includes/store.php:800
+#: includes/store.php:801
 msgid "The QR short address is already taken."
 msgstr ""
 
-#: includes/store.php:804
+#: includes/store.php:805
 msgid "Please choose a target – a post, a page or a URL."
 msgstr ""
 
-#: includes/store.php:807
+#: includes/store.php:808
 msgid "A short link cannot lead to itself."
 msgstr ""
 
-#: includes/store.php:1343
+#: includes/store.php:1363
 msgid "(deleted short link)"
 msgstr ""
 
 #. translators: 1: title of the short link, 2: its short address
-#: includes/store.php:1347
+#: includes/store.php:1367
 #, php-format
 msgid "Short link %1$s (/%2$s)"
 msgstr ""
 
-#: includes/store.php:1353
+#: includes/store.php:1373
 msgid "(deleted content)"
 msgstr ""
 
-#: includes/store.php:1356
+#: includes/store.php:1376
 msgid "(no title)"
 msgstr ""
 
@@ -2128,12 +2128,12 @@ msgstr ""
 msgid "A new Wallet card could not be issued: the short link or location does not exist or Wallet cards are not available."
 msgstr ""
 
-#: includes/wallet.php:544
+#: includes/wallet.php:557
 msgid "Next"
 msgstr ""
 
 #. translators: %s: title of the short link
-#: includes/wallet.php:896
+#: includes/wallet.php:934
 #, php-format
 msgid "Short link: %s"
 msgstr ""

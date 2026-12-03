@@ -478,9 +478,22 @@ function maybe_wallet_first( array $link, string $kind, string $slug, int $sourc
 			'back_url'       => $back,
 			'continue_url'   => $url,
 			'continue_label' => '' !== (string) ( $link['title'] ?? '' ) ? (string) $link['title'] : (string) ( $link['slug'] ?? '' ),
+			// The card's English title, if one was typed (Clean Mobile Connect API 5).
+			'continue_label_en' => wallet_card_title_en( $card ),
 		)
 	);
 	exit;
+}
+
+/**
+ * English title typed into a card, '' when there is none.
+ *
+ * @param array|null $card Card of Clean Mobile Connect.
+ * @return string
+ */
+function wallet_card_title_en( ?array $card ): string {
+	$title = $card['data']['en']['title'] ?? '';
+	return is_string( $title ) ? trim( $title ) : '';
 }
 
 /**
@@ -507,7 +520,7 @@ function handle_found( array $found, $source, $slug, $fast = false, ?string $req
  * @param array  $link  Link.
  * @param string $place Location key, '' for the link itself.
  * @param array  $ctx   image (featured image of the target), tz (DateTimeZone), places (key => name),
- *                      next (title, when: the next calendar event, formatted).
+ *                      next (title, when, when_en: the next calendar event, formatted in the site's and in English).
  * @return array Only keys that have a value.
  */
 function wallet_auto_data( array $link, string $place, array $ctx ): array {
@@ -543,6 +556,15 @@ function wallet_auto_data( array $link, string $place, array $ctx ): array {
 			array(
 				'label' => __( 'Next', 'clean-short-links' ),
 				'value' => (string) $next['title'] . ' – ' . (string) ( $next['when'] ?? '' ),
+			),
+		);
+		// English version for iPhones set to English (Clean Mobile Connect API 5; older versions ignore it).
+		$out['en'] = array(
+			'fields' => array(
+				1 => array(
+					'label' => 'Next event',
+					'value' => (string) $next['title'] . ' – ' . (string) ( $next['when_en'] ?? ( $next['when'] ?? '' ) ),
+				),
 			),
 		);
 	}
@@ -661,8 +683,10 @@ function wallet_auto_context( array $link, array $urls, int $image_id ): array {
 	$next = wallet_next_event( (array) ( $link['rules'] ?? array() ), new \DateTimeImmutable( 'now', $tz ) );
 	if ( $next ) {
 		$ctx['next'] = array(
-			'title' => $next['title'],
-			'when'  => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next['ts'], $tz ),
+			'title'   => $next['title'],
+			'when'    => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next['ts'], $tz ),
+			// PHP's own month names are English, whatever the site language.
+			'when_en' => ( new \DateTimeImmutable( '@' . (int) $next['ts'] ) )->setTimezone( $tz )->format( 'M j, Y, g:i A' ),
 		);
 	}
 	return $ctx;
@@ -687,6 +711,9 @@ function wallet_live_data( array $data, array $link, string $place, array $urls,
 	$live = wallet_auto_data( $link, $place, wallet_auto_context( $link, $urls, $image_id ) );
 	$live['qr']   = $link_url . '?w';
 	$live['link'] = $link_url;
+	$live_en      = (array) ( $live['en'] ?? array() );
+	unset( $live['en'] );
+	$auto_fields = wallet_fields_empty( $data['fields'] ?? null );
 	foreach ( $live as $key => $value ) {
 		if ( 'colors' === $key && ! empty( $data['colors'] ) && is_array( $data['colors'] ) ) {
 			foreach ( $value as $sub => $color ) {
@@ -697,6 +724,17 @@ function wallet_live_data( array $data, array $link, string $place, array $urls,
 		} elseif ( 'fields' === $key ? wallet_fields_empty( $data['fields'] ?? null ) : empty( $data[ $key ] ) ) {
 			$data[ $key ] = $value;
 		}
+	}
+	// English versions of the automatic fields, only where the German fields are automatic too and no English text was typed.
+	if ( $auto_fields && ! empty( $live_en['fields'] ) ) {
+		$en = is_array( $data['en'] ?? null ) ? $data['en'] : array();
+		foreach ( $live_en['fields'] as $slot => $pair ) {
+			$own = is_array( $en['fields'][ $slot ] ?? null ) ? $en['fields'][ $slot ] : array();
+			if ( '' === trim( (string) ( $own['label'] ?? '' ) ) && '' === trim( (string) ( $own['value'] ?? '' ) ) ) {
+				$en['fields'][ $slot ] = $pair;
+			}
+		}
+		$data['en'] = $en;
 	}
 	return $data;
 }

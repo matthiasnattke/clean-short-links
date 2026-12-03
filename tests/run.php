@@ -873,6 +873,9 @@ test( 'automatic card data comes from the link', function () {
 	same( ( new \DateTimeImmutable( '@1790000000' ) )->setTimezone( $tz )->format( \DATE_ATOM ), $d['date'] );
 	same( ( new \DateTimeImmutable( '@1790090000' ) )->setTimezone( $tz )->format( \DATE_ATOM ), $d['expires'] );
 	same( array( array( 'label' => 'Next', 'value' => 'Konzert – 24.12.2026 19:00' ) ), $d['fields'] );
+	same( array( 'fields' => array( 1 => array( 'label' => 'Next event', 'value' => 'Konzert – 24.12.2026 19:00' ) ) ), $d['en'], 'English falls back to the site date' );
+	$ctx['next']['when_en'] = 'Dec 24, 2026, 7:00 PM';
+	same( 'Konzert – Dec 24, 2026, 7:00 PM', wallet_auto_data( $link, '', $ctx )['en']['fields'][1]['value'] );
 	same( array( 'bg' => '#ffffff', 'fg' => '#112233', 'label' => '#112233' ), $d['colors'] );
 	same( 9, $d['logo'] );
 	// Without social image the featured image of the target is used; transparent code: white background.
@@ -887,6 +890,26 @@ test( 'automatic card data comes from the link', function () {
 	same( '#ffffff', $d['colors']['bg'] );
 	$d = wallet_auto_data( array( 'title' => '', 'slug' => 'x', 'meta' => array() ), '', array() );
 	same( array( 'title' => 'x' ), $d );
+} );
+
+test( 'English versions of the automatic fields and the continue label', function () {
+	$rules = array( array( 'source' => 'ical', 'label' => 'Konzert', 'from' => '2099-12-24 19:00', 'to' => '2099-12-24 21:00', 'days' => array(), 'time_from' => '', 'time_to' => '' ) );
+	$link  = array( 'id' => 3, 'title' => 'Fest', 'slug' => 'fest', 'meta' => array(), 'rules' => $rules );
+	$urls  = array( 'link' => 'https://e.test/s/fest' );
+	$auto  = wallet_live_data( array(), $link, '', $urls, 0 );
+	same( true, isset( $auto['fields'] ), 'next event found' );
+	same( 1, preg_match( '/^Konzert – Dec 24, 2099, 7:00 PM$/', $auto['en']['fields'][1]['value'] ), 'English date' );
+	$live = wallet_auto_data( $link, '', array( 'next' => array( 'title' => 'K', 'when' => 'w', 'when_en' => 'e' ) ) );
+	same( 'Next event', $live['en']['fields'][1]['label'] );
+	same( '', wallet_card_title_en( null ) );
+	same( '', wallet_card_title_en( array( 'data' => array( 'en' => array( 'title' => array( 'x' ) ) ) ) ) );
+	same( 'Party', wallet_card_title_en( array( 'data' => array( 'en' => array( 'title' => ' Party ' ) ) ) ) );
+	same( 'Next event', $auto['en']['fields'][1]['label'], 'automatic English field' );
+	$mine = wallet_live_data( array( 'en' => array( 'title' => 'Party', 'fields' => array( 1 => array( 'label' => 'Up next' ) ) ) ), $link, '', $urls, 0 );
+	same( array( 'label' => 'Up next' ), $mine['en']['fields'][1], 'a typed English field wins' );
+	same( 'Party', $mine['en']['title'] );
+	$own = wallet_live_data( array( 'fields' => array( array( 'label' => 'Eigen', 'value' => 'x' ) ) ), $link, '', $urls, 0 );
+	same( false, isset( $own['en']['fields'] ), 'own German fields: no automatic English field' );
 } );
 
 test( 'automatic card style', function () {

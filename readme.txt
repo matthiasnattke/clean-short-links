@@ -4,7 +4,7 @@ Tags: short links, url shortener, qr code, redirect, statistics
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.5.11
+Stable tag: 0.5.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,9 @@ No. Clean Short Links works completely on its own. Only when the plugin Clean Mo
 Visits are only added up per day – no IP addresses, cookies or user IDs are stored. Only the host of a referring page is kept, never the full address.
 
 == Changelog ==
+
+= 0.5.12 =
+* Wallet cards in English too (with Clean Mobile Connect 0.3.0): the automatic "Next" field gets an English version with an English date, and the guest page shows the card's English title in its "Continue to …" link.
 
 = 0.5.11 =
 * Short links on a short domain lead straight to posts of custom post types (a podcast episode, for example) instead of taking a detour via ?p=123: the real permalink is remembered on the post.
