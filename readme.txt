@@ -4,7 +4,7 @@ Tags: short links, url shortener, qr code, redirect, statistics
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.5.12
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ Clean Short Links gives posts, pages and any URL a short address on your own dom
 * Random (`k7mq4`, without easily confused characters like 0/O or 1/l), memorable (`blue-couch`), derived from the title (`summer-party`) or your own.
 * Optionally also as a short form right on the main address – `example.com/blue-couch`. It is only used where your site has no content, so existing pages always win and nothing collides.
 * Give a link a new short address at any time; the old one keeps working as an alias or is retired and answers "410 Gone".
+* Need an address that is already in use? See which link has it and take it over after a confirmation – for good or just for a while.
 * Posts and pages are followed by ID – the short link keeps working when their address changes.
 
 **Time windows and changing targets**
@@ -114,6 +115,12 @@ No. Clean Short Links works completely on its own. Only when the plugin Clean Mo
 Visits are only added up per day – no IP addresses, cookies or user IDs are stored. Only the host of a referring page is kept, never the full address.
 
 == Changelog ==
+
+= 0.6.0 =
+* Hand over a short address that is in use: the edit screen says which link has it – title, target, visits and state – and takes it over only after you tick a box and confirm. The other link gets a new random address (or loses just that alias or QR address) and keeps its target, statistics, QR design and Wallet card. Retired addresses, also those of deleted links, can be released the same way. Addresses of invitation links, of Nextcloud shares and of other sites of the network stay protected.
+* Or lend it for a while: the address leads to the new link until a date and then back to its own link by itself – nothing printed has to change afterwards.
+* Link a short link with a post or page later, right from the list – for good or until a date. When a URL target is the address of a post of the site, the list offers to link it with that post, so the link follows when the post's address changes.
+* Temporary changes are shown in the list and on the edit screen with "End now", stay out of the way of calendar syncs and are removed once they are over.
 
 = 0.5.12 =
 * Wallet cards in English too (with Clean Mobile Connect 0.3.0): the automatic "Next" field gets an English version with an English date, and the guest page shows the card's English title in its "Continue to …" link.

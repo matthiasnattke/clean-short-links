@@ -9,16 +9,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: clean-short-links\n"
 
-#: includes/admin.php:16 includes/admin.php:16 includes/admin.php:314 includes/admin.php:317 includes/admin.php:329 includes/admin.php:1111 includes/dashboard.php:19 includes/dashboard.php:67 includes/network.php:15 includes/network.php:15 includes/network.php:118
+#: includes/admin.php:16 includes/admin.php:16 includes/admin.php:392 includes/admin.php:395 includes/admin.php:407 includes/admin.php:1202 includes/dashboard.php:19 includes/dashboard.php:67 includes/network.php:15 includes/network.php:15 includes/network.php:118
 msgid "Short links"
 msgstr "Kurzlinks"
 
 #. translators: %s: version number
-#: includes/admin.php:17 includes/admin.php:17 includes/admin.php:1197 includes/admin.php:1843 includes/dashboard.php:108 includes/ui.php:113
+#: includes/admin.php:17 includes/admin.php:17 includes/admin.php:1288 includes/admin.php:2044 includes/dashboard.php:108 includes/ui.php:113
 msgid "All short links"
 msgstr "Alle Kurzlinks"
 
-#: includes/admin.php:18 includes/admin.php:52 includes/admin.php:1183
+#: includes/admin.php:18 includes/admin.php:52 includes/admin.php:1274
 msgid "Add short link"
 msgstr "Kurzlink hinzufügen"
 
@@ -26,20 +26,20 @@ msgstr "Kurzlink hinzufügen"
 msgid "Add new"
 msgstr "Neu hinzufügen"
 
-#: includes/admin.php:19 includes/admin.php:1835
+#: includes/admin.php:19 includes/admin.php:2036
 msgid "Short link settings"
 msgstr "Kurzlink-Einstellungen"
 
 #. translators: %s: version number
-#: includes/admin.php:19 includes/admin.php:324 includes/admin.php:1040 includes/admin.php:1838 includes/network.php:111 includes/ui.php:113
+#: includes/admin.php:19 includes/admin.php:402 includes/admin.php:1131 includes/admin.php:2039 includes/network.php:111 includes/ui.php:113
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/admin.php:52 includes/admin.php:1183
+#: includes/admin.php:52 includes/admin.php:1274
 msgid "Edit short link"
 msgstr "Kurzlink bearbeiten"
 
-#: includes/admin.php:73 includes/rest.php:344
+#: includes/admin.php:73 includes/rest.php:386
 msgid "Copied"
 msgstr "Kopiert"
 
@@ -62,7 +62,7 @@ msgid "The short form is taken by %s – only the link with prefix works."
 msgstr "Die Kurzform ist durch %s belegt – nur der Link mit Präfix funktioniert."
 
 #. translators: %s: title of the content at that address
-#: includes/admin.php:79 includes/admin.php:647
+#: includes/admin.php:79 includes/admin.php:738
 msgid "Only this site"
 msgstr "Nur diese Website"
 
@@ -83,7 +83,7 @@ msgid "Nothing found. You can also paste a URL."
 msgstr "Nichts gefunden. Du kannst auch eine URL einfügen."
 
 #. translators: %s: domains, e.g. "cou.li"
-#: includes/admin.php:84 includes/admin.php:485
+#: includes/admin.php:84 includes/admin.php:573
 msgid "URL"
 msgstr "URL"
 
@@ -152,11 +152,11 @@ msgstr "Die Adresse ist zu lang für einen QR-Code."
 msgid "Remove this rule?"
 msgstr "Diese Regel entfernen?"
 
-#: includes/admin.php:101 includes/admin.php:486 includes/admin.php:887 includes/admin.php:2247 includes/rest.php:92 includes/rest.php:336 includes/rest.php:458 includes/rest.php:482
+#: includes/admin.php:101 includes/admin.php:574 includes/admin.php:978 includes/admin.php:2448 includes/rest.php:92 includes/rest.php:378 includes/rest.php:500 includes/rest.php:524
 msgid "Short link"
 msgstr "Kurzlink"
 
-#: includes/admin.php:102 includes/admin.php:487 includes/admin.php:1828 includes/admin.php:1893 includes/store.php:1357
+#: includes/admin.php:102 includes/admin.php:575 includes/admin.php:2029 includes/admin.php:2094 includes/store.php:1555
 msgid "Home page"
 msgstr "Startseite"
 
@@ -164,77 +164,156 @@ msgstr "Startseite"
 msgid "Choose preview image"
 msgstr "Vorschaubild wählen"
 
-#. translators: %s: what already uses the address, e.g. the title of a page
-#: includes/admin.php:127 includes/rest.php:361
-msgid "Active"
-msgstr "Aktiv"
+#. translators: 1: short address, 2: title of the short link that uses it
+#: includes/admin.php:105
+#, php-format
+msgid "“%1$s” is the short address of “%2$s”."
+msgstr "„%1$s“ ist die Kurzadresse von „%2$s“."
 
-#. translators: %d: number of visits
-#: includes/admin.php:128 includes/admin.php:296 includes/dashboard.php:75 includes/rest.php:349
-msgid "Starts later"
-msgstr "Startet später"
+#. translators: 1: short address, 2: title of the short link that uses it
+#: includes/admin.php:107
+#, php-format
+msgid "“%1$s” is a further address of “%2$s”."
+msgstr "„%1$s“ ist eine weitere Adresse von „%2$s“."
 
-#. translators: %d: number of visits
-#: includes/admin.php:129 includes/admin.php:297 includes/dashboard.php:76 includes/rest.php:350
-msgid "Expired"
-msgstr "Abgelaufen"
+#. translators: 1: short address, 2: title of the short link that used it
+#: includes/admin.php:109
+#, php-format
+msgid "“%1$s” is an earlier, retired address of “%2$s” and answers “gone” (410)."
+msgstr "„%1$s“ ist eine frühere, stillgelegte Adresse von „%2$s“ und meldet „nicht mehr vorhanden“ (410)."
 
-#. translators: %d: number of visits
-#: includes/admin.php:130 includes/admin.php:298 includes/admin.php:1544 includes/dashboard.php:78 includes/rest.php:351
-msgid "Paused"
-msgstr "Pausiert"
+#. translators: %s: short address
+#: includes/admin.php:111
+#, php-format
+msgid "“%s” was used by a short link that has been deleted. It is retired and answers “gone” (410)."
+msgstr "„%s“ gehörte zu einem gelöschten Kurzlink. Sie ist stillgelegt und meldet „nicht mehr vorhanden“ (410)."
 
-#: includes/admin.php:131 includes/admin.php:299 includes/dashboard.php:77 includes/rest.php:386
-msgid "Limit reached"
-msgstr "Limit erreicht"
+#. translators: %s: target of the short link
+#: includes/admin.php:113
+#, php-format
+msgid "Leads to: %s"
+msgstr "Führt zu: %s"
 
-#: includes/admin.php:132 includes/rest.php:387
-msgid "Temporarily unreachable"
-msgstr "Vorübergehend nicht erreichbar"
+#. translators: 1: visits in total, 2: visits in the last 30 days
+#: includes/admin.php:115
+#, php-format
+msgid "Visits: %1$s in total, %2$s in the last 30 days"
+msgstr "Aufrufe: %1$s insgesamt, %2$s in den letzten 30 Tagen"
 
-#: includes/admin.php:133 includes/rest.php:388
-msgid "Permanently unreachable"
-msgstr "Dauerhaft nicht erreichbar"
+#. translators: %s: state, e.g. "Expired"
+#: includes/admin.php:117
+#, php-format
+msgid "State: %s"
+msgstr "Status: %s"
+
+#. translators: %s: state, e.g. "Expired"
+#: includes/admin.php:118
+msgid "The other link gets a new random short address and keeps everything else: target, visits, QR design."
+msgstr "Der andere Link bekommt eine neue zufällige Kurzadresse und behält alles andere: Ziel, Aufrufe, QR-Gestaltung."
+
+#. translators: %s: state, e.g. "Expired"
+#: includes/admin.php:119
+msgid "The other link’s QR codes use its main address again; it keeps everything else."
+msgstr "Die QR-Codes des anderen Links nutzen wieder seine Hauptadresse; alles andere bleibt."
+
+#. translators: %s: state, e.g. "Expired"
+#: includes/admin.php:120
+msgid "The other link loses only this address and keeps everything else."
+msgstr "Der andere Link verliert nur diese Adresse und behält alles andere."
+
+#: includes/admin.php:121
+msgid "The address is released and used by this link."
+msgstr "Die Adresse wird freigegeben und von diesem Link genutzt."
+
+#: includes/admin.php:122
+msgid "Printed QR codes, NFC tags, mails and posts with this address will lead to this link from now on."
+msgstr "Gedruckte QR-Codes, NFC-Tags, Mails und Beiträge mit dieser Adresse führen ab sofort zu diesem Link."
+
+#: includes/admin.php:123
+msgid "Printed QR codes, NFC tags, mails and Wallet cards already handed out with this address will lead to this link from now on – issue the other link’s Wallet card anew if needed."
+msgstr "Gedruckte QR-Codes, NFC-Tags, Mails und bereits ausgegebene Wallet-Karten mit dieser Adresse führen ab sofort zu diesem Link – gib die Wallet-Karte des anderen Links bei Bedarf neu aus."
+
+#: includes/admin.php:124
+msgid "This link keeps its own short address. The wished one leads here until the end, then back to the other link by itself. Its visits keep counting for the other link."
+msgstr "Dieser Link behält seine eigene Kurzadresse. Die gewünschte führt bis zum Ende hierher und danach von selbst wieder zum anderen Link. Ihre Aufrufe zählen weiter beim anderen Link."
+
+#. translators: 1: short address, 2: title of the other link, 3: its target, 4: its visits
+#: includes/admin.php:126
+#, php-format
+msgid "Take “%1$s” away from “%2$s” (leads to %3$s, %4$s visits) for good and use it for this link?"
+msgstr "„%1$s“ dauerhaft von „%2$s“ (führt zu %3$s, %4$s Aufrufe) wegnehmen und für diesen Link verwenden?"
+
+#. translators: 1: short address, 2: title of the other link, 3: its target, 4: its visits
+#: includes/admin.php:128
+#, php-format
+msgid "Let “%1$s” of “%2$s” (leads to %3$s, %4$s visits) lead to this link until the chosen end?"
+msgstr "„%1$s“ von „%2$s“ (führt zu %3$s, %4$s Aufrufe) bis zum gewählten Ende auf diesen Link führen lassen?"
+
+#. translators: %s: short address
+#: includes/admin.php:130
+#, php-format
+msgid "Release the retired address “%s” and use it for this link?"
+msgstr "Die stillgelegte Adresse „%s“ freigeben und für diesen Link verwenden?"
 
 #. translators: %d: number of characters
-#: includes/admin.php:153 includes/admin.php:153 includes/admin.php:786 includes/admin.php:786 includes/rest.php:343
+#: includes/admin.php:161 includes/admin.php:161 includes/admin.php:877 includes/admin.php:877 includes/rest.php:385
 msgid "Copy"
 msgstr "Kopieren"
 
-#: includes/admin.php:224 includes/admin.php:964
+#: includes/admin.php:232 includes/admin.php:1055
 msgid "Edit content"
 msgstr "Inhalt bearbeiten"
 
-#: includes/admin.php:235
+#: includes/admin.php:243
 msgid "Short link saved."
 msgstr "Kurzlink gespeichert."
 
-#: includes/admin.php:236
+#: includes/admin.php:244
 msgid "Short link deleted."
 msgstr "Kurzlink gelöscht."
 
-#: includes/admin.php:237 includes/network.php:125
+#: includes/admin.php:245 includes/network.php:125
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: includes/admin.php:238
+#: includes/admin.php:246
 msgid "Short address removed."
 msgstr "Kurzadresse entfernt."
 
-#: includes/admin.php:239
+#: includes/admin.php:247
 msgid "Link check done."
 msgstr "Linkprüfung abgeschlossen."
 
-#: includes/admin.php:240
+#: includes/admin.php:248
 msgid "A new Wallet card was issued."
 msgstr "Eine neue Wallet-Karte wurde ausgestellt."
 
-#: includes/admin.php:241
+#: includes/admin.php:249
 msgid "There was no Wallet card to issue anew."
 msgstr "Es gab keine Wallet-Karte, die neu ausgestellt werden könnte."
 
+#: includes/admin.php:250
+msgid "Short link saved. The short address was taken over from where it was used before."
+msgstr "Kurzlink gespeichert. Die Kurzadresse wurde von ihrer bisherigen Verwendung übernommen."
+
+#: includes/admin.php:251
+msgid "Short link saved. The wished short address leads here until the chosen end, then back to its own link."
+msgstr "Kurzlink gespeichert. Die gewünschte Kurzadresse führt bis zum gewählten Ende hierher und danach wieder zu ihrem eigenen Link."
+
+#: includes/admin.php:252
+msgid "The short link now leads to the chosen content."
+msgstr "Der Kurzlink führt jetzt zum gewählten Inhalt."
+
+#: includes/admin.php:253
+msgid "Temporary change saved. Afterwards the short link leads to its own target again."
+msgstr "Befristete Änderung gespeichert. Danach führt der Kurzlink wieder zu seinem eigenen Ziel."
+
+#: includes/admin.php:254
+msgid "Temporary change ended."
+msgstr "Befristete Änderung beendet."
+
 #. translators: %d: number of rules
-#: includes/admin.php:249
+#: includes/admin.php:262
 #, php-format
 msgid "Short link saved – %d rule from the calendar."
 msgid_plural "Short link saved – %d rules from the calendar."
@@ -242,7 +321,7 @@ msgstr[0] "Kurzlink gespeichert – %d Regel aus dem Kalender."
 msgstr[1] "Kurzlink gespeichert – %d Regeln aus dem Kalender."
 
 #. translators: %d: number of invitation links
-#: includes/admin.php:254
+#: includes/admin.php:267
 #, php-format
 msgid "%d invitation link created."
 msgid_plural "%d invitation links created."
@@ -250,79 +329,139 @@ msgstr[0] "%d Einladungslink angelegt."
 msgstr[1] "%d Einladungslinks angelegt."
 
 #. translators: %d: number of short links
-#: includes/admin.php:259
+#: includes/admin.php:272
 #, php-format
 msgid "%d short link created."
 msgid_plural "%d short links created."
 msgstr[0] "%d Kurzlink angelegt."
 msgstr[1] "%d Kurzlinks angelegt."
 
-#: includes/admin.php:295
+#. translators: %s: date and time the temporary change ends
+#: includes/admin.php:296
+#, php-format
+msgid "Until %s:"
+msgstr "Bis %s:"
+
+#: includes/admin.php:300
+msgid "End now"
+msgstr "Jetzt beenden"
+
+#. translators: %s: title of a post or page
+#: includes/admin.php:320
+#, php-format
+msgid "The target is the address of “%s” – link it with the content, so it follows when its address changes?"
+msgstr "Das Ziel ist die Adresse von „%s“ – mit dem Inhalt verknüpfen, damit der Link einer geänderten Adresse folgt?"
+
+#. translators: %s: title of a post or page
+#: includes/admin.php:322 includes/admin.php:339
+msgid "Link it"
+msgstr "Verknüpfen"
+
+#: includes/admin.php:331
+msgid "Post or page"
+msgstr "Beitrag oder Seite"
+
+#: includes/admin.php:334 includes/admin.php:1384
+msgid "For good"
+msgstr "Dauerhaft"
+
+#: includes/admin.php:335 includes/admin.php:1386
+msgid "For a while, until"
+msgstr "Befristet bis"
+
+#: includes/admin.php:336 includes/admin.php:616 includes/admin.php:1387
+msgid "Until"
+msgstr "Bis"
+
+#: includes/admin.php:338
+msgid "For a while: the short link keeps its own target and leads back to it by itself afterwards."
+msgstr "Befristet: Der Kurzlink behält sein eigenes Ziel und führt danach von selbst wieder dorthin."
+
+#: includes/admin.php:373
 msgid "All"
 msgstr "Alle"
 
-#: includes/admin.php:300 includes/admin.php:331
+#. translators: %d: number of visits
+#: includes/admin.php:374 includes/core.php:1623 includes/dashboard.php:75 includes/rest.php:391
+msgid "Starts later"
+msgstr "Startet später"
+
+#. translators: %d: number of visits
+#: includes/admin.php:375 includes/core.php:1624 includes/dashboard.php:76 includes/rest.php:392
+msgid "Expired"
+msgstr "Abgelaufen"
+
+#. translators: %d: number of visits
+#: includes/admin.php:376 includes/admin.php:1656 includes/core.php:1625 includes/dashboard.php:78 includes/rest.php:393
+msgid "Paused"
+msgstr "Pausiert"
+
+#: includes/admin.php:377 includes/core.php:1626 includes/dashboard.php:77 includes/rest.php:428
+msgid "Limit reached"
+msgstr "Limit erreicht"
+
+#: includes/admin.php:378 includes/admin.php:409
 msgid "With rules"
 msgstr "Mit Regeln"
 
-#: includes/admin.php:301 includes/admin.php:333 includes/dashboard.php:69
+#: includes/admin.php:379 includes/admin.php:411 includes/dashboard.php:69
 msgid "Problems"
 msgstr "Probleme"
 
-#: includes/admin.php:322 includes/admin.php:393 includes/admin.php:1153 includes/dashboard.php:109
+#: includes/admin.php:400 includes/admin.php:471 includes/admin.php:1244 includes/dashboard.php:109
 msgid "New short link"
 msgstr "Neuer Kurzlink"
 
-#: includes/admin.php:323 includes/dashboard.php:110
+#: includes/admin.php:401 includes/dashboard.php:110
 msgid "Check links"
 msgstr "Links prüfen"
 
-#: includes/admin.php:330 includes/dashboard.php:68 includes/network.php:119
+#: includes/admin.php:408 includes/dashboard.php:68 includes/network.php:119
 msgid "Visits in 30 days"
 msgstr "Aufrufe in 30 Tagen"
 
-#: includes/admin.php:343
+#: includes/admin.php:421
 msgid "Visits in the last 30 days"
 msgstr "Aufrufe der letzten 30 Tage"
 
-#: includes/admin.php:347
+#: includes/admin.php:425
 msgid "Most visited"
 msgstr "Meistbesucht"
 
-#: includes/admin.php:349
+#: includes/admin.php:427
 msgid "No visits yet."
 msgstr "Noch keine Aufrufe."
 
-#: includes/admin.php:372
+#: includes/admin.php:450
 msgid "Filter"
 msgstr "Filter"
 
-#: includes/admin.php:382 includes/admin.php:384
+#: includes/admin.php:460 includes/admin.php:462
 msgid "Search short links"
 msgstr "Kurzlinks durchsuchen"
 
-#: includes/admin.php:392
+#: includes/admin.php:470
 msgid "Nothing found."
 msgstr "Nichts gefunden."
 
-#: includes/admin.php:392
+#: includes/admin.php:470
 msgid "No short links yet."
 msgstr "Noch keine Kurzlinks."
 
-#: includes/admin.php:408 includes/admin.php:1822 includes/admin.php:1984
+#: includes/admin.php:486 includes/admin.php:2023 includes/admin.php:2185
 msgid "Link check"
 msgstr "Linkprüfung"
 
-#: includes/admin.php:408
+#: includes/admin.php:486
 msgid "Target unreachable"
 msgstr "Ziel nicht erreichbar"
 
-#: includes/admin.php:408
+#: includes/admin.php:486
 msgid "Check"
 msgstr "Prüfen"
 
 #. translators: %d: number of invitation links
-#: includes/admin.php:412
+#: includes/admin.php:490
 #, php-format
 msgid "%d invitation"
 msgid_plural "%d invitations"
@@ -330,11 +469,11 @@ msgstr[0] "%d Einladung"
 msgstr[1] "%d Einladungen"
 
 #. translators: %d: number of invitation links
-#: includes/admin.php:415
+#: includes/admin.php:493
 msgid "Made for a Nextcloud share – deleted with it"
 msgstr "Für eine Nextcloud-Freigabe angelegt – wird mit ihr gelöscht"
 
-#: includes/admin.php:418
+#: includes/admin.php:496
 #, php-format
 msgid "%d rule"
 msgid_plural "%d rules"
@@ -342,296 +481,308 @@ msgstr[0] "%d Regel"
 msgstr[1] "%d Regeln"
 
 #. translators: %d: number of rules
-#: includes/admin.php:420 includes/admin.php:420 includes/admin.php:1168 includes/admin.php:1174 includes/admin.php:1395 includes/admin.php:1499 includes/rest.php:346
+#: includes/admin.php:498 includes/admin.php:498 includes/admin.php:1259 includes/admin.php:1265 includes/admin.php:1507 includes/admin.php:1611 includes/rest.php:388
 msgid "QR code"
 msgstr "QR-Code"
 
 #. translators: %d: number of rules
-#: includes/admin.php:422 includes/admin.php:422 includes/admin.php:1177 includes/wallet-admin.php:146
+#: includes/admin.php:500 includes/admin.php:500 includes/admin.php:1268 includes/wallet-admin.php:146
 msgid "Wallet card"
 msgstr "Wallet-Karte"
 
-#: includes/admin.php:436
+#: includes/admin.php:515
 #, php-format
 msgid "until %s"
 msgstr "bis %s"
 
 #. translators: %s: date
-#: includes/admin.php:439
+#: includes/admin.php:518
 msgid "Visits in 30 days / total"
 msgstr "Aufrufe in 30 Tagen / gesamt"
 
 #. translators: %s: date
-#: includes/admin.php:440
+#: includes/admin.php:519
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: includes/admin.php:441 includes/admin.php:441 includes/admin.php:1091 includes/admin.php:1091
+#: includes/admin.php:521 includes/admin.php:521
+msgid "Link with a post or page"
+msgstr "Mit Beitrag oder Seite verknüpfen"
+
+#: includes/admin.php:523 includes/admin.php:523 includes/admin.php:1182 includes/admin.php:1182
 msgid "Delete"
 msgstr "Löschen"
 
-#: includes/admin.php:492
+#: includes/admin.php:580
+msgid "Search posts and pages"
+msgstr "Beiträge und Seiten suchen"
+
+#: includes/admin.php:580
 msgid "Search posts and pages or paste a URL"
 msgstr "Beiträge und Seiten suchen oder URL einfügen"
 
-#: includes/admin.php:510
+#: includes/admin.php:598
 msgid "Rule"
 msgstr "Regel"
 
-#: includes/admin.php:517
+#: includes/admin.php:605
 msgid "Replaced on the next calendar sync"
 msgstr "Wird beim nächsten Kalender-Abgleich ersetzt"
 
-#: includes/admin.php:517
+#: includes/admin.php:605
 msgid "from calendar"
 msgstr "aus Kalender"
 
-#: includes/admin.php:519
+#: includes/admin.php:608
+msgid "Removed by itself once it is over"
+msgstr "Wird nach Ablauf von selbst entfernt"
+
+#: includes/admin.php:608
+msgid "temporary"
+msgstr "befristet"
+
+#: includes/admin.php:610
 msgid "Name, e.g. “Festival weekend”"
 msgstr "Name, z. B. „Festwochenende“"
 
-#: includes/admin.php:520 includes/admin.php:520 includes/admin.php:574 includes/admin.php:574
+#: includes/admin.php:611 includes/admin.php:611 includes/admin.php:665 includes/admin.php:665
 msgid "Move up"
 msgstr "Nach oben"
 
-#: includes/admin.php:521 includes/admin.php:521
+#: includes/admin.php:612 includes/admin.php:612
 msgid "Remove rule"
 msgstr "Regel entfernen"
 
-#: includes/admin.php:524
+#: includes/admin.php:615
 msgid "From"
 msgstr "Ab"
 
-#: includes/admin.php:525
-msgid "Until"
-msgstr "Bis"
-
-#: includes/admin.php:526
+#: includes/admin.php:617
 msgid "Daily from"
 msgstr "Täglich ab"
 
-#: includes/admin.php:527
+#: includes/admin.php:618
 msgid "Daily until"
 msgstr "Täglich bis"
 
-#: includes/admin.php:529
+#: includes/admin.php:620
 msgid "Weekdays"
 msgstr "Wochentage"
 
-#: includes/admin.php:536
+#: includes/admin.php:627
 msgid "None ticked = every day"
 msgstr "Keiner angehakt = jeden Tag"
 
-#: includes/admin.php:539 includes/admin.php:594 includes/admin.php:1249 includes/admin.php:1255
+#: includes/admin.php:630 includes/admin.php:685 includes/admin.php:1340 includes/admin.php:1346
 msgid "Leads to"
 msgstr "Führt zu"
 
-#: includes/admin.php:555
+#: includes/admin.php:646
 msgid "Any device"
 msgstr "Jedes Gerät"
 
-#: includes/admin.php:556
+#: includes/admin.php:647
 msgid "Phone"
 msgstr "Handy"
 
-#: includes/admin.php:557 includes/admin.php:1500
+#: includes/admin.php:648 includes/admin.php:1612
 msgid "Tablet"
 msgstr "Tablet"
 
-#: includes/admin.php:558
+#: includes/admin.php:649
 msgid "Computer"
 msgstr "Computer"
 
-#: includes/admin.php:561
+#: includes/admin.php:652
 msgid "Any system"
 msgstr "Jedes System"
 
-#: includes/admin.php:566
+#: includes/admin.php:657
 msgid "Linux / ChromeOS"
 msgstr "Linux / ChromeOS"
 
-#: includes/admin.php:570
+#: includes/admin.php:661
 msgid "Variant"
 msgstr "Variante"
 
-#: includes/admin.php:573
+#: includes/admin.php:664
 msgid "When"
 msgstr "Wenn"
 
-#: includes/admin.php:575 includes/admin.php:575
+#: includes/admin.php:666 includes/admin.php:666
 msgid "Remove variant"
 msgstr "Variante entfernen"
 
-#: includes/admin.php:578 includes/admin.php:1517
+#: includes/admin.php:669 includes/admin.php:1629
 msgid "Device"
 msgstr "Gerät"
 
-#: includes/admin.php:584
+#: includes/admin.php:675
 msgid "Operating system"
 msgstr "Betriebssystem"
 
-#: includes/admin.php:590
+#: includes/admin.php:681
 msgid "Screen from (px)"
 msgstr "Bildschirm ab (px)"
 
-#: includes/admin.php:591
+#: includes/admin.php:682
 msgid "Screen up to (px)"
 msgstr "Bildschirm bis (px)"
 
-#: includes/admin.php:607
+#: includes/admin.php:698
 msgid "Different targets by device and screen"
 msgstr "Unterschiedliche Ziele je Gerät und Bildschirm"
 
-#: includes/admin.php:607
+#: includes/admin.php:698
 msgid "The first variant that fits the visitor decides – for the main target; rules by date and time come first. Device and system are recognised on the server and never stored. Screen widths are only known to the browser: such links show a tiny page that forwards at once."
 msgstr "Die erste Variante, die zum Besucher passt, entscheidet – für das Hauptziel; Regeln nach Datum und Uhrzeit haben Vorrang. Gerät und System erkennt der Server, gespeichert wird davon nichts. Bildschirmbreiten kennt nur der Browser: Solche Links zeigen eine winzige Seite, die sofort weiterleitet."
 
-#: includes/admin.php:607 includes/admin.php:757 includes/admin.php:1059 includes/admin.php:1362 includes/admin.php:1451 includes/admin.php:1889 includes/admin.php:1892
+#: includes/admin.php:698 includes/admin.php:848 includes/admin.php:1150 includes/admin.php:1474 includes/admin.php:1563 includes/admin.php:2090 includes/admin.php:2093
 msgid "None"
 msgstr "Keiner"
 
-#: includes/admin.php:617
+#: includes/admin.php:708
 msgid "Add variant"
 msgstr "Variante hinzufügen"
 
-#: includes/admin.php:618
+#: includes/admin.php:709
 msgid "Examples: phones with iOS to the App Store, Android to Google Play; screens up to 600 px to the mobile page."
 msgstr "Beispiele: Handys mit iOS in den App Store, Android zu Google Play; Bildschirme bis 600 px zur mobilen Seite."
 
-#: includes/admin.php:647
+#: includes/admin.php:738
 msgid "Further domains"
 msgstr "Weitere Domains"
 
-#: includes/admin.php:647
+#: includes/admin.php:738
 msgid "Offer the same short link on other domains of the network – for example on a short domain. Visits are counted here, on this site."
 msgstr "Denselben Kurzlink auch auf anderen Domains des Netzwerks anbieten – zum Beispiel auf einer Kurzdomain. Gezählt wird hier, auf dieser Website."
 
-#: includes/admin.php:660
+#: includes/admin.php:751
 msgid "Subdomain without a site"
 msgstr "Subdomain ohne eigene Website"
 
-#: includes/admin.php:662
+#: includes/admin.php:753
 msgid "Short domain"
 msgstr "Kurzdomain"
 
-#: includes/admin.php:665
+#: includes/admin.php:756
 msgid "This short address is already taken there – please choose another one."
 msgstr "Diese Kurzadresse ist dort schon vergeben – bitte eine andere wählen."
 
-#: includes/admin.php:674
+#: includes/admin.php:765
 msgid "Free on all chosen domains:"
 msgstr "Frei auf allen gewählten Domains:"
 
-#: includes/admin.php:677
+#: includes/admin.php:768
 msgid "A short domain is a site of the network with its own short domain. Mark it in the network settings of the short links."
 msgstr "Eine Kurzdomain ist eine Website im Netzwerk mit eigener kurzer Domain. Markiere sie in den Netzwerk-Einstellungen der Kurzlinks."
 
-#: includes/admin.php:710 includes/wallet-admin.php:160
+#: includes/admin.php:801 includes/wallet-admin.php:160
 msgid "Code for"
 msgstr "Code für"
 
-#: includes/admin.php:713 includes/wallet-admin.php:48
+#: includes/admin.php:804 includes/wallet-admin.php:48
 msgid "The short link itself"
 msgstr "den Kurzlink selbst"
 
 #. translators: %s: name of a location
-#: includes/admin.php:716 includes/admin.php:916 includes/wallet-admin.php:51
+#: includes/admin.php:807 includes/admin.php:1007 includes/wallet-admin.php:51
 #, php-format
 msgid "Location: %s"
 msgstr "Standort: %s"
 
-#: includes/admin.php:740
+#: includes/admin.php:831
 msgid "Name of the location"
 msgstr "Name des Standorts"
 
-#: includes/admin.php:741
+#: includes/admin.php:832
 msgid "e.g. Poster at the station"
 msgstr "z. B. Plakat am Bahnhof"
 
-#: includes/admin.php:742 includes/admin.php:742
+#: includes/admin.php:833 includes/admin.php:833
 msgid "Remove location"
 msgstr "Standort entfernen"
 
-#: includes/admin.php:757 includes/admin.php:1173
+#: includes/admin.php:848 includes/admin.php:1264
 msgid "Locations"
 msgstr "Standorte"
 
-#: includes/admin.php:757
+#: includes/admin.php:848
 msgid "Several posters, flyers or tags for the same target: each location gets an address of its own, the statistics show which one is used how often. Target, rules and variants stay shared."
 msgstr "Mehrere Plakate, Flyer oder Tags für dasselbe Ziel: Jeder Standort bekommt eine eigene Adresse, die Statistik zeigt, welcher wie oft genutzt wird. Ziel, Regeln und Varianten bleiben gemeinsam."
 
-#: includes/admin.php:767
+#: includes/admin.php:858
 msgid "Add location"
 msgstr "Standort hinzufügen"
 
 #. translators: %s: example address
-#: includes/admin.php:769
+#: includes/admin.php:860
 #, php-format
 msgid "Addresses look like %s and keep working when you rename the location. QR code and NFC tag can be made for each location below."
 msgstr "Die Adressen sehen aus wie %s und funktionieren weiter, wenn du den Standort umbenennst. QR-Code und NFC-Tag lassen sich unten für jeden Standort erstellen."
 
-#: includes/admin.php:781 includes/admin.php:1175 includes/admin.php:1499
+#: includes/admin.php:872 includes/admin.php:1266 includes/admin.php:1611
 msgid "NFC tag"
 msgstr "NFC-Tag"
 
-#: includes/admin.php:781
+#: includes/admin.php:872
 msgid "Stickers, cards or key rings with NFC: phones open the short link when they touch the tag – iPhone and Android, without an app. Visits count as NFC tag. Tags with a Wallet address open the guest page, where visitors add the card to Apple Wallet."
 msgstr "Aufkleber, Karten oder Schlüsselanhänger mit NFC: Telefone öffnen den Kurzlink, sobald sie den Tag berühren – iPhone und Android, ohne App. Besuche werden als NFC-Tag gezählt. Tags mit einer Wallet-Adresse öffnen die Gästeseite, auf der Besucher die Karte zu Apple Wallet hinzufügen."
 
 #. translators: %d: number of characters
-#: includes/admin.php:785
+#: includes/admin.php:876
 #, php-format
 msgid "%d characters – fits on every common tag (NTAG213 holds about 130)."
 msgstr "%d Zeichen – passt auf jeden üblichen Tag (NTAG213 fasst etwa 130)."
 
 #. translators: %d: number of characters
-#: includes/admin.php:785
+#: includes/admin.php:876
 #, php-format
 msgid "%d characters – please use a tag with more memory (NTAG215 or NTAG216)."
 msgstr "%d Zeichen – bitte einen Tag mit mehr Speicher verwenden (NTAG215 oder NTAG216)."
 
-#: includes/admin.php:789
+#: includes/admin.php:880
 msgid "Write to NFC tag"
 msgstr "Auf NFC-Tag schreiben"
 
-#: includes/admin.php:790
+#: includes/admin.php:881
 msgid "Lock the tag afterwards (cannot be changed again)"
 msgstr "Tag danach sperren (lässt sich nicht mehr ändern)"
 
-#: includes/admin.php:793
+#: includes/admin.php:884
 msgid "Writing directly works in Chrome on Android. On an iPhone or in other browsers, copy the address and write it with an NFC app as a URL (link) record."
 msgstr "Direkt schreiben klappt in Chrome auf Android. Auf dem iPhone oder in anderen Browsern die Adresse kopieren und mit einer NFC-App als URL-Eintrag (Link) schreiben."
 
-#: includes/admin.php:827
+#: includes/admin.php:918
 msgid "Rules from a calendar"
 msgstr "Regeln aus einem Kalender"
 
-#: includes/admin.php:828
+#: includes/admin.php:919
 msgid "Every event becomes a rule: its time decides when, the link of the event (URL field or first link in the description) where to. Weekly and daily events keep their weekdays and times. Rules you entered by hand stay untouched; calendar rules are replaced on every import."
 msgstr "Jeder Termin wird zu einer Regel: Seine Zeit bestimmt wann, der Link des Termins (URL-Feld oder erster Link in der Beschreibung) wohin. Wöchentliche und tägliche Termine behalten Wochentage und Uhrzeiten. Von Hand angelegte Regeln bleiben unangetastet, Kalender-Regeln werden bei jedem Import ersetzt."
 
-#: includes/admin.php:830
+#: includes/admin.php:921
 msgid "iCal file (.ics)"
 msgstr "iCal-Datei (.ics)"
 
-#: includes/admin.php:831
+#: includes/admin.php:922
 msgid "or calendar address – fetched again twice a day"
 msgstr "oder Kalender-Adresse – wird zweimal täglich neu abgerufen"
 
-#: includes/admin.php:833
+#: includes/admin.php:924
 msgid "Target of events without a link"
 msgstr "Ziel für Termine ohne Link"
 
-#: includes/admin.php:835
+#: includes/admin.php:926
 msgid "Empty = the target of this short link."
 msgstr "Leer = das Ziel dieses Kurzlinks."
 
-#: includes/admin.php:837
+#: includes/admin.php:928
 msgid "Import now"
 msgstr "Jetzt importieren"
 
 #. translators: 1: time span, e.g. "2 hours", 2: number of rules
-#: includes/admin.php:842
+#: includes/admin.php:933
 #, php-format
 msgid "Last import %1$s ago: %2$d rule."
 msgid_plural "Last import %1$s ago: %2$d rules."
@@ -639,1003 +790,1019 @@ msgstr[0] "Letzter Import vor %1$s: %2$d Regel."
 msgstr[1] "Letzter Import vor %1$s: %2$d Regeln."
 
 #. translators: %s: error message
-#: includes/admin.php:845
+#: includes/admin.php:936
 #, php-format
 msgid "Last attempt failed: %s"
 msgstr "Letzter Versuch fehlgeschlagen: %s"
 
-#: includes/admin.php:864 includes/rest.php:381
+#: includes/admin.php:955 includes/rest.php:423
 msgid "Link check: everything reachable"
 msgstr "Linkprüfung: alles erreichbar"
 
-#: includes/admin.php:865 includes/rest.php:382
+#: includes/admin.php:956 includes/rest.php:424
 msgid "Link check: please have a look"
 msgstr "Linkprüfung: bitte ansehen"
 
-#: includes/admin.php:866 includes/rest.php:383
+#: includes/admin.php:957 includes/rest.php:425
 msgid "Link check: a target is not reachable"
 msgstr "Linkprüfung: ein Ziel ist nicht erreichbar"
 
-#: includes/admin.php:867 includes/rest.php:384
+#: includes/admin.php:958 includes/rest.php:426
 msgid "Not checked yet"
 msgstr "Noch nicht geprüft"
 
 #. translators: %s: time span, e.g. "3 hours"
-#: includes/admin.php:873 includes/rest.php:126
+#: includes/admin.php:964 includes/rest.php:126
 #, php-format
 msgid "%s ago"
 msgstr "vor %s"
 
 #. translators: 1: time span, e.g. "3 days", 2: number of days
-#: includes/admin.php:879
+#: includes/admin.php:970
 #, php-format
 msgid "Unreachable for %1$s – that is %2$d days or more, so the link counts as permanently unreachable and answers “gone”."
 msgstr "Seit %1$s nicht erreichbar – das sind %2$d Tage oder mehr, der Link gilt daher als dauerhaft nicht erreichbar und antwortet „nicht mehr vorhanden“."
 
 #. translators: 1: time span, e.g. "3 days", 2: number of days
-#: includes/admin.php:879
+#: includes/admin.php:970
 #, php-format
 msgid "Unreachable for %1$s – visitors get “temporarily unavailable” or the fallback; after %2$d days without a break it counts as permanently unreachable."
 msgstr "Seit %1$s nicht erreichbar – Besucher bekommen „vorübergehend nicht verfügbar“ oder das Ersatzziel; nach %2$d Tagen ohne Unterbrechung gilt er als dauerhaft nicht erreichbar."
 
 #. translators: 1: time span, e.g. "3 days", 2: number of days
-#: includes/admin.php:882 includes/rest.php:380
+#: includes/admin.php:973 includes/rest.php:422
 msgid "Check now"
 msgstr "Jetzt prüfen"
 
-#: includes/admin.php:887 includes/admin.php:1156 includes/admin.php:1166 includes/admin.php:1246 includes/rest.php:92
+#: includes/admin.php:978 includes/admin.php:1247 includes/admin.php:1257 includes/admin.php:1337 includes/rest.php:92
 msgid "Target"
 msgstr "Ziel"
 
-#: includes/admin.php:887 includes/rest.php:92
+#: includes/admin.php:978 includes/rest.php:92
 msgid "Fallback"
 msgstr "Ersatzziel"
 
-#: includes/admin.php:905
+#: includes/admin.php:996
 msgid "direct or app"
 msgstr "direkt oder App"
 
-#: includes/admin.php:908
+#: includes/admin.php:999
 msgid "other websites"
 msgstr "andere Websites"
 
 #. translators: %s: channel name, e.g. Instagram
-#: includes/admin.php:921
+#: includes/admin.php:1012
 #, php-format
 msgid "Channel: %s"
 msgstr "Kanal: %s"
 
-#: includes/admin.php:939
+#: includes/admin.php:1030
 msgid "Sharing and social media"
 msgstr "Teilen und soziale Medien"
 
-#: includes/admin.php:939
+#: includes/admin.php:1030
 msgid "How the link looks when shared, where you share it and how visits are labelled."
 msgstr "Wie der Link beim Teilen aussieht, wo du ihn teilst und wie Aufrufe gekennzeichnet werden."
 
-#: includes/admin.php:939
+#: includes/admin.php:1030
 msgid "As the target shows itself"
 msgstr "So wie das Ziel sich selbst zeigt"
 
-#: includes/admin.php:943
+#: includes/admin.php:1034
 msgid "Link preview"
 msgstr "Link-Vorschau"
 
-#: includes/admin.php:962
+#: includes/admin.php:1053
 msgid "Title, excerpt and featured image come straight from the content – change them there, nothing to maintain twice."
 msgstr "Titel, Auszug und Beitragsbild kommen direkt aus dem Inhalt – dort ändern, nichts doppelt pflegen."
 
-#: includes/admin.php:967
+#: includes/admin.php:1058
 msgid "Name, tagline and icon of the site."
 msgstr "Name, Untertitel und Icon der Website."
 
-#: includes/admin.php:969
+#: includes/admin.php:1060
 msgid "For posts and pages the preview comes straight from the content: title, excerpt and featured image."
 msgstr "Bei Beiträgen und Seiten kommt die Vorschau direkt aus dem Inhalt: Titel, Auszug und Beitragsbild."
 
-#: includes/admin.php:974
+#: includes/admin.php:1065
 msgid "For an address outside the site you can set the preview yourself. Leave it empty and networks read the target page as usual."
 msgstr "Für eine Adresse außerhalb der Website kannst du die Vorschau selbst festlegen. Bleibt sie leer, lesen die Netzwerke wie gewohnt die Zielseite."
 
-#: includes/admin.php:975 includes/admin.php:1260
+#: includes/admin.php:1066 includes/admin.php:1356
 msgid "Title"
 msgstr "Titel"
 
-#: includes/admin.php:976
+#: includes/admin.php:1067
 msgid "Description"
 msgstr "Beschreibung"
 
-#: includes/admin.php:980
+#: includes/admin.php:1071
 msgid "Image from the media library …"
 msgstr "Bild aus der Mediathek …"
 
-#: includes/admin.php:981
+#: includes/admin.php:1072
 msgid "Remove image"
 msgstr "Bild entfernen"
 
-#: includes/admin.php:987
+#: includes/admin.php:1078
 msgid "Share"
 msgstr "Teilen"
 
-#: includes/admin.php:993
+#: includes/admin.php:1084
 msgid "Opens the network’s own share page – no scripts, no tracking."
 msgstr "Öffnet die Teilen-Seite des Netzwerks – ohne Skripte, ohne Tracking."
 
-#: includes/admin.php:999
+#: includes/admin.php:1090
 msgid "Channel addresses"
 msgstr "Kanal-Adressen"
 
 #. translators: %s: example address
-#: includes/admin.php:1017
+#: includes/admin.php:1108
 #, php-format
 msgid "Each channel gets its own address, e.g. %s – the statistics then show which channel brings how many visitors, without cookies."
 msgstr "Jeder Kanal bekommt eine eigene Adresse, z. B. %s – die Statistik zeigt dann ohne Cookies, welcher Kanal wie viele Besucher bringt."
 
 #. translators: %s: example of the added parameters
-#: includes/admin.php:1023
+#: includes/admin.php:1114
 msgid "Add UTM parameters"
 msgstr "UTM-Parameter anhängen"
 
 #. translators: %s: example of the added parameters
-#: includes/admin.php:1023
+#: includes/admin.php:1114
 #, php-format
 msgid "For the statistics of the target page, e.g. %s. Taken from the short link, the channel and QR codes – parameters the target already has stay untouched."
 msgstr "Für die Statistik der Zielseite, z. B. %s. Abgeleitet aus Kurzlink, Kanal und QR-Code – Parameter, die das Ziel schon hat, bleiben unverändert."
 
 #. translators: 1: clicks so far, 2: limit
-#: includes/admin.php:1027 includes/rest.php:373
+#: includes/admin.php:1118 includes/rest.php:415
 msgid "Permanent redirect (301)"
 msgstr "Dauerhafte Weiterleitung (301)"
 
-#: includes/admin.php:1027
+#: includes/admin.php:1118
 msgid "For links that point to one page for good, e.g. an old address that moved. Search engines then pass its weight on to the target. Only used without time window, rules and limit – otherwise the link redirects temporarily. Browsers remember a 301, so repeat visits are not counted."
 msgstr "Für Links, die dauerhaft auf eine Seite zeigen, z. B. eine umgezogene alte Adresse. Suchmaschinen übertragen dann ihr Gewicht auf das Ziel. Greift nur ohne Zeitfenster, Regeln und Limit – sonst leitet der Link vorübergehend weiter. Browser merken sich eine 301, wiederholte Aufrufe werden daher nicht gezählt."
 
 #. translators: %s: address of the link-in-bio page
-#: includes/admin.php:1034 includes/rest.php:375
+#: includes/admin.php:1125 includes/rest.php:417
 msgid "Show on the link-in-bio page"
 msgstr "Auf der Link-in-Bio-Seite zeigen"
 
 #. translators: %s: address of the link-in-bio page
-#: includes/admin.php:1034
+#: includes/admin.php:1125
 #, php-format
 msgid "A button on %s – labelled with the title of this short link, otherwise of the content it leads to."
 msgstr "Ein Knopf auf %s – beschriftet mit dem Titel dieses Kurzlinks, sonst mit dem des Inhalts, zu dem er führt."
 
 #. translators: %s: address of the link-in-bio page
-#: includes/admin.php:1036
+#: includes/admin.php:1127
 msgid "Position"
 msgstr "Position"
 
-#: includes/admin.php:1040
+#: includes/admin.php:1131
 msgid "A link-in-bio page for Instagram and other profiles can be switched on in the settings."
 msgstr "Eine Link-in-Bio-Seite für Instagram und andere Profile lässt sich in den Einstellungen einschalten."
 
-#: includes/admin.php:1059
+#: includes/admin.php:1150
 msgid "Invitation links"
 msgstr "Einladungslinks"
 
-#: includes/admin.php:1059
+#: includes/admin.php:1150
 msgid "Personal links that lead where this short link leads – each with its own hard-to-guess address, an optional limit and expiry. Create them group by group, e.g. 10 links for the family with one visit each."
 msgstr "Persönliche Links, die dorthin führen, wohin auch dieser Kurzlink führt – jeder mit eigener, schwer zu erratender Adresse, auf Wunsch mit Limit und Ablaufdatum. Gruppenweise anlegen, z. B. 10 Links für die Familie mit je einem Aufruf."
 
-#: includes/admin.php:1062
+#: includes/admin.php:1153
 msgid "Group"
 msgstr "Gruppe"
 
-#: includes/admin.php:1062
+#: includes/admin.php:1153
 msgid "e.g. Family"
 msgstr "z. B. Familie"
 
-#: includes/admin.php:1063
+#: includes/admin.php:1154
 msgid "How many"
 msgstr "Anzahl"
 
-#: includes/admin.php:1064
+#: includes/admin.php:1155
 msgid "Visits each"
 msgstr "Aufrufe je Link"
 
-#: includes/admin.php:1065 includes/admin.php:1251 includes/admin.php:1339
+#: includes/admin.php:1156 includes/admin.php:1342 includes/admin.php:1451
 msgid "Expires"
 msgstr "Läuft ab"
 
-#: includes/admin.php:1066
+#: includes/admin.php:1157
 msgid "Create invitation links"
 msgstr "Einladungslinks erzeugen"
 
-#: includes/admin.php:1068
+#: includes/admin.php:1159
 msgid "0 visits = unlimited. Without an expiry the invitations end with this short link. Creating them also saves the short link."
 msgstr "0 Aufrufe = unbegrenzt. Ohne Ablaufdatum enden die Einladungen mit diesem Kurzlink. Beim Erzeugen wird der Kurzlink auch gespeichert."
 
 #. translators: 1: number used, 2: number of invitations
-#: includes/admin.php:1079
+#: includes/admin.php:1170
 #, php-format
 msgid "%1$d of %2$d used"
 msgstr "%1$d von %2$d genutzt"
 
 #. translators: 1: number used, 2: number of invitations
-#: includes/admin.php:1080
+#: includes/admin.php:1171
 msgid "Copy all"
 msgstr "Alle kopieren"
 
-#: includes/admin.php:1098
+#: includes/admin.php:1189
 msgid "Export all invitations as CSV"
 msgstr "Alle Einladungen als CSV exportieren"
 
-#: includes/admin.php:1111 includes/rest.php:275 includes/rest.php:304 includes/store.php:787
+#: includes/admin.php:1202 includes/admin.php:1920 includes/rest.php:317 includes/rest.php:346 includes/store.php:787
 msgid "This short link no longer exists."
 msgstr "Diesen Kurzlink gibt es nicht mehr."
 
-#: includes/admin.php:1115
+#: includes/admin.php:1206
 msgid "Invitation link"
 msgstr "Einladungslink"
 
-#: includes/admin.php:1115
+#: includes/admin.php:1206
 msgid "Invitation links are managed with their main link."
 msgstr "Einladungslinks werden beim Hauptlink verwaltet."
 
-#: includes/admin.php:1115
+#: includes/admin.php:1206
 msgid "Go to the main link"
 msgstr "Zum Hauptlink"
 
-#: includes/admin.php:1157 includes/admin.php:1167 includes/admin.php:1265 includes/admin.php:1275 includes/rest.php:356
+#: includes/admin.php:1248 includes/admin.php:1258 includes/admin.php:1361 includes/admin.php:1371 includes/rest.php:398
 msgid "Short address"
 msgstr "Kurzadresse"
 
-#: includes/admin.php:1158 includes/admin.php:1329
+#: includes/admin.php:1249 includes/admin.php:1441
 msgid "Time window"
 msgstr "Zeitfenster"
 
-#: includes/admin.php:1159
+#: includes/admin.php:1250
 msgid "Rules"
 msgstr "Regeln"
 
-#: includes/admin.php:1160
+#: includes/admin.php:1251
 msgid "Sharing"
 msgstr "Teilen"
 
-#: includes/admin.php:1169 includes/admin.php:1179 includes/admin.php:1501
+#: includes/admin.php:1260 includes/admin.php:1270 includes/admin.php:1613
 msgid "Visits"
 msgstr "Aufrufe"
 
-#: includes/admin.php:1172 includes/admin.php:1692
+#: includes/admin.php:1263 includes/admin.php:1832
 msgid "Invitations"
 msgstr "Einladungen"
 
-#: includes/admin.php:1192
+#: includes/admin.php:1283
 msgid "Copy short link"
 msgstr "Kurzlink kopieren"
 
 #. translators: %d: number of short links
-#: includes/admin.php:1193 includes/network.php:159 includes/network.php:159
+#: includes/admin.php:1284 includes/network.php:159 includes/network.php:159
 msgid "Open"
 msgstr "Öffnen"
 
-#: includes/admin.php:1214
+#: includes/admin.php:1305
 msgid "Right now it leads to"
 msgstr "Gerade führt er zu"
 
 #. translators: %s: number of the rule
-#: includes/admin.php:1217
+#: includes/admin.php:1308
 #, php-format
 msgid "rule %s"
 msgstr "Regel %s"
 
 #. translators: %d: HTTP status
-#: includes/admin.php:1222
+#: includes/admin.php:1313
 #, php-format
 msgid "Right now it answers with status %d."
 msgstr "Gerade antwortet er mit Status %d."
 
-#: includes/admin.php:1244
+#: includes/admin.php:1335
 msgid "This short link was made for a Nextcloud share. It ends with the share and is then deleted; for 60 days its address leads to Nextcloud, then it is free again."
 msgstr "Dieser Kurzlink wurde für eine Nextcloud-Freigabe angelegt. Er endet mit der Freigabe und wird dann gelöscht; 60 Tage lang führt seine Adresse danach zur Nextcloud, dann ist sie wieder frei."
 
-#: includes/admin.php:1246
+#: includes/admin.php:1337
 msgid "Target and end come from the share – change them in Nextcloud."
 msgstr "Ziel und Ende kommen aus der Freigabe – ändere sie in Nextcloud."
 
-#: includes/admin.php:1246
+#: includes/admin.php:1337
 msgid "Where should the short link lead?"
 msgstr "Wohin soll der Kurzlink führen?"
 
-#: includes/admin.php:1252
+#: includes/admin.php:1343
 msgid "Never – as long as the share exists"
 msgstr "Nie – solange es die Freigabe gibt"
 
-#: includes/admin.php:1257
+#: includes/admin.php:1348
 msgid "Posts and pages are followed by ID – the short link keeps working when their address changes."
 msgstr "Beiträge und Seiten werden über ihre ID verfolgt – der Kurzlink funktioniert weiter, auch wenn sich ihre Adresse ändert."
 
-#: includes/admin.php:1261
+#: includes/admin.php:1357
 msgid "Only for you, e.g. “Poster 725 years”"
 msgstr "Nur für dich, z. B. „Plakat 725 Jahre“"
 
-#: includes/admin.php:1265
+#: includes/admin.php:1361
 msgid "How should the short link read?"
 msgstr "Wie soll der Kurzlink lauten?"
 
-#: includes/admin.php:1266
+#: includes/admin.php:1362
 msgid "Kind of short address"
 msgstr "Art der Kurzadresse"
 
-#: includes/admin.php:1268 includes/admin.php:1918 includes/admin.php:1926 includes/rest.php:339
+#: includes/admin.php:1364 includes/admin.php:2119 includes/admin.php:2127 includes/rest.php:381
 msgid "Random"
 msgstr "Zufällig"
 
-#: includes/admin.php:1268 includes/admin.php:1918 includes/admin.php:1926
+#: includes/admin.php:1364 includes/admin.php:2119 includes/admin.php:2127
 msgid "Short and unique, e.g. k7mq4"
 msgstr "Kurz und eindeutig, z. B. k7mq4"
 
-#: includes/admin.php:1269 includes/admin.php:1917 includes/admin.php:1927 includes/rest.php:340
+#: includes/admin.php:1365 includes/admin.php:2118 includes/admin.php:2128 includes/rest.php:382
 msgid "Memorable"
 msgstr "Gut merkbar"
 
-#: includes/admin.php:1269 includes/admin.php:1917 includes/admin.php:1927
+#: includes/admin.php:1365 includes/admin.php:2118 includes/admin.php:2128
 msgid "Two words, e.g. blue-couch"
 msgstr "Zwei Wörter, z. B. blaue-couch"
 
-#: includes/admin.php:1270 includes/admin.php:1916 includes/rest.php:341
+#: includes/admin.php:1366 includes/admin.php:2117 includes/rest.php:383
 msgid "From the title"
 msgstr "Aus dem Titel"
 
-#: includes/admin.php:1270 includes/admin.php:1916
+#: includes/admin.php:1366 includes/admin.php:2117
 msgid "The first words of the title"
 msgstr "Die ersten Wörter des Titels"
 
-#: includes/admin.php:1271
+#: includes/admin.php:1367
 msgid "My own"
 msgstr "Selbst vergeben"
 
-#: includes/admin.php:1271
+#: includes/admin.php:1367
 msgid "Type whatever you like"
 msgstr "Frei nach Wunsch"
 
-#: includes/admin.php:1278
+#: includes/admin.php:1374
 msgid "New suggestion"
 msgstr "Neuer Vorschlag"
 
-#: includes/admin.php:1283
+#: includes/admin.php:1382
+msgid "Use this short address for this link anyway"
+msgstr "Diese Kurzadresse trotzdem für diesen Link verwenden"
+
+#: includes/admin.php:1395
 #, php-format
 msgid "What happens to the old short address “%s”?"
 msgstr "Was passiert mit der alten Kurzadresse „%s“?"
 
 #. translators: %s: old short address
-#: includes/admin.php:1284
+#: includes/admin.php:1396
 msgid "Keep it working as an additional address"
 msgstr "Weiter als zusätzliche Adresse nutzen"
 
 #. translators: %s: old short address
-#: includes/admin.php:1285
+#: includes/admin.php:1397
 msgid "Retire it – it then answers “gone” (410) and is never handed out again"
 msgstr "Stilllegen – sie meldet dann „nicht mehr vorhanden“ (410) und wird nie wieder vergeben"
 
-#: includes/admin.php:1291
+#: includes/admin.php:1403
 msgid "More options"
 msgstr "Weitere Optionen"
 
 #. translators: %s: example of the short form
-#: includes/admin.php:1296
+#: includes/admin.php:1408
 #, php-format
 msgid "Also as short form %s"
 msgstr "Auch als Kurzform %s"
 
 #. translators: %s: example of the short form
-#: includes/admin.php:1296
+#: includes/admin.php:1408
 msgid "Only works as long as the site has no content at that address – existing pages always win, the link with prefix keeps working."
 msgstr "Funktioniert nur, solange die Website unter dieser Adresse keinen Inhalt hat – bestehende Seiten haben immer Vorrang, der Link mit Präfix funktioniert weiter."
 
 #. translators: %s: QR prefix
-#: includes/admin.php:1304
+#: includes/admin.php:1416
 #, php-format
 msgid "QR code uses the same short address (/%s/…)"
 msgstr "QR-Code nutzt dieselbe Kurzadresse (/%s/…)"
 
 #. translators: %s: QR prefix
-#: includes/admin.php:1304
+#: includes/admin.php:1416
 msgid "Switch off to give printed codes an address of their own."
 msgstr "Ausschalten, um gedruckten Codes eine eigene Adresse zu geben."
 
-#: includes/admin.php:1316
+#: includes/admin.php:1428
 msgid "Earlier short addresses"
 msgstr "Frühere Kurzadressen"
 
-#: includes/admin.php:1319
+#: includes/admin.php:1431
 msgid "still works"
 msgstr "funktioniert weiter"
 
-#: includes/admin.php:1319
+#: includes/admin.php:1431
 msgid "retired"
 msgstr "stillgelegt"
 
-#: includes/admin.php:1320
+#: includes/admin.php:1432
 msgid "Release"
 msgstr "Freigeben"
 
-#: includes/admin.php:1329
+#: includes/admin.php:1441
 msgid "When should the short link work?"
 msgstr "Wann soll der Kurzlink funktionieren?"
 
-#: includes/admin.php:1329
+#: includes/admin.php:1441
 msgid "Right away, without an end"
 msgstr "Sofort, ohne Ende"
 
-#: includes/admin.php:1330 includes/admin.php:1338
+#: includes/admin.php:1442 includes/admin.php:1450
 msgid "Start"
 msgstr "Start"
 
-#: includes/admin.php:1332
+#: includes/admin.php:1444
 msgid "Right away"
 msgstr "Sofort"
 
-#: includes/admin.php:1332
+#: includes/admin.php:1444
 msgid "Works as soon as it is saved."
 msgstr "Funktioniert, sobald er gespeichert ist."
 
-#: includes/admin.php:1333
+#: includes/admin.php:1445
 msgid "From a date"
 msgstr "Ab einem Datum"
 
-#: includes/admin.php:1333
+#: includes/admin.php:1445
 msgid "Starts at a time you choose."
 msgstr "Startet zu einem Zeitpunkt deiner Wahl."
 
-#: includes/admin.php:1334
+#: includes/admin.php:1446
 msgid "With publication"
 msgstr "Mit Veröffentlichung"
 
-#: includes/admin.php:1334
+#: includes/admin.php:1446
 msgid "Waits until the content is published."
 msgstr "Wartet, bis der Inhalt veröffentlicht ist."
 
-#: includes/admin.php:1340
+#: includes/admin.php:1452
 msgid "Empty = never"
 msgstr "Leer = nie"
 
-#: includes/admin.php:1343
+#: includes/admin.php:1455
 msgid "Before the start and after expiry lead to"
 msgstr "Vor dem Start und nach dem Ablauf führen zu"
 
-#: includes/admin.php:1345
+#: includes/admin.php:1457
 #, php-format
 msgid "Empty = “not found” before the start and “gone” after expiry. Times in the site’s time zone (%s)."
 msgstr "Leer = „nicht gefunden“ vor dem Start und „nicht mehr vorhanden“ nach dem Ablauf. Zeiten in der Zeitzone der Website (%s)."
 
 #. translators: %s: time zone
-#: includes/admin.php:1348
+#: includes/admin.php:1460
 msgid "Maximum number of visits"
 msgstr "Höchstzahl an Aufrufen"
 
-#: includes/admin.php:1352
+#: includes/admin.php:1464
 #, php-format
 msgid "%s so far"
 msgstr "bisher %s"
 
 #. translators: 1: clicks so far, 2: limit
-#: includes/admin.php:1354 includes/rest.php:372
+#: includes/admin.php:1466 includes/rest.php:414
 msgid "Reset counter"
 msgstr "Zähler zurücksetzen"
 
-#: includes/admin.php:1358
+#: includes/admin.php:1470
 msgid "Empty = no limit. Once reached, the link behaves as if it had expired. Bots, link previews and logged-in editors do not count."
 msgstr "Leer = kein Limit. Ist es erreicht, verhält sich der Link wie abgelaufen. Bots, Link-Vorschauen und angemeldete Redakteure zählen nicht."
 
-#: includes/admin.php:1362
+#: includes/admin.php:1474
 msgid "Different targets by date and time"
 msgstr "Unterschiedliche Ziele nach Datum und Uhrzeit"
 
-#: includes/admin.php:1362
+#: includes/admin.php:1474
 msgid "The first rule that fits right now decides where the link leads. If none fits, the target above applies. Example: during the festival to the programme, in the evening to the stage plan."
 msgstr "Die erste Regel, die gerade passt, bestimmt das Ziel. Passt keine, gilt das Ziel oben. Beispiel: während des Festes zum Programm, abends zum Bühnenplan."
 
-#: includes/admin.php:1371
+#: includes/admin.php:1483
 msgid "Add rule"
 msgstr "Regel hinzufügen"
 
-#: includes/admin.php:1395
+#: includes/admin.php:1507
 msgid "The QR code contains the short link – time window and rules also apply to printed codes."
 msgstr "Der QR-Code enthält den Kurzlink – Zeitfenster und Regeln gelten auch für gedruckte Codes."
 
-#: includes/admin.php:1395
+#: includes/admin.php:1507
 msgid "Designed"
 msgstr "Gestaltet"
 
-#: includes/admin.php:1398
+#: includes/admin.php:1510
 msgid "Create QR code"
 msgstr "QR-Code erstellen"
 
-#: includes/admin.php:1405 includes/admin.php:1457
+#: includes/admin.php:1517 includes/admin.php:1569
 msgid "Scan me"
 msgstr "Einscannen"
 
-#: includes/admin.php:1414 includes/admin.php:1421
+#: includes/admin.php:1526 includes/admin.php:1533
 msgid "Dots"
 msgstr "Punkte"
 
-#: includes/admin.php:1419
+#: includes/admin.php:1531
 msgid "Squares"
 msgstr "Quadrate"
 
-#: includes/admin.php:1420 includes/admin.php:1434
+#: includes/admin.php:1532 includes/admin.php:1546
 msgid "Rounded"
 msgstr "Abgerundet"
 
-#: includes/admin.php:1422
+#: includes/admin.php:1534
 msgid "Connected"
 msgstr "Verbunden"
 
-#: includes/admin.php:1428
+#: includes/admin.php:1540
 msgid "Corners"
 msgstr "Ecken"
 
-#: includes/admin.php:1433
+#: includes/admin.php:1545
 msgid "Square"
 msgstr "Eckig"
 
-#: includes/admin.php:1435
+#: includes/admin.php:1547
 msgid "Round"
 msgstr "Rund"
 
-#: includes/admin.php:1441
+#: includes/admin.php:1553
 msgid "Colour"
 msgstr "Farbe"
 
-#: includes/admin.php:1442
+#: includes/admin.php:1554
 msgid "Background"
 msgstr "Hintergrund"
 
-#: includes/admin.php:1443
+#: includes/admin.php:1555
 msgid "Transparent"
 msgstr "Transparent"
 
-#: includes/admin.php:1446
+#: includes/admin.php:1558
 msgid "Call to action"
 msgstr "Aufruf"
 
-#: includes/admin.php:1452
+#: includes/admin.php:1564
 msgid "Pill below"
 msgstr "Pille darunter"
 
-#: includes/admin.php:1453
+#: includes/admin.php:1565
 msgid "Frame with pill"
 msgstr "Rahmen mit Pille"
 
-#: includes/admin.php:1460
+#: includes/admin.php:1572
 msgid "Logo or symbol"
 msgstr "Logo oder Symbol"
 
-#: includes/admin.php:1461
+#: includes/admin.php:1573
 msgid "From the media library …"
 msgstr "Aus der Mediathek …"
 
-#: includes/admin.php:1462
+#: includes/admin.php:1574
 msgid "Remove logo"
 msgstr "Logo entfernen"
 
-#: includes/admin.php:1463
+#: includes/admin.php:1575
 msgid "Size"
 msgstr "Größe"
 
-#: includes/admin.php:1466
+#: includes/admin.php:1578
 msgid "Compact code (address in capitals)"
 msgstr "Kompakter Code (Adresse in Großbuchstaben)"
 
-#: includes/admin.php:1467
+#: includes/admin.php:1579
 msgid "Show the short link below the code"
 msgstr "Kurzlink unter dem Code anzeigen"
 
-#: includes/admin.php:1468
+#: includes/admin.php:1580
 msgid "For people who cannot scan – they type the short link, visits count as link, not as QR code."
 msgstr "Für alle, die nicht scannen können – sie tippen den Kurzlink ab, gezählt wird dann als Link, nicht als QR-Code."
 
-#: includes/admin.php:1475
+#: includes/admin.php:1587
 msgid "PNG size"
 msgstr "PNG-Größe"
 
-#: includes/admin.php:1479
+#: includes/admin.php:1591
 msgid "Save to media library"
 msgstr "In Mediathek speichern"
 
-#: includes/admin.php:1480
+#: includes/admin.php:1592
 msgid "SVG and PDF are vector files for print. The design is stored with the short link when you save it."
 msgstr "SVG und PDF sind Vektordateien für den Druck. Die Gestaltung wird beim Speichern mit dem Kurzlink gesichert."
 
-#: includes/admin.php:1499
+#: includes/admin.php:1611
 msgid "Link"
 msgstr "Link"
 
-#: includes/admin.php:1499 includes/rest.php:345
+#: includes/admin.php:1611 includes/rest.php:387
 msgid "Short form"
 msgstr "Kurzform"
 
-#: includes/admin.php:1499 includes/admin.php:1934 includes/admin.php:1935
+#: includes/admin.php:1611 includes/admin.php:2135 includes/admin.php:2136
 msgid "Link-in-bio page"
 msgstr "Link-in-Bio-Seite"
 
-#: includes/admin.php:1499
+#: includes/admin.php:1611
 msgid "Wallet"
 msgstr "Wallet"
 
-#: includes/admin.php:1499
+#: includes/admin.php:1611
 msgid "Wallet: added"
 msgstr "Wallet: hinzugefügt"
 
-#: includes/admin.php:1500
+#: includes/admin.php:1612
 msgid "Desktop"
 msgstr "Desktop"
 
-#: includes/admin.php:1500
+#: includes/admin.php:1612
 msgid "Mobile"
 msgstr "Handy"
 
-#: includes/admin.php:1501
+#: includes/admin.php:1613
 msgid "Counted without IP addresses or cookies. Bots and link previews are left out."
 msgstr "Gezählt ohne IP-Adressen und Cookies. Bots und Link-Vorschauen bleiben außen vor."
 
 #. translators: %d: number of days
-#: includes/admin.php:1504 includes/admin.php:1507
+#: includes/admin.php:1616 includes/admin.php:1619
 #, php-format
 msgid "%d days"
 msgstr "%d Tage"
 
 #. translators: %d: number of days
-#: includes/admin.php:1505
+#: includes/admin.php:1617
 msgid "Period"
 msgstr "Zeitraum"
 
-#: includes/admin.php:1516
+#: includes/admin.php:1628
 msgid "Source"
 msgstr "Quelle"
 
-#: includes/admin.php:1518
+#: includes/admin.php:1630
 msgid "Referring sites"
 msgstr "Verweisende Seiten"
 
-#: includes/admin.php:1538
+#: includes/admin.php:1650
 msgid "Export as CSV"
 msgstr "Als CSV exportieren"
 
-#: includes/admin.php:1543 includes/rest.php:376
+#: includes/admin.php:1655 includes/rest.php:418
 msgid "Save short link"
 msgstr "Kurzlink speichern"
 
-#: includes/admin.php:1543 includes/admin.php:2249 includes/rest.php:342
+#: includes/admin.php:1655 includes/admin.php:2450 includes/rest.php:384
 msgid "Create short link"
 msgstr "Kurzlink anlegen"
 
-#: includes/admin.php:1546
+#: includes/admin.php:1658
 msgid "Delete short link"
 msgstr "Kurzlink löschen"
 
-#: includes/admin.php:1591 includes/admin.php:1706 includes/admin.php:1730 includes/admin.php:1751 includes/admin.php:1770 includes/admin.php:1784 includes/admin.php:2048 includes/admin.php:2119 includes/admin.php:2179 includes/network.php:286 includes/network.php:299 includes/wallet-admin.php:328 includes/wallet-admin.php:332
+#: includes/admin.php:1703 includes/admin.php:1846 includes/admin.php:1870 includes/admin.php:1891 includes/admin.php:1913 includes/admin.php:1953 includes/admin.php:1971 includes/admin.php:1985 includes/admin.php:2249 includes/admin.php:2320 includes/admin.php:2380 includes/network.php:286 includes/network.php:299 includes/wallet-admin.php:328 includes/wallet-admin.php:332
 msgid "You are not allowed to do this."
 msgstr "Dazu fehlt dir die Berechtigung."
 
-#: includes/admin.php:1811 includes/network.php:96
+#: includes/admin.php:1764 includes/store.php:1051
+msgid "The end of a temporary change must lie in the future."
+msgstr "Das Ende einer befristeten Änderung muss in der Zukunft liegen."
+
+#: includes/admin.php:1769 includes/store.php:1029
+msgid "This short address cannot be handed over for a while – only for good."
+msgstr "Diese Kurzadresse kann nicht befristet abgegeben werden – nur dauerhaft."
+
+#: includes/admin.php:1924
+msgid "Please choose a post or a page."
+msgstr "Bitte wähle einen Beitrag oder eine Seite."
+
+#: includes/admin.php:2012 includes/network.php:96
 msgid "3 months"
 msgstr "3 Monate"
 
-#: includes/admin.php:1812 includes/network.php:97
+#: includes/admin.php:2013 includes/network.php:97
 msgid "1 year"
 msgstr "1 Jahr"
 
-#: includes/admin.php:1813 includes/network.php:98
+#: includes/admin.php:2014 includes/network.php:98
 msgid "2 years"
 msgstr "2 Jahre"
 
-#: includes/admin.php:1814 includes/network.php:99
+#: includes/admin.php:2015 includes/network.php:99
 msgid "Forever"
 msgstr "Für immer"
 
-#: includes/admin.php:1817 includes/admin.php:1863
+#: includes/admin.php:2018 includes/admin.php:2064
 msgid "Addresses"
 msgstr "Adressen"
 
-#: includes/admin.php:1818 includes/admin.php:1889 includes/admin.php:1898
+#: includes/admin.php:2019 includes/admin.php:2090 includes/admin.php:2099
 msgid "Default target"
 msgstr "Standard-Ziel"
 
-#: includes/admin.php:1819 includes/admin.php:1906
+#: includes/admin.php:2020 includes/admin.php:2107
 msgid "Create automatically"
 msgstr "Automatisch anlegen"
 
-#: includes/admin.php:1820 includes/admin.php:1934
+#: includes/admin.php:2021 includes/admin.php:2135
 msgid "Social media"
 msgstr "Soziale Medien"
 
-#: includes/admin.php:1821 includes/admin.php:1960
+#: includes/admin.php:2022 includes/admin.php:2161
 msgid "Maintenance mode"
 msgstr "Wartungsmodus"
 
-#: includes/admin.php:1823 includes/admin.php:1994
+#: includes/admin.php:2024 includes/admin.php:2195
 msgid "Statistics"
 msgstr "Statistik"
 
-#: includes/admin.php:1824
+#: includes/admin.php:2025
 msgid "Existing content"
 msgstr "Vorhandene Inhalte"
 
-#: includes/admin.php:1825 includes/admin.php:2029 includes/admin.php:2033 includes/admin.php:2035
+#: includes/admin.php:2026 includes/admin.php:2230 includes/admin.php:2234 includes/admin.php:2236
 msgid "Import"
 msgstr "Importieren"
 
-#: includes/admin.php:1863
+#: includes/admin.php:2064
 msgid "Under which paths short links and QR codes live."
 msgstr "Unter welchen Pfaden Kurzlinks und QR-Codes erreichbar sind."
 
-#: includes/admin.php:1866
+#: includes/admin.php:2067
 msgid "Links"
 msgstr "Links"
 
-#: includes/admin.php:1868
+#: includes/admin.php:2069
 msgid "QR codes"
 msgstr "QR-Codes"
 
-#: includes/admin.php:1871
+#: includes/admin.php:2072
 msgid "Wallet cards"
 msgstr "Wallet-Karten"
 
-#: includes/admin.php:1875
+#: includes/admin.php:2076
 msgid "Changing a prefix changes all short links – printed QR codes then stop working. Best decide once."
 msgstr "Ein neues Präfix ändert alle Kurzlinks – gedruckte QR-Codes funktionieren dann nicht mehr. Am besten einmal festlegen."
 
-#: includes/admin.php:1878 includes/admin.php:2005
+#: includes/admin.php:2079 includes/admin.php:2206
 msgid "Set for the whole network."
 msgstr "Für das ganze Netzwerk festgelegt."
 
-#: includes/admin.php:1881 includes/network.php:189
+#: includes/admin.php:2082 includes/network.php:189
 msgid "Allow the short form without prefix (example.com/slug) – only used where the site has no content"
 msgstr "Kurzform ohne Präfix erlauben (example.com/kurz) – greift nur, wo die Website keinen Inhalt hat"
 
-#: includes/admin.php:1884
+#: includes/admin.php:2085
 msgid "New memorable and own short addresses also get the short form without prefix"
 msgstr "Neue merkbare und selbst vergebene Kurzadressen bekommen auch die Kurzform ohne Präfix"
 
-#: includes/admin.php:1886
+#: includes/admin.php:2087
 msgid "Pass parameters such as ?utm_source=… on to the target"
 msgstr "Parameter wie ?utm_source=… an das Ziel weitergeben"
 
-#: includes/admin.php:1889
+#: includes/admin.php:2090
 msgid "Where visitors go when a short link does not lead anywhere – instead of a “not found” page."
 msgstr "Wohin Besucher kommen, wenn ein Kurzlink gerade nirgendwohin führt – statt einer „Nicht gefunden“-Seite."
 
-#: includes/admin.php:1892 includes/admin.php:1974
+#: includes/admin.php:2093 includes/admin.php:2175
 msgid "“Not found” or “gone” as usual."
 msgstr "Wie gewohnt „nicht gefunden“ oder „nicht mehr vorhanden“."
 
-#: includes/admin.php:1893
+#: includes/admin.php:2094
 msgid "Visitors land on the home page."
 msgstr "Besucher landen auf der Startseite."
 
-#: includes/admin.php:1894
+#: includes/admin.php:2095
 msgid "My choice"
 msgstr "Eigene Auswahl"
 
-#: includes/admin.php:1894
+#: includes/admin.php:2095
 msgid "A page, a post, a short link or a URL."
 msgstr "Eine Seite, ein Beitrag, ein Kurzlink oder eine URL."
 
-#: includes/admin.php:1901
+#: includes/admin.php:2102
 msgid "For unknown short addresses"
 msgstr "Bei unbekannten Kurzadressen"
 
-#: includes/admin.php:1901
+#: includes/admin.php:2102
 msgid "e.g. a mistyped example.com/s/…"
 msgstr "z. B. ein vertipptes example.com/s/…"
 
-#: includes/admin.php:1902
+#: includes/admin.php:2103
 msgid "For short links that do not lead anywhere right now"
 msgstr "Bei Kurzlinks, die gerade nirgendwohin führen"
 
-#: includes/admin.php:1902
+#: includes/admin.php:2103
 msgid "Not started yet, expired, limit reached, paused or retired – unless the link has a fallback of its own."
 msgstr "Noch nicht gestartet, abgelaufen, Limit erreicht, pausiert oder stillgelegt – außer der Link hat ein eigenes Ersatzziel."
 
-#: includes/admin.php:1903
+#: includes/admin.php:2104
 msgid "Hide buttons to such short links"
 msgstr "Knöpfe zu solchen Kurzlinks ausblenden"
 
-#: includes/admin.php:1903
+#: includes/admin.php:2104
 msgid "A button on this site that points to a short link only shows while the link leads to its target: it appears when the link starts and disappears when it ends, is paused, has reached its limit or leads back to the page the button is on."
 msgstr "Ein Knopf auf dieser Website, der auf einen Kurzlink zeigt, erscheint nur, solange der Link zu seinem Ziel führt: Er taucht auf, wenn der Link startet, und verschwindet, wenn er abläuft, pausiert ist, sein Limit erreicht hat oder zurück auf die Seite führt, auf der der Knopf steht."
 
-#: includes/admin.php:1906
+#: includes/admin.php:2107
 msgid "When something of these types is published for the first time it gets a short link that starts with the publication."
 msgstr "Wird etwas dieser Art zum ersten Mal veröffentlicht, bekommt es einen Kurzlink, der mit der Veröffentlichung startet."
 
-#: includes/admin.php:1906 includes/admin.php:1934 includes/admin.php:1984
+#: includes/admin.php:2107 includes/admin.php:2135 includes/admin.php:2185
 msgid "Off"
 msgstr "Aus"
 
-#: includes/admin.php:1913
+#: includes/admin.php:2114
 msgid "Short address for posts and pages"
 msgstr "Kurzadresse für Beiträge und Seiten"
 
-#: includes/admin.php:1923
+#: includes/admin.php:2124
 msgid "Short address for all other targets"
 msgstr "Kurzadresse für alle anderen Ziele"
 
-#: includes/admin.php:1930
+#: includes/admin.php:2131
 msgid "The default for new short links – each link can still get a different kind."
 msgstr "Die Vorgabe für neue Kurzlinks – jeder Link kann trotzdem eine andere Art bekommen."
 
-#: includes/admin.php:1934
+#: includes/admin.php:2135
 msgid "Link previews for posts and pages always come straight from the content – there is nothing to set up for them."
 msgstr "Link-Vorschauen für Beiträge und Seiten kommen immer direkt aus dem Inhalt – dafür ist nichts einzurichten."
 
-#: includes/admin.php:1935
+#: includes/admin.php:2136
 msgid "A simple page with buttons for chosen short links – for the link in your Instagram, TikTok or Mastodon profile. Name, tagline and icon come from the site settings."
 msgstr "Eine schlichte Seite mit Knöpfen für ausgewählte Kurzlinks – für den Link im Instagram-, TikTok- oder Mastodon-Profil. Name, Untertitel und Icon kommen aus den Website-Einstellungen."
 
-#: includes/admin.php:1937
+#: includes/admin.php:2138
 msgid "Address of the page"
 msgstr "Adresse der Seite"
 
-#: includes/admin.php:1942
+#: includes/admin.php:2143
 msgid "Which short links appear is chosen at each short link under “Sharing”."
 msgstr "Welche Kurzlinks erscheinen, wählst du beim jeweiligen Kurzlink unter „Teilen“."
 
-#: includes/admin.php:1944
+#: includes/admin.php:2145
 msgid "New short links add UTM parameters"
 msgstr "Neue Kurzlinks hängen UTM-Parameter an"
 
-#: includes/admin.php:1944
+#: includes/admin.php:2145
 msgid "Can be changed per short link."
 msgstr "Pro Kurzlink änderbar."
 
-#: includes/admin.php:1948
+#: includes/admin.php:2149
 msgid "Home page and error page"
 msgstr "Startseite und Fehlerseite"
 
-#: includes/admin.php:1948
+#: includes/admin.php:2149
 msgid "The short domain says in a few words what it is, and catches short links that have ended or do not exist. The lead comes from the site’s tagline."
 msgstr "Die Kurzdomain sagt in wenigen Worten, wofür sie da ist, und fängt Kurzlinks ab, die abgelaufen sind oder nicht existieren. Der Leitsatz kommt aus dem Untertitel der Website."
 
-#: includes/admin.php:1950
+#: includes/admin.php:2151
 msgid "Imprint"
 msgstr "Impressum"
 
-#: includes/admin.php:1951
+#: includes/admin.php:2152
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: includes/admin.php:1953
+#: includes/admin.php:2154
 msgid "Shown at the foot of both pages. Empty = a page of this site named “impressum” or “imprint”, and its privacy policy page."
 msgstr "Stehen am Fuß beider Seiten. Leer = eine Seite dieser Website namens „impressum“ oder „imprint“ und ihre Datenschutzseite."
 
-#: includes/admin.php:1954
+#: includes/admin.php:2155
 msgid "Open the home page"
 msgstr "Startseite öffnen"
 
-#: includes/admin.php:1960
+#: includes/admin.php:2161
 msgid "How short links and the maintenance mode of Clean Maintenance work together on this site. The same setting appears in the maintenance mode settings."
 msgstr "Wie Kurzlinks und der Wartungsmodus von Clean Maintenance auf dieser Website zusammenspielen. Dieselbe Einstellung erscheint auch in den Wartungsmodus-Einstellungen."
 
-#: includes/admin.php:1962
+#: includes/admin.php:2163
 msgid "While maintenance mode is on"
 msgstr "Bei eingeschaltetem Wartungsmodus"
 
-#: includes/admin.php:1965
+#: includes/admin.php:2166
 msgid "Redirect as usual"
 msgstr "Wie gewohnt weiterleiten"
 
-#: includes/admin.php:1965
+#: includes/admin.php:2166
 msgid "Short links work; pages of this site show the maintenance page."
 msgstr "Kurzlinks funktionieren; Seiten dieser Website zeigen die Wartungsseite."
 
-#: includes/admin.php:1966
+#: includes/admin.php:2167
 msgid "Let targets through"
 msgstr "Ziele durchlassen"
 
-#: includes/admin.php:1966
+#: includes/admin.php:2167
 msgid "Pages that active short links lead to stay reachable."
 msgstr "Seiten, zu denen aktive Kurzlinks führen, bleiben erreichbar."
 
-#: includes/admin.php:1967
+#: includes/admin.php:2168
 msgid "Pause short links"
 msgstr "Kurzlinks pausieren"
 
-#: includes/admin.php:1967
+#: includes/admin.php:2168
 msgid "Short links show the maintenance page too."
 msgstr "Auch Kurzlinks zeigen die Wartungsseite."
 
-#: includes/admin.php:1971
+#: includes/admin.php:2172
 msgid "Short links that do not work"
 msgstr "Kurzlinks, die nicht funktionieren"
 
-#: includes/admin.php:1974
+#: includes/admin.php:2175
 msgid "Error page"
 msgstr "Fehlerseite"
 
-#: includes/admin.php:1975
+#: includes/admin.php:2176
 msgid "Maintenance page when temporary"
 msgstr "Wartungsseite, wenn vorübergehend"
 
-#: includes/admin.php:1975
+#: includes/admin.php:2176
 msgid "For targets that are only temporarily unreachable."
 msgstr "Bei Zielen, die nur vorübergehend nicht erreichbar sind."
 
-#: includes/admin.php:1976
+#: includes/admin.php:2177
 msgid "Always the maintenance page"
 msgstr "Immer die Wartungsseite"
 
-#: includes/admin.php:1976
+#: includes/admin.php:2177
 msgid "Instead of every error page – also without maintenance mode."
 msgstr "Statt jeder Fehlerseite – auch ohne Wartungsmodus."
 
-#: includes/admin.php:1979
+#: includes/admin.php:2180
 msgid "A fallback of the short link and the default target always come first."
 msgstr "Ein Ersatzziel des Kurzlinks und das Standard-Ziel haben immer Vorrang."
 
-#: includes/admin.php:1984
+#: includes/admin.php:2185
 msgid "Checks whether short links answer and whether their targets can still be reached. Only the target addresses are requested – nothing else is sent."
 msgstr "Prüft, ob Kurzlinks antworten und ob ihre Ziele noch erreichbar sind. Abgerufen werden nur die Zieladressen – sonst wird nichts gesendet."
 
-#: includes/admin.php:1984
+#: includes/admin.php:2185
 msgid "Daily"
 msgstr "Täglich"
 
-#: includes/admin.php:1985
+#: includes/admin.php:2186
 msgid "Check automatically once a day"
 msgstr "Einmal täglich automatisch prüfen"
 
-#: includes/admin.php:1985
+#: includes/admin.php:2186
 msgid "Up to 25 short links per day, the ones checked longest ago first. New and changed links are checked when you save them."
 msgstr "Bis zu 25 Kurzlinks pro Tag, die am längsten nicht geprüften zuerst. Neue und geänderte Links werden beim Speichern geprüft."
 
-#: includes/admin.php:1987
+#: includes/admin.php:2188
 msgid "Permanently unreachable after"
 msgstr "Dauerhaft nicht erreichbar nach"
 
-#: includes/admin.php:1988
+#: includes/admin.php:2189
 msgid "days"
 msgstr "Tagen"
 
-#: includes/admin.php:1989
+#: includes/admin.php:2190
 msgid "Until then an unreachable target counts as temporarily unreachable: “try again later” (503). Afterwards: “gone” (410). If the target answers again, the link works again."
 msgstr "Bis dahin gilt ein unerreichbares Ziel als vorübergehend nicht erreichbar: „später erneut versuchen“ (503). Danach: „nicht mehr vorhanden“ (410). Antwortet das Ziel wieder, funktioniert der Link wieder."
 
-#: includes/admin.php:1991
+#: includes/admin.php:2192
 msgid "Do not send visitors to unreachable targets"
 msgstr "Besucher nicht zu unerreichbaren Zielen schicken"
 
-#: includes/admin.php:1991
+#: includes/admin.php:2192
 msgid "If the check found a target unreachable, the link leads to its fallback instead – or to the default target, or the “not found” page."
 msgstr "Hat die Prüfung ein Ziel als unerreichbar erkannt, führt der Link stattdessen zu seinem Ersatzziel – sonst zum Standard-Ziel oder zur „Nicht gefunden“-Seite."
 
-#: includes/admin.php:1994 includes/network.php:197
+#: includes/admin.php:2195 includes/network.php:197
 msgid "Only daily totals are stored – no IP addresses, no cookies."
 msgstr "Gespeichert werden nur Tagessummen – keine IP-Adressen, keine Cookies."
 
-#: includes/admin.php:1995
+#: includes/admin.php:2196
 msgid "Also count visits of logged-in authors and editors"
 msgstr "Auch Aufrufe angemeldeter Autoren und Redakteure zählen"
 
-#: includes/admin.php:1997 includes/network.php:191
+#: includes/admin.php:2198 includes/network.php:191
 msgid "Keep statistics"
 msgstr "Statistik aufbewahren"
 
-#: includes/admin.php:2011 includes/network.php:233
+#: includes/admin.php:2212 includes/network.php:233
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
-#: includes/admin.php:2015
+#: includes/admin.php:2216
 msgid "Short links for existing content"
 msgstr "Kurzlinks für vorhandene Inhalte"
 
-#: includes/admin.php:2015
+#: includes/admin.php:2216
 msgid "One click gives every published item without a short link one – with the kind chosen above."
 msgstr "Ein Klick gibt jedem veröffentlichten Inhalt ohne Kurzlink einen – in der oben gewählten Art."
 
-#: includes/admin.php:2019
+#: includes/admin.php:2220
 msgid "Content type"
 msgstr "Inhaltstyp"
 
-#: includes/admin.php:2025
+#: includes/admin.php:2226
 msgid "Create short links"
 msgstr "Kurzlinks anlegen"
 
-#: includes/admin.php:2029
+#: includes/admin.php:2230
 msgid "One short link per line: short address ; target ; title – separated by semicolons or tabs. Targets on this site are recognised as posts and pages. Imported links also get the short form without prefix, so existing short links like example.com/abc keep working."
 msgstr "Ein Kurzlink pro Zeile: Kurzadresse ; Ziel ; Titel – getrennt durch Semikolon oder Tabulator. Ziele auf dieser Website werden als Beiträge und Seiten erkannt. Importierte Links bekommen auch die Kurzform ohne Präfix, damit bestehende Kurzlinks wie example.com/abc weiter funktionieren."
 
@@ -1683,6 +1850,31 @@ msgstr "E-Mail"
 #: includes/core.php:786
 msgid "Print"
 msgstr "Druck"
+
+#. translators: %s: what already uses the address, e.g. the title of a page
+#: includes/core.php:1622 includes/rest.php:403
+msgid "Active"
+msgstr "Aktiv"
+
+#: includes/core.php:1627 includes/rest.php:429
+msgid "Temporarily unreachable"
+msgstr "Vorübergehend nicht erreichbar"
+
+#: includes/core.php:1628 includes/rest.php:430
+msgid "Permanently unreachable"
+msgstr "Dauerhaft nicht erreichbar"
+
+#: includes/core.php:1668
+msgid "This address belongs to an invitation link and cannot be handed over."
+msgstr "Diese Adresse gehört zu einem Einladungslink und kann nicht abgegeben werden."
+
+#: includes/core.php:1672
+msgid "This address belongs to a Nextcloud share and follows it – change it in Nextcloud."
+msgstr "Diese Adresse gehört zu einer Nextcloud-Freigabe und folgt ihr – ändere sie in Nextcloud."
+
+#: includes/core.php:1676
+msgid "This is already an address of this short link."
+msgstr "Das ist schon eine Adresse dieses Kurzlinks."
 
 #: includes/dashboard.php:105
 msgid "All checked short links can be reached."
@@ -1861,111 +2053,111 @@ msgstr "Dieser Kurzlink ist nicht verfügbar."
 msgid "This content does not exist."
 msgstr "Diesen Inhalt gibt es nicht."
 
-#: includes/rest.php:337
+#: includes/rest.php:379
 msgid "This content has no short link yet."
 msgstr "Dieser Inhalt hat noch keinen Kurzlink."
 
-#: includes/rest.php:338
+#: includes/rest.php:380
 msgid "Ask an editor to create a short link."
 msgstr "Bitte eine Redakteurin oder einen Redakteur, einen Kurzlink anzulegen."
 
 #. translators: %d: number of visits
-#: includes/rest.php:348
+#: includes/rest.php:390
 #, php-format
 msgid "%d visits in the last 30 days"
 msgstr "%d Aufrufe in den letzten 30 Tagen"
 
-#: includes/rest.php:352
+#: includes/rest.php:394
 msgid "Changes its target by date and time"
 msgstr "Wechselt das Ziel nach Datum und Uhrzeit"
 
-#: includes/rest.php:353
+#: includes/rest.php:395
 msgid "Save the content once to create a short link."
 msgstr "Inhalt einmal speichern, um einen Kurzlink anzulegen."
 
-#: includes/rest.php:354
+#: includes/rest.php:396
 msgid "The short form is covered by this content’s own address and does not work – the link with prefix always does."
 msgstr "Die Kurzform wird von der Adresse eines Inhalts verdeckt und funktioniert nicht – der Link mit Präfix funktioniert immer."
 
-#: includes/rest.php:355
+#: includes/rest.php:397
 msgid "The short link could not be created."
 msgstr "Der Kurzlink konnte nicht angelegt werden."
 
-#: includes/rest.php:357
+#: includes/rest.php:399
 msgid "Keep the old address as an alias"
 msgstr "Alte Adresse als Alias behalten"
 
-#: includes/rest.php:358
+#: includes/rest.php:400
 msgid "Short form without prefix"
 msgstr "Kurzform ohne Präfix"
 
 #. translators: %s: what already uses the address, e.g. the title of a page
-#: includes/rest.php:360
+#: includes/rest.php:402
 #, php-format
 msgid "Taken by %s – the short form will not work."
 msgstr "Belegt durch %s – die Kurzform funktioniert nicht."
 
 #. translators: %s: what already uses the address, e.g. the title of a page
-#: includes/rest.php:362
+#: includes/rest.php:404
 msgid "Starts"
 msgstr "Beginnt"
 
 #. translators: %s: what already uses the address, e.g. the title of a page
-#: includes/rest.php:363
+#: includes/rest.php:405
 msgid "With the publication of this content."
 msgstr "Mit der Veröffentlichung dieses Inhalts."
 
 #. translators: %s: date and time the content is scheduled for
-#: includes/rest.php:365
+#: includes/rest.php:407
 #, php-format
 msgid "With the scheduled publication on %s."
 msgstr "Mit der geplanten Veröffentlichung am %s."
 
 #. translators: %s: date and time
-#: includes/rest.php:367
+#: includes/rest.php:409
 #, php-format
 msgid "Ends on %s – change it on the edit screen."
 msgstr "Endet am %s – änderbar auf der Bearbeiten-Seite."
 
 #. translators: %s: date and time
-#: includes/rest.php:368
+#: includes/rest.php:410
 msgid "Click limit"
 msgstr "Klicklimit"
 
 #. translators: %s: date and time
-#: includes/rest.php:369
+#: includes/rest.php:411
 msgid "0 = no limit"
 msgstr "0 = kein Limit"
 
 #. translators: 1: clicks so far, 2: limit
-#: includes/rest.php:371
+#: includes/rest.php:413
 #, php-format
 msgid "%1$d of %2$d clicks used"
 msgstr "%1$d von %2$d Klicks verbraucht"
 
 #. translators: 1: clicks so far, 2: limit
-#: includes/rest.php:374
+#: includes/rest.php:416
 msgid "Only takes effect without end, rules and limit."
 msgstr "Greift nur ohne Ende, Regeln und Limit."
 
-#: includes/rest.php:377
+#: includes/rest.php:419
 msgid "Saved."
 msgstr "Gespeichert."
 
-#: includes/rest.php:378
+#: includes/rest.php:420
 msgid "Saved together with the content, or right away with the button."
 msgstr "Wird mit dem Inhalt gespeichert – oder sofort über den Button."
 
-#: includes/rest.php:379 includes/store.php:851
+#: includes/rest.php:421 includes/store.php:866
 msgid "The short link could not be saved."
 msgstr "Der Kurzlink konnte nicht gespeichert werden."
 
-#: includes/rest.php:385
+#: includes/rest.php:427
 msgid "More: end, rules, QR design, invitations, statistics"
 msgstr "Mehr: Ende, Regeln, QR-Design, Einladungen, Statistik"
 
 #. translators: 1: title of the short link, 2: its address without https://
-#: includes/rest.php:425
+#: includes/rest.php:467
 #, php-format
 msgid "%1$s – %2$s"
 msgstr "%1$s – %2$s"
@@ -1994,7 +2186,7 @@ msgstr "Das ist die Adresse der Link-in-Bio-Seite."
 msgid "This short address was used before and is retired."
 msgstr "Diese Kurzadresse war schon vergeben und ist stillgelegt."
 
-#: includes/store.php:741 includes/store.php:795
+#: includes/store.php:741 includes/store.php:797 includes/store.php:822
 msgid "This short address is already taken."
 msgstr "Diese Kurzadresse ist schon vergeben."
 
@@ -2012,33 +2204,41 @@ msgstr "„%s“"
 msgid "The short address is not valid."
 msgstr "Die Kurzadresse ist ungültig."
 
-#: includes/store.php:801
+#: includes/store.php:803
 msgid "The QR short address is already taken."
 msgstr "Die QR-Kurzadresse ist schon vergeben."
 
-#: includes/store.php:805
+#: includes/store.php:807
 msgid "Please choose a target – a post, a page or a URL."
 msgstr "Bitte ein Ziel wählen – einen Beitrag, eine Seite oder eine URL."
 
-#: includes/store.php:808
+#: includes/store.php:810 includes/store.php:1054
 msgid "A short link cannot lead to itself."
 msgstr "Ein Kurzlink kann nicht zu sich selbst führen."
 
-#: includes/store.php:1363
+#: includes/store.php:1032
+msgid "Handed over for a while"
+msgstr "Befristet übergeben"
+
+#: includes/store.php:1048
+msgid "Please choose until when the change should last."
+msgstr "Bitte wähle, bis wann die Änderung gelten soll."
+
+#: includes/store.php:1561
 msgid "(deleted short link)"
 msgstr "(gelöschter Kurzlink)"
 
 #. translators: 1: title of the short link, 2: its short address
-#: includes/store.php:1367
+#: includes/store.php:1565
 #, php-format
 msgid "Short link %1$s (/%2$s)"
 msgstr "Kurzlink %1$s (/%2$s)"
 
-#: includes/store.php:1373
+#: includes/store.php:1571
 msgid "(deleted content)"
 msgstr "(gelöschter Inhalt)"
 
-#: includes/store.php:1376
+#: includes/store.php:1574
 msgid "(no title)"
 msgstr "(ohne Titel)"
 

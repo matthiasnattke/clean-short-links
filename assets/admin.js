@@ -116,9 +116,10 @@
 			list.hidden = true;
 			list.innerHTML = '';
 		}
+		var postsOnly = 'post' === box.getAttribute( 'data-only' );
 		var search = debounce( function () {
 			var q = input.value.trim();
-			if ( /^https?:\/\//i.test( q ) ) {
+			if ( ! postsOnly && /^https?:\/\//i.test( q ) ) {
 				value.value = q;
 				kind.textContent = T.urlTarget;
 				close();
@@ -136,7 +137,7 @@
 				api( { path: '/wp/v2/search?type=post&csl_skip=1&per_page=8&search=' + encodeURIComponent( q ) } ).catch( function () {
 					return [];
 				} ),
-				api( { path: '/clean-short-links/v1/links?skip=' + self + '&search=' + encodeURIComponent( q ) } ).catch( function () {
+				postsOnly ? Promise.resolve( [] ) : api( { path: '/clean-short-links/v1/links?skip=' + self + '&search=' + encodeURIComponent( q ) } ).catch( function () {
 					return [];
 				} ),
 			] ).then( function ( res ) {
@@ -145,7 +146,7 @@
 				} ).concat( res[ 1 ].map( function ( r ) {
 					return { value: 'link:' + r.id, label: r.title + ' (/' + D.prefix + '/' + r.slug + ')', kind: T.shortLink };
 				} ) );
-				if ( T.homePage.toLowerCase().indexOf( q.toLowerCase() ) === 0 || 'home'.indexOf( q.toLowerCase() ) === 0 ) {
+				if ( ! postsOnly && ( T.homePage.toLowerCase().indexOf( q.toLowerCase() ) === 0 || 'home'.indexOf( q.toLowerCase() ) === 0 ) ) {
 					rows.unshift( { value: 'home', label: T.homePage, kind: '' } );
 				}
 				list.innerHTML = '';
@@ -192,6 +193,43 @@
 	}
 	$$( '.csl-picker' ).forEach( initPicker );
 
+	/* ---- List: link a short link with a post or page, for good or for a while ---- */
+	document.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest( '.csl-retarget-open' );
+		if ( ! b ) {
+			return;
+		}
+		var f = document.getElementById( b.getAttribute( 'aria-controls' ) );
+		if ( f ) {
+			f.hidden = ! f.hidden;
+			b.setAttribute( 'aria-expanded', f.hidden ? 'false' : 'true' );
+			if ( ! f.hidden ) {
+				$( '.csl-picker-input', f ).focus();
+			}
+		}
+	} );
+	$$( '.csl-retarget' ).forEach( function ( f ) {
+		var until = $( 'input[name="until"]', f );
+		$$( 'input[name="mode"]', f ).forEach( function ( r ) {
+			r.addEventListener( 'change', function () {
+				until.required = 'temp' === r.value && r.checked;
+				if ( until.required ) {
+					until.focus();
+				}
+			} );
+		} );
+		until.addEventListener( 'input', function () {
+			$( 'input[name="mode"][value="temp"]', f ).checked = true;
+			until.required = true;
+		} );
+		f.addEventListener( 'submit', function ( e ) {
+			if ( ! $( 'input[name="target"]', f ).value ) {
+				e.preventDefault();
+				$( '.csl-picker-input', f ).focus();
+			}
+		} );
+	} );
+
 	var form = $( '#csl-form' );
 	if ( ! form ) {
 		return;
@@ -231,6 +269,7 @@
 				rootMsg.className = 'csl-root-msg' + ( r.root ? ' is-warn' : '' );
 			}
 			showHosts( r );
+			showTake( r );
 			var old = $( '.csl-old-slug' );
 			if ( old ) {
 				old.hidden = ! id || r.slug === original;
@@ -241,6 +280,91 @@
 		setKind( 'custom' );
 		check();
 	} );
+
+	/* ---- A short address in use: say whose it is, and hand it over only when asked ---- */
+	var take = $( '.csl-take' ), takeBox = $( '#csl-take' ), holder = null;
+	function fill( s, args ) {
+		var i = 0;
+		return s.replace( /%(\d+\$)?[sd]/g, function ( m, n ) {
+			return String( args[ n ? parseInt( n, 10 ) - 1 : i++ ] );
+		} );
+	}
+	var takeFor = '';
+	function showTake( r ) {
+		holder = ! r.ok && r.holder ? r.holder : null;
+		if ( ! take ) {
+			return;
+		}
+		// The answer to the question is for one address only: another address asks again.
+		if ( takeFor !== r.slug ) {
+			takeBox.checked = false;
+			takeFor = r.slug;
+		}
+		take.hidden = ! holder;
+		if ( ! holder ) {
+			takeBox.checked = false;
+			$( '.csl-take-how', take ).hidden = true;
+			return;
+		}
+		var h = holder;
+		$( '.csl-take-who', take ).textContent = h.deleted ? fill( T.takeDeleted, [ r.slug ] ) : fill( 'main' === h.kind ? T.takeMain : ( 'retired' === h.kind ? T.takeRetired : T.takeOther ), [ r.slug, h.title ] );
+		var facts = $( '.csl-take-facts', take );
+		facts.innerHTML = '';
+		var add = function ( text ) {
+			var li = document.createElement( 'li' );
+			li.textContent = text;
+			facts.appendChild( li );
+		};
+		if ( ! h.deleted ) {
+			add( fill( T.takeTarget, [ h.target ] ) );
+			add( fill( T.takeClicks, [ h.clicks, h.clicks30 ] ) );
+			add( fill( T.takeState, [ h.state ] ) );
+		}
+		$( '.csl-take-why', take ).hidden = h.allowed;
+		$( '.csl-take-why', take ).textContent = h.reason || '';
+		$( '.csl-take-ask', take ).hidden = ! h.allowed;
+		$( '.csl-take-temp', take ).hidden = ! h.temporary;
+		if ( ! h.temporary ) {
+			$( 'input[name="take_mode"][value="permanent"]', take ).checked = true;
+		}
+		$( '.csl-take-how', take ).hidden = ! takeBox.checked;
+		takeNote();
+	}
+	function takeNote() {
+		if ( ! holder ) {
+			return;
+		}
+		var temp = $( 'input[name="take_mode"][value="temp"]', take ).checked;
+		var notes = temp ? [ T.takeTempNote ] : [ T[ 'takeEffect_' + holder.effect ] || '' ];
+		if ( ! temp && ! holder.deleted ) {
+			notes.push( holder.wallet ? T.takeWallet : T.takePrinted );
+		}
+		$( '.csl-take-note', take ).textContent = notes.join( ' ' );
+		$( 'input[name="take_until"]', take ).required = temp;
+	}
+	if ( take ) {
+		takeBox.addEventListener( 'change', function () {
+			$( '.csl-take-how', take ).hidden = ! takeBox.checked;
+			takeNote();
+		} );
+		$$( 'input[name="take_mode"]', take ).forEach( function ( r ) {
+			r.addEventListener( 'change', takeNote );
+		} );
+		$( 'input[name="take_until"]', take ).addEventListener( 'input', function () {
+			$( 'input[name="take_mode"][value="temp"]', take ).checked = true;
+			takeNote();
+		} );
+		form.addEventListener( 'submit', function ( e ) {
+			if ( ! holder || ! takeBox.checked || ! holder.allowed ) {
+				return;
+			}
+			var temp = $( 'input[name="take_mode"][value="temp"]', take ).checked;
+			var q = holder.deleted ? fill( T.takeConfirmDeleted, [ slug.value ] ) : fill( temp ? T.takeConfirmTemp : T.takeConfirm, [ slug.value, holder.title, holder.target, holder.clicks ] );
+			if ( ! window.confirm( q ) ) {
+				e.preventDefault();
+			}
+		} );
+	}
 	// Further domains: the address as it reads there, and free alternatives when it is taken.
 	var hostsMsg = $( '.csl-hosts-msg' );
 	function showHosts( r ) {
