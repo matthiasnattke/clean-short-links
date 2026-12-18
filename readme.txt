@@ -4,7 +4,7 @@ Tags: short links, url shortener, qr code, redirect, statistics
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,13 @@ No. Clean Short Links works completely on its own. Only when the plugin Clean Mo
 Visits are only added up per day – no IP addresses, cookies or user IDs are stored. Only the host of a referring page is kept, never the full address.
 
 == Changelog ==
+
+= 0.6.1 =
+* …
+
+= 0.6.1 =
+* A lent address no longer leads to a link whose target the link check found unreachable – it goes the same way as that link's own visitors: to its fallback, otherwise "try again later".
+* German quotation marks around short link titles in target descriptions, e.g. in the "Until …" line of a temporary change.
 
 = 0.6.0 =
 * Hand over a short address that is in use: the edit screen says which link has it – title, target, visits and state – and takes it over only after you tick a box and confirm. The other link gets a new random address (or loses just that alias or QR address) and keeps its target, statistics, QR design and Wallet card. Retired addresses, also those of deleted links, can be released the same way. Addresses of invitation links, of Nextcloud shares and of other sites of the network stay protected.

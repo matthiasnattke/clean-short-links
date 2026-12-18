@@ -749,6 +749,23 @@ function target_broken( array $link, $target ) {
 }
 
 /**
+ * Which target a link leads to once the link check is taken into account: the resolved one,
+ * its fallback when the resolved one was found unreachable, or none.
+ *
+ * @param array  $link        Link with its check results.
+ * @param string $target      Target resolve() chose.
+ * @param bool   $skip_broken Whether the site skips unreachable targets.
+ * @return string Target to use; empty when there is none.
+ */
+function checked_target( array $link, $target, $skip_broken ) {
+	if ( ! $skip_broken || ! target_broken( $link, $target ) ) {
+		return $target;
+	}
+	$fallback = (string) ( $link['fallback'] ?? '' );
+	return '' !== $fallback && $fallback !== $target && ! target_broken( $link, $fallback ) ? $fallback : '';
+}
+
+/**
  * How unreachable is a link's target? Temporarily at first, permanently once it has been
  * unreachable without a break for the given number of days.
  *

@@ -156,7 +156,7 @@ msgstr "Diese Regel entfernen?"
 msgid "Short link"
 msgstr "Kurzlink"
 
-#: includes/admin.php:102 includes/admin.php:575 includes/admin.php:2029 includes/admin.php:2094 includes/store.php:1555
+#: includes/admin.php:102 includes/admin.php:575 includes/admin.php:2029 includes/admin.php:2094 includes/store.php:1564
 msgid "Home page"
 msgstr "Startseite"
 
@@ -382,21 +382,21 @@ msgid "All"
 msgstr "Alle"
 
 #. translators: %d: number of visits
-#: includes/admin.php:374 includes/core.php:1623 includes/dashboard.php:75 includes/rest.php:391
+#: includes/admin.php:374 includes/core.php:1640 includes/dashboard.php:75 includes/rest.php:391
 msgid "Starts later"
 msgstr "Startet später"
 
 #. translators: %d: number of visits
-#: includes/admin.php:375 includes/core.php:1624 includes/dashboard.php:76 includes/rest.php:392
+#: includes/admin.php:375 includes/core.php:1641 includes/dashboard.php:76 includes/rest.php:392
 msgid "Expired"
 msgstr "Abgelaufen"
 
 #. translators: %d: number of visits
-#: includes/admin.php:376 includes/admin.php:1656 includes/core.php:1625 includes/dashboard.php:78 includes/rest.php:393
+#: includes/admin.php:376 includes/admin.php:1656 includes/core.php:1642 includes/dashboard.php:78 includes/rest.php:393
 msgid "Paused"
 msgstr "Pausiert"
 
-#: includes/admin.php:377 includes/core.php:1626 includes/dashboard.php:77 includes/rest.php:428
+#: includes/admin.php:377 includes/core.php:1643 includes/dashboard.php:77 includes/rest.php:428
 msgid "Limit reached"
 msgstr "Limit erreicht"
 
@@ -1838,41 +1838,41 @@ msgstr "Regel %d"
 msgid "Answers with %1$d instead of %2$d – maybe a cache or another plugin is in the way."
 msgstr "Antwortet mit %1$d statt %2$d – vielleicht stört ein Cache oder ein anderes Plugin."
 
-#: includes/core.php:784
+#: includes/core.php:801
 msgid "Newsletter"
 msgstr "Newsletter"
 
 #. translators: E-mail share option
-#: includes/core.php:785 includes/social.php:145
+#: includes/core.php:802 includes/social.php:145
 msgid "E-mail"
 msgstr "E-Mail"
 
-#: includes/core.php:786
+#: includes/core.php:803
 msgid "Print"
 msgstr "Druck"
 
 #. translators: %s: what already uses the address, e.g. the title of a page
-#: includes/core.php:1622 includes/rest.php:403
+#: includes/core.php:1639 includes/rest.php:403
 msgid "Active"
 msgstr "Aktiv"
 
-#: includes/core.php:1627 includes/rest.php:429
+#: includes/core.php:1644 includes/rest.php:429
 msgid "Temporarily unreachable"
 msgstr "Vorübergehend nicht erreichbar"
 
-#: includes/core.php:1628 includes/rest.php:430
+#: includes/core.php:1645 includes/rest.php:430
 msgid "Permanently unreachable"
 msgstr "Dauerhaft nicht erreichbar"
 
-#: includes/core.php:1668
+#: includes/core.php:1685
 msgid "This address belongs to an invitation link and cannot be handed over."
 msgstr "Diese Adresse gehört zu einem Einladungslink und kann nicht abgegeben werden."
 
-#: includes/core.php:1672
+#: includes/core.php:1689
 msgid "This address belongs to a Nextcloud share and follows it – change it in Nextcloud."
 msgstr "Diese Adresse gehört zu einer Nextcloud-Freigabe und folgt ihr – ändere sie in Nextcloud."
 
-#: includes/core.php:1676
+#: includes/core.php:1693
 msgid "This is already an address of this short link."
 msgstr "Das ist schon eine Adresse dieses Kurzlinks."
 
@@ -2194,8 +2194,8 @@ msgstr "Diese Kurzadresse ist schon vergeben."
 msgid "a reserved word"
 msgstr "ein reserviertes Wort"
 
-#. translators: %s: title of the page or post
-#: includes/store.php:765 includes/store.php:770
+#. translators: %s: title of a short link
+#: includes/store.php:765 includes/store.php:770 includes/store.php:1574
 #, php-format
 msgid "“%s”"
 msgstr "„%s“"
@@ -2224,21 +2224,21 @@ msgstr "Befristet übergeben"
 msgid "Please choose until when the change should last."
 msgstr "Bitte wähle, bis wann die Änderung gelten soll."
 
-#: includes/store.php:1561
+#: includes/store.php:1570
 msgid "(deleted short link)"
 msgstr "(gelöschter Kurzlink)"
 
 #. translators: 1: title of the short link, 2: its short address
-#: includes/store.php:1565
+#: includes/store.php:1576
 #, php-format
 msgid "Short link %1$s (/%2$s)"
 msgstr "Kurzlink %1$s (/%2$s)"
 
-#: includes/store.php:1571
+#: includes/store.php:1582
 msgid "(deleted content)"
 msgstr "(gelöschter Inhalt)"
 
-#: includes/store.php:1574
+#: includes/store.php:1585
 msgid "(no title)"
 msgstr "(ohne Titel)"
 

@@ -572,9 +572,10 @@ function handle( array $found, $source, $slug = '', $fast = false ) {
 	}
 	// The link check found this target unreachable: the link's own fallback, otherwise the
 	// default target of the site, otherwise the 404 page.
-	if ( ! empty( site_settings()['skip_broken'] ) && target_broken( $link, $result['target'] ) ) {
-		$fallback = $link['fallback'] ?? '';
-		$url      = '' !== $fallback && $fallback !== $result['target'] && ! target_broken( $link, $fallback ) ? target_url( $fallback ) : null;
+	$use = checked_target( $link, $result['target'], ! empty( site_settings()['skip_broken'] ) );
+	if ( $use !== $result['target'] ) {
+		$fallback = $use;
+		$url      = '' !== $fallback ? target_url( $fallback ) : null;
 		if ( ! $url ) {
 			// Temporarily: "try again later" (503). Unreachable for too long: "gone" (410).
 			return dead_end( 'gone' === unreachable( $link, time(), site_settings()['gone_days'] ) ? 410 : 503, $link, $source, $fast );

@@ -1442,6 +1442,20 @@ test( 'takeover plan per kind of address', function () {
 	same( true, $p['allowed'], 'a link takes back its own retired address' );
 } );
 
+test( 'a lent address skips an unreachable target like the link itself', function () {
+	$check = array( 'items' => array(
+		array( 'target' => 'https://example.org/b', 'status' => 'broken', 'role' => 'target' ),
+		array( 'target' => 'post:4', 'status' => 'ok', 'role' => 'fallback' ),
+		array( 'target' => 'post:5', 'status' => 'broken', 'role' => 'fallback' ),
+	) );
+	$b = array( 'target' => 'https://example.org/b', 'fallback' => '', 'check' => $check );
+	same( '', checked_target( $b, 'https://example.org/b', true ), 'unreachable, no fallback: nowhere' );
+	same( 'https://example.org/b', checked_target( $b, 'https://example.org/b', false ), 'the site does not skip unreachable targets' );
+	same( 'post:4', checked_target( array( 'fallback' => 'post:4' ) + $b, 'https://example.org/b', true ), 'its fallback' );
+	same( '', checked_target( array( 'fallback' => 'post:5' ) + $b, 'https://example.org/b', true ), 'a fallback that is unreachable too' );
+	same( 'post:7', checked_target( $b, 'post:7', true ), 'a reachable target' );
+} );
+
 test( 'takeover refused for invitations and the link itself', function () {
 	$now = time();
 	same( false, takeover_plan( 'main', link( array( 'id' => 3, 'parent_id' => 2 ) ), 9, $now )['allowed'], 'invitation' );

@@ -1500,7 +1500,16 @@ function target_url( $target, $depth = 0 ) {
 			fn( $t ) => target_url( $t, $depth + 1 ),
 			__NAMESPACE__ . '\\target_published'
 		);
-		return 302 === $result['status'] ? $result['url'] : null;
+		if ( 302 !== $result['status'] ) {
+			return null;
+		}
+		// A link that lends its address goes the same way as its own visitors: not to a target
+		// the link check found unreachable.
+		$use = checked_target( $link, $result['target'], ! empty( site_settings()['skip_broken'] ) );
+		if ( $use === $result['target'] ) {
+			return $result['url'];
+		}
+		return '' !== $use ? target_url( $use, $depth + 1 ) : null;
 	}
 	$post_id = target_post_id( $target );
 	if ( $post_id ) {
@@ -1561,8 +1570,10 @@ function target_label( $target ) {
 			return __( '(deleted short link)', 'clean-short-links' );
 		}
 		list( $p ) = prefixes();
+		/* translators: %s: title of a short link */
+		$title = '' !== $link['title'] ? sprintf( __( '“%s”', 'clean-short-links' ), $link['title'] ) : '';
 		/* translators: 1: title of the short link, 2: its short address */
-		return sprintf( __( 'Short link %1$s (/%2$s)', 'clean-short-links' ), '' !== $link['title'] ? '“' . $link['title'] . '”' : '', $p . '/' . $link['slug'] );
+		return sprintf( __( 'Short link %1$s (/%2$s)', 'clean-short-links' ), $title, $p . '/' . $link['slug'] );
 	}
 	$post_id = target_post_id( $target );
 	if ( $post_id ) {
