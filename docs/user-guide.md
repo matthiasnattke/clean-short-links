@@ -21,6 +21,21 @@ Type a new address and save. You decide what happens to the old one:
 
 Aliases and retired addresses are listed under *Earlier short addresses*; *Release* frees one.
 
+### Taking over an address that is in use
+
+If the address you type is in use on this site, the edit screen says by which link: its title, target, visits and state. Tick *Use this short address for this link anyway* and choose:
+
+- **For good** – the address moves to this link. If it was the other link's main address, that link gets a new random one; if it was its QR address, its codes use the main address again; an alias or a location address is simply gone. The other link keeps its target, statistics, QR design and Wallet card. Everything printed or sent with the address – QR codes, NFC tags, mails, Wallet cards already handed out – leads to this link from now on.
+- **For a while, until …** – only for the main address of a link that works right now. This link keeps its own address; the other link gets a temporary rule that leads to this link until the end and is removed by itself afterwards. Visits in that time count for the other link.
+
+Saving asks once more. Retired addresses, also those of deleted links, can be taken over for good the same way. Addresses of invitation links and Nextcloud shares can't be handed over, and an address another site of the network uses on a further domain stays with that site.
+
+## Linking a short link with a post or page
+
+In the list, the link symbol under a short link opens a search for posts and pages. *For good* makes the content the new target; *For a while, until …* adds a temporary rule and leaves the target as it is. When the target is a URL of your site that shows a post, the list offers *Link it* right away – the link then follows the post when its address changes.
+
+A running temporary change is shown under the link with *End now*.
+
 ## Time window
 
 | Setting | Effect |

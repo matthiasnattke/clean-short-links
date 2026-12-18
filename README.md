@@ -19,7 +19,8 @@ example.com/blue-couch       optional short form – only where the site has no 
 
 ## Features
 
-- **Short addresses:** random, memorable, from the title or your own; new address any time, old one kept as alias or retired.
+- **Short addresses:** random, memorable, from the title or your own; new address any time, old one kept as alias or retired; an address in use can be taken over after a confirmation, for good or for a while.
+- **Linked content:** posts and pages are followed by ID; any link can be linked with a post or page later, for good or until a date.
 - **Time windows:** start at a date or on publication, expiry date, fallback target.
 - **Rules:** different targets by date range, weekday and time of day – the first matching rule wins.
 - **QR codes:** built-in encoder (versions 1–10, compact alphanumeric mode), logo from the media library, colours and shapes, SVG/PNG export.

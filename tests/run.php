@@ -873,6 +873,9 @@ test( 'automatic card data comes from the link', function () {
 	same( ( new \DateTimeImmutable( '@1790000000' ) )->setTimezone( $tz )->format( \DATE_ATOM ), $d['date'] );
 	same( ( new \DateTimeImmutable( '@1790090000' ) )->setTimezone( $tz )->format( \DATE_ATOM ), $d['expires'] );
 	same( array( array( 'label' => 'Next', 'value' => 'Konzert – 24.12.2026 19:00' ) ), $d['fields'] );
+	same( array( 'fields' => array( 1 => array( 'label' => 'Next event', 'value' => 'Konzert – 24.12.2026 19:00' ) ) ), $d['en'], 'English falls back to the site date' );
+	$ctx['next']['when_en'] = 'Dec 24, 2026, 7:00 PM';
+	same( 'Konzert – Dec 24, 2026, 7:00 PM', wallet_auto_data( $link, '', $ctx )['en']['fields'][1]['value'] );
 	same( array( 'bg' => '#ffffff', 'fg' => '#112233', 'label' => '#112233' ), $d['colors'] );
 	same( 9, $d['logo'] );
 	// Without social image the featured image of the target is used; transparent code: white background.
@@ -887,6 +890,26 @@ test( 'automatic card data comes from the link', function () {
 	same( '#ffffff', $d['colors']['bg'] );
 	$d = wallet_auto_data( array( 'title' => '', 'slug' => 'x', 'meta' => array() ), '', array() );
 	same( array( 'title' => 'x' ), $d );
+} );
+
+test( 'English versions of the automatic fields and the continue label', function () {
+	$rules = array( array( 'source' => 'ical', 'label' => 'Konzert', 'from' => '2099-12-24 19:00', 'to' => '2099-12-24 21:00', 'days' => array(), 'time_from' => '', 'time_to' => '' ) );
+	$link  = array( 'id' => 3, 'title' => 'Fest', 'slug' => 'fest', 'meta' => array(), 'rules' => $rules );
+	$urls  = array( 'link' => 'https://e.test/s/fest' );
+	$auto  = wallet_live_data( array(), $link, '', $urls, 0 );
+	same( true, isset( $auto['fields'] ), 'next event found' );
+	same( 1, preg_match( '/^Konzert – Dec 24, 2099, 7:00 PM$/', $auto['en']['fields'][1]['value'] ), 'English date' );
+	$live = wallet_auto_data( $link, '', array( 'next' => array( 'title' => 'K', 'when' => 'w', 'when_en' => 'e' ) ) );
+	same( 'Next event', $live['en']['fields'][1]['label'] );
+	same( '', wallet_card_title_en( null ) );
+	same( '', wallet_card_title_en( array( 'data' => array( 'en' => array( 'title' => array( 'x' ) ) ) ) ) );
+	same( 'Party', wallet_card_title_en( array( 'data' => array( 'en' => array( 'title' => ' Party ' ) ) ) ) );
+	same( 'Next event', $auto['en']['fields'][1]['label'], 'automatic English field' );
+	$mine = wallet_live_data( array( 'en' => array( 'title' => 'Party', 'fields' => array( 1 => array( 'label' => 'Up next' ) ) ) ), $link, '', $urls, 0 );
+	same( array( 'label' => 'Up next' ), $mine['en']['fields'][1], 'a typed English field wins' );
+	same( 'Party', $mine['en']['title'] );
+	$own = wallet_live_data( array( 'fields' => array( array( 'label' => 'Eigen', 'value' => 'x' ) ) ), $link, '', $urls, 0 );
+	same( false, isset( $own['en']['fields'] ), 'own German fields: no automatic English field' );
 } );
 
 test( 'automatic card style', function () {
@@ -1346,6 +1369,165 @@ test( 'uninstall ends the cards of links and locations when Connect is active', 
 	require dirname( __DIR__ ) . '/uninstall.php';
 	same( array( 'csl|7', 'csl|7:home', 'csl|7:market-1', 'csl|9' ), $GLOBALS['csl_ended'] );
 	same( true, in_array( 'clean_short_links_wallet_touch_all', $GLOBALS['csl_cleared'], true ) );
+} );
+
+test( 'buttons show only while the link leads to its own target', function () {
+	same( true, leads_now( array( 'status' => 302, 'state' => 'default' ) ), 'active' );
+	same( true, leads_now( array( 'status' => 302, 'state' => 'rule-2' ) ), 'rule' );
+	same( false, leads_now( array( 'status' => 302, 'state' => 'expired' ) ), 'expired with fallback' );
+	same( false, leads_now( array( 'status' => 302, 'state' => 'waiting' ) ), 'not started, fallback' );
+	same( false, leads_now( array( 'status' => 404, 'state' => 'waiting' ) ), 'not started' );
+	same( false, leads_now( array( 'status' => 410, 'state' => 'expired' ) ), 'expired' );
+	same( false, leads_now( array( 'status' => 404, 'state' => 'paused' ) ), 'paused' );
+} );
+
+test( 'same page ignores scheme, www, query and trailing slash', function () {
+	same( true, same_page( 'https://nattke.eu/2026/11/24/talk/', 'http://www.nattke.eu/2026/11/24/talk?x=1#a' ) );
+	same( false, same_page( 'https://www.b-tu.de/owncloud/s/5JFY', 'https://nattke.eu/2026/11/24/talk/' ) );
+	same( false, same_page( '', '' ) );
+} );
+
+test( 'first link of a rendered button', function () {
+	same( 'https://nattke.eu/s/slides', first_href( '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://nattke.eu/s/slides">Slides</a></div>' ) );
+	same( '/s/a?x=1&y=2', first_href( "<div><a target='_blank' href='/s/a?x=1&amp;y=2'>A</a></div>" ) );
+	same( '', first_href( '<div class="wp-block-button"><a class="wp-block-button__link">Kein Link</a></div>' ) );
+	same( '', first_href( '<div data-href="x"><abbr>no</abbr></div>' ) );
+} );
+
+/* Permalinks of post types that are unknown where the short link is resolved (short domain). */
+if ( ! class_exists( '\WP_Post' ) ) { eval( 'class WP_Post { public $ID = 0; public $post_type = "post"; public $post_status = "publish"; }' ); }
+function post_type_exists( $type ) { return in_array( $type, $GLOBALS['csl_types'], true ); }
+function get_permalink( $post ) { return post_type_exists( $post->post_type ) ? 'https://example.org/2013/09/20/folge-' . $post->ID . '/' : 'https://example.org/?p=' . $post->ID; }
+function get_post_meta( $id, $key, $single = false ) { return $GLOBALS['csl_meta'][ $id ][ $key ] ?? ''; }
+function update_post_meta( $id, $key, $value ) { $GLOBALS['csl_meta'][ $id ][ $key ] = $value; ++$GLOBALS['csl_meta_writes']; return true; }
+
+test( 'permalink is remembered and used where the post type is unknown', function () {
+	$GLOBALS['csl_meta']        = array();
+	$GLOBALS['csl_meta_writes'] = 0;
+	$post            = new \WP_Post();
+	$post->ID        = 5749;
+	$post->post_type = 'podcast';
+
+	$GLOBALS['csl_types'] = array( 'post', 'page' ); // Short domain: no podcast plugin.
+	same( 'https://example.org/?p=5749', target_permalink( $post ), 'nothing remembered yet' );
+
+	$GLOBALS['csl_types'] = array( 'post', 'page', 'podcast' ); // The link's own site.
+	same( 'https://example.org/2013/09/20/folge-5749/', target_permalink( $post ), 'own site' );
+	same( 1, $GLOBALS['csl_meta_writes'], 'remembered once' );
+	target_permalink( $post );
+	same( 1, $GLOBALS['csl_meta_writes'], 'not written again while unchanged' );
+
+	$GLOBALS['csl_types'] = array( 'post', 'page' );
+	same( 'https://example.org/2013/09/20/folge-5749/', target_permalink( $post ), 'short domain uses the remembered permalink' );
+} );
+
+echo "\nHanding over a short address, temporary changes\n";
+
+test( 'takeover plan per kind of address', function () {
+	$now = local( '2026-12-17 12:00' )->getTimestamp();
+	$a   = link( array( 'id' => 7, 'parent_id' => 0, 'max_clicks' => 0, 'clicks' => 0 ) );
+	$p   = takeover_plan( 'main', $a, 9, $now );
+	same( array( true, 'new_slug', true ), array( $p['allowed'], $p['effect'], $p['temporary'] ), 'main address of a working link' );
+	$p = takeover_plan( 'qr', $a, 9, $now );
+	same( array( true, 'drop_qr', false ), array( $p['allowed'], $p['effect'], $p['temporary'] ), 'QR address' );
+	foreach ( array( 'alias', 'channel', 'place' ) as $k ) {
+		$p = takeover_plan( $k, $a, 0, $now );
+		same( array( true, 'drop', false ), array( $p['allowed'], $p['effect'], $p['temporary'] ), $k );
+	}
+	$p = takeover_plan( 'retired', $a, 9, $now );
+	same( array( true, 'release', false ), array( $p['allowed'], $p['effect'], $p['temporary'] ), 'retired address of a link' );
+	$p = takeover_plan( 'retired', null, 9, $now );
+	same( array( true, 'release', false ), array( $p['allowed'], $p['effect'], $p['temporary'] ), 'retired address of a deleted link' );
+	$p = takeover_plan( 'retired', $a, 7, $now );
+	same( true, $p['allowed'], 'a link takes back its own retired address' );
+} );
+
+test( 'a lent address skips an unreachable target like the link itself', function () {
+	$check = array( 'items' => array(
+		array( 'target' => 'https://example.org/b', 'status' => 'broken', 'role' => 'target' ),
+		array( 'target' => 'post:4', 'status' => 'ok', 'role' => 'fallback' ),
+		array( 'target' => 'post:5', 'status' => 'broken', 'role' => 'fallback' ),
+	) );
+	$b = array( 'target' => 'https://example.org/b', 'fallback' => '', 'check' => $check );
+	same( '', checked_target( $b, 'https://example.org/b', true ), 'unreachable, no fallback: nowhere' );
+	same( 'https://example.org/b', checked_target( $b, 'https://example.org/b', false ), 'the site does not skip unreachable targets' );
+	same( 'post:4', checked_target( array( 'fallback' => 'post:4' ) + $b, 'https://example.org/b', true ), 'its fallback' );
+	same( '', checked_target( array( 'fallback' => 'post:5' ) + $b, 'https://example.org/b', true ), 'a fallback that is unreachable too' );
+	same( 'post:7', checked_target( $b, 'post:7', true ), 'a reachable target' );
+} );
+
+test( 'takeover refused for invitations and the link itself', function () {
+	$now = time();
+	same( false, takeover_plan( 'main', link( array( 'id' => 3, 'parent_id' => 2 ) ), 9, $now )['allowed'], 'invitation' );
+	same( false, takeover_plan( 'main', link( array( 'id' => 3, 'parent_id' => 0 ) ), 3, $now )['allowed'], 'own address' );
+	same( true, '' !== takeover_plan( 'main', link( array( 'id' => 3, 'parent_id' => 2 ) ), 9, $now )['reason'], 'with a reason' );
+	same( false, takeover_plan( 'alias', link( array( 'id' => 3, 'parent_id' => 0, 'meta' => array( 'nextcloud' => 'abc' ) ) ), 9, $now )['allowed'], 'Nextcloud share' );
+} );
+
+test( 'for a while only when a rule of the holder takes effect', function () {
+	$now = local( '2026-12-17 12:00' )->getTimestamp();
+	$t   = fn( $over ) => takeover_plan( 'main', link( array_merge( array( 'id' => 7, 'parent_id' => 0 ), $over ) ), 9, $now )['temporary'];
+	same( false, $t( array( 'status' => 'paused' ) ), 'paused' );
+	same( false, $t( array( 'ends_at' => $now - 60 ) ), 'expired' );
+	same( false, $t( array( 'starts_at' => $now + 60 ) ), 'starts later' );
+	same( false, $t( array( 'max_clicks' => 5, 'clicks' => 5 ) ), 'limit reached' );
+	same( true, $t( array( 'ends_at' => $now + 60 ) ), 'ends later' );
+	same( 'expired', takeover_holder_state( link( array( 'ends_at' => $now ) ), $now ) );
+} );
+
+test( 'temporary rule: built, cleaned, first and only one', function () {
+	same( null, temp_rule( '', '2026-12-24 18:00' ), 'no target' );
+	same( null, temp_rule( 'post:5', 'soon' ), 'no time' );
+	$r = temp_rule( 'post:5', '2026-12-24T18:00', 'Christmas' );
+	same( array( 'temp', '2026-12-24 18:00', '', 'post:5' ), array( $r['source'], $r['to'], $r['from'], $r['target'] ) );
+	same( 'temp', clean_rules( array( $r ) )[0]['source'] ?? '', 'kept by clean_rules' );
+	same( false, isset( clean_rules( array( array( 'target' => 'post:5', 'source' => 'evil' ) ) )[0]['source'] ), 'unknown sources dropped' );
+	$own   = array( 'label' => 'Weekend', 'from' => '', 'to' => '', 'days' => array( 6, 7 ), 'time_from' => '', 'time_to' => '', 'target' => 'post:4' );
+	$rules = with_temp_rule( array( $own ), $r );
+	same( array( 'post:5', 'post:4' ), array_column( $rules, 'target' ), 'temporary first' );
+	$rules = with_temp_rule( $rules, temp_rule( 'link:3', '2026-12-31 00:00' ) );
+	same( array( 'link:3', 'post:4' ), array_column( $rules, 'target' ), 'replaces the earlier one' );
+	same( array( 'post:4' ), array_column( without_temp_rules( $rules ), 'target' ), 'ended by hand' );
+} );
+
+test( 'temporary rule leads there until its end, then back', function () {
+	$l = link( array( 'rules' => array( temp_rule( 'https://example.com/advent', '2026-12-24 18:00' ) ) ) );
+	same( 'https://example.com/advent', go( $l, '2026-12-24 17:59' )['url'], 'before the end' );
+	same( 'https://example.com/hello/', go( $l, '2026-12-24 18:00' )['url'], 'from the end on' );
+	$now = local( '2026-12-24 18:00' );
+	same( null, running_temp_rule( $l, $now ), 'not running any more' );
+	same( 'https://example.com/advent', running_temp_rule( $l, local( '2026-12-20 09:00' ) )['target'], 'running' );
+	same( array(), without_temp_rules( $l['rules'], $now ), 'removed once over' );
+	same( 1, count( without_temp_rules( $l['rules'], local( '2026-12-20 09:00' ) ) ), 'kept while running' );
+} );
+
+test( 'calendar sync keeps a temporary change', function () {
+	$l = link( array( 'rules' => array( temp_rule( 'post:5', '2026-12-24 18:00' ), array( 'target' => 'post:4', 'source' => 'ical' ) ) ) );
+	$m = merge_calendar_rules( $l, array( array( 'target' => 'post:1', 'source' => 'ical' ) ) );
+	same( array( 'post:5', 'post:1' ), array_column( $m, 'target' ) );
+} );
+
+test( 'linking with a post later keeps everything but the target', function () {
+	$old = array(
+		'id' => 4, 'title' => 'Poster', 'target' => 'https://example.org/?p=12', 'slug' => 'poster', 'qr_slug' => 'pq',
+		'kind' => 'custom', 'root' => 1, 'start_mode' => '', 'starts_at' => null, 'ends_at' => 1900000000,
+		'fallback' => '', 'rules' => array(), 'qr' => array( 'fg' => '#123456' ), 'status' => 'active',
+		'max_clicks' => 0, 'meta' => clean_meta( array( 'utm' => 1 ) ),
+	);
+	$d = retarget_data( $old, 'post:12' );
+	same( array( 'post:12', 'poster', 'pq', 1900000000, '#123456', 1 ), array( $d['target'], $d['slug'], $d['qr_slug'], $d['ends_at'], $d['qr']['fg'], $d['meta']['utm'] ) );
+	$old['start_mode'] = 'publish';
+	$old['target']     = 'post:3';
+	same( 'publish', retarget_data( $old, 'post:12' )['start_mode'], 'start with publication stays for content' );
+	same( '', retarget_data( $old, 'https://example.com/' )['start_mode'], 'but not for a URL' );
+} );
+
+test( 'addresses on the own site', function () {
+	same( true, on_own_site( 'https://www.example.org/2020/hello/', 'https://example.org/' ) );
+	same( true, on_own_site( 'http://example.org/?p=12', 'https://example.org/' ) );
+	same( false, on_own_site( 'https://example.com/hello/', 'https://example.org/' ) );
+	same( false, on_own_site( 'post:12', 'https://example.org/' ) );
+	same( 'Expired', state_label( 'expired' ) );
 } );
 
 $fail = $GLOBALS['fail'];

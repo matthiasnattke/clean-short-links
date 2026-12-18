@@ -34,6 +34,7 @@ const OS_KEYS = array( 'ios', 'android', 'windows', 'macos', 'linux' );
 add_action(
 	'init',
 	function () {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The translations ship with the plugin (languages/); WordPress only loads them on its own for plugins from WordPress.org.
 		load_plugin_textdomain( 'clean-short-links', false, dirname( plugin_basename( CLEAN_SHORT_LINKS_FILE ) ) . '/languages' );
 	}
 );
@@ -353,6 +354,7 @@ function site_defaults() {
 		'default_inactive' => 1,
 		'auto_check'    => 1,
 		'skip_broken'   => 1,
+		'hide_dead_buttons' => 1,
 		'gone_days'     => 30,
 		'utm_default'   => 0,
 		'bio_enabled'   => 0,
@@ -644,6 +646,30 @@ function parse_path( $path, $home_path, $prefix, $qr_prefix, $wallet_prefix = ''
  * Targets, time windows and rules
  * ------------------------------------------------------------------------ */
 
+/** Post meta with the remembered permalink of a link target, see target_permalink(). */
+const PERMALINK_META = '_clean_short_links_permalink';
+
+/**
+ * Permalink of a post – also where its post type is not registered. A short domain is a site of
+ * its own and does not load the plugins of the site the link belongs to (a podcast plugin, for
+ * example); WordPress could only build "?p=123" there, an extra redirect for every visitor.
+ * So the real permalink is remembered on the post whenever it is known, and used where it is not.
+ *
+ * @param \WP_Post $post Post.
+ * @return string
+ */
+function target_permalink( \WP_Post $post ) {
+	if ( post_type_exists( $post->post_type ) ) {
+		$url = (string) get_permalink( $post );
+		if ( '' !== $url && get_post_meta( $post->ID, PERMALINK_META, true ) !== $url ) {
+			update_post_meta( $post->ID, PERMALINK_META, $url );
+		}
+		return $url;
+	}
+	$known = (string) get_post_meta( $post->ID, PERMALINK_META, true );
+	return '' !== $known ? $known : (string) get_permalink( $post );
+}
+
 /**
  * Cleans a target: "post:123" for content of this site, "link:45" for another short link,
  * "home" for the home page, otherwise an http(s) URL.
@@ -720,6 +746,23 @@ function target_broken( array $link, $target ) {
 		}
 	}
 	return false;
+}
+
+/**
+ * Which target a link leads to once the link check is taken into account: the resolved one,
+ * its fallback when the resolved one was found unreachable, or none.
+ *
+ * @param array  $link        Link with its check results.
+ * @param string $target      Target resolve() chose.
+ * @param bool   $skip_broken Whether the site skips unreachable targets.
+ * @return string Target to use; empty when there is none.
+ */
+function checked_target( array $link, $target, $skip_broken ) {
+	if ( ! $skip_broken || ! target_broken( $link, $target ) ) {
+		return $target;
+	}
+	$fallback = (string) ( $link['fallback'] ?? '' );
+	return '' !== $fallback && $fallback !== $target && ! target_broken( $link, $fallback ) ? $fallback : '';
 }
 
 /**
@@ -1119,7 +1162,7 @@ function clean_rules( $rules ) {
 			'time_from' => clean_time( $r['time_from'] ?? '' ),
 			'time_to'   => clean_time( $r['time_to'] ?? '' ),
 			'target'    => $target,
-		) + ( 'ical' === ( $r['source'] ?? '' ) ? array( 'source' => 'ical' ) : array() );
+		) + ( in_array( $r['source'] ?? '', array( 'ical', 'temp' ), true ) ? array( 'source' => $r['source'] ) : array() );
 	}
 	return $out;
 }
@@ -1232,6 +1275,46 @@ function resolve( array $link, \DateTimeImmutable $now, callable $url_of, callab
 		'state'  => $state,
 		'target' => $target,
 	);
+}
+
+/**
+ * Does a link lead to its own target right now – not to a fallback, not to nowhere?
+ * Buttons that point to a short link are only shown then.
+ *
+ * @param array $result Result of resolve().
+ * @return bool
+ */
+function leads_now( array $result ) {
+	$state = (string) ( $result['state'] ?? '' );
+	return 302 === (int) ( $result['status'] ?? 0 ) && ( 'default' === $state || 0 === strpos( $state, 'rule-' ) );
+}
+
+/**
+ * Do two addresses name the same page? Scheme, "www.", query, fragment and a trailing
+ * slash do not count.
+ *
+ * @param string $a Address.
+ * @param string $b Address.
+ * @return bool
+ */
+function same_page( $a, $b ) {
+	$norm = function ( $url ) {
+		$url  = strtolower( trim( (string) $url ) );
+		$url  = preg_replace( '/[?#].*$/', '', $url );
+		$url  = preg_replace( '#^https?://(www\.)?#', '', $url );
+		return rtrim( $url, '/' );
+	};
+	return '' !== $norm( $a ) && $norm( $a ) === $norm( $b );
+}
+
+/**
+ * The address of the first link in a piece of HTML, e.g. a rendered button.
+ *
+ * @param string $html HTML.
+ * @return string Address, '' without a link.
+ */
+function first_href( $html ) {
+	return preg_match( '/<a\s[^>]*?\bhref\s*=\s*(["\'])(.*?)\1/is', (string) $html, $m ) ? html_entity_decode( trim( $m[2] ), ENT_QUOTES ) : '';
 }
 
 /**
@@ -1539,4 +1622,210 @@ function is_multisite_path_case_sensitive( $url ) {
 	}
 	$path = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 	return '/' !== $path && '' !== $path && false !== strpos( $url, $path );
+}
+
+/* ---------------------------------------------------------------------------
+ * Handing a short address over to another link, temporary changes
+ * ------------------------------------------------------------------------ */
+
+/**
+ * Readable name of the state of a link.
+ *
+ * @param string $state State from link_state().
+ * @return string
+ */
+function state_label( $state ) {
+	$labels = array(
+		'active'      => __( 'Active', 'clean-short-links' ),
+		'waiting'     => __( 'Starts later', 'clean-short-links' ),
+		'expired'     => __( 'Expired', 'clean-short-links' ),
+		'paused'      => __( 'Paused', 'clean-short-links' ),
+		'exhausted'   => __( 'Limit reached', 'clean-short-links' ),
+		'unreachable' => __( 'Temporarily unreachable', 'clean-short-links' ),
+		'gone'        => __( 'Permanently unreachable', 'clean-short-links' ),
+	);
+	return $labels[ $state ] ?? $state;
+}
+
+/**
+ * What taking over a short address that is in use means – for the link that holds it.
+ *
+ * Effects: "new_slug" (the holder's main address: the holder gets a new random one),
+ * "drop_qr" (its QR address: its codes fall back to the main address), "drop" (an alias,
+ * channel or location address: it is simply gone) and "release" (a retired address, also
+ * one of a deleted link). Temporary: instead of moving, the address leads to the new link
+ * until a date and then back – only possible for the main address of a link that works
+ * right now, as only then does a rule of the holder take effect.
+ *
+ * @param string     $kind   Kind of the address: main, qr, alias, channel, place or retired.
+ * @param array|null $holder The link that holds it, null if it was deleted.
+ * @param int        $taker  ID of the link that wants it, 0 for a new one.
+ * @param int        $now    Unix time.
+ * @return array{allowed:bool,reason:string,effect:string,temporary:bool}
+ */
+function takeover_plan( $kind, $holder, $taker, $now ) {
+	$out = array(
+		'allowed'   => false,
+		'reason'    => '',
+		'effect'    => '',
+		'temporary' => false,
+	);
+	if ( 'retired' === $kind ) {
+		$out['allowed'] = true;
+		$out['effect']  = 'release';
+		return $out;
+	}
+	if ( ! $holder ) {
+		// An address of a link that no longer exists, without being retired: a leftover.
+		$out['allowed'] = true;
+		$out['effect']  = 'release';
+		return $out;
+	}
+	if ( ! empty( $holder['parent_id'] ) ) {
+		$out['reason'] = __( 'This address belongs to an invitation link and cannot be handed over.', 'clean-short-links' );
+		return $out;
+	}
+	if ( '' !== (string) ( $holder['meta']['nextcloud'] ?? '' ) ) {
+		$out['reason'] = __( 'This address belongs to a Nextcloud share and follows it – change it in Nextcloud.', 'clean-short-links' );
+		return $out;
+	}
+	if ( (int) $taker > 0 && (int) $holder['id'] === (int) $taker ) {
+		$out['reason'] = __( 'This is already an address of this short link.', 'clean-short-links' );
+		return $out;
+	}
+	$out['allowed']   = true;
+	$out['effect']    = 'main' === $kind ? 'new_slug' : ( 'qr' === $kind ? 'drop_qr' : 'drop' );
+	$out['temporary'] = 'main' === $kind && 'active' === takeover_holder_state( $holder, $now );
+	return $out;
+}
+
+/**
+ * State of a link for the takeover question – without the link check, which says nothing
+ * about whether a rule of the link takes effect.
+ *
+ * @param array $link Link.
+ * @param int   $now  Unix time.
+ * @return string active, paused, waiting, expired or exhausted.
+ */
+function takeover_holder_state( array $link, $now ) {
+	if ( 'active' !== ( $link['status'] ?? 'active' ) ) {
+		return 'paused';
+	}
+	if ( ! empty( $link['starts_at'] ) && $now < (int) $link['starts_at'] ) {
+		return 'waiting';
+	}
+	if ( ! empty( $link['ends_at'] ) && $now >= (int) $link['ends_at'] ) {
+		return 'expired';
+	}
+	return limit_reached( $link ) ? 'exhausted' : 'active';
+}
+
+/**
+ * A temporary rule: leads to a target until a moment, then the link is as before.
+ *
+ * @param string $target Target (post:ID, link:ID or URL).
+ * @param string $until  Local date and time "Y-m-d H:i".
+ * @param string $label  Name of the rule.
+ * @return array|null Null if the target or the time is not valid.
+ */
+function temp_rule( $target, $until, $label = '' ) {
+	$target = clean_target( $target );
+	$until  = clean_local_datetime( $until );
+	if ( '' === $target || '' === $until ) {
+		return null;
+	}
+	return array(
+		'label'     => sanitize_text_field( $label ),
+		'from'      => '',
+		'to'        => $until,
+		'days'      => array(),
+		'time_from' => '',
+		'time_to'   => '',
+		'target'    => $target,
+		'source'    => 'temp',
+	);
+}
+
+/**
+ * Is a rule a temporary change?
+ *
+ * @param array $rule Rule.
+ * @return bool
+ */
+function is_temp_rule( array $rule ) {
+	return 'temp' === ( $rule['source'] ?? '' );
+}
+
+/**
+ * Adds a temporary rule in front of all others, so it wins; a link has at most one.
+ *
+ * @param array $rules Rules of the link.
+ * @param array $rule  The temporary rule.
+ * @return array
+ */
+function with_temp_rule( array $rules, array $rule ) {
+	return array_merge( array( $rule ), without_temp_rules( $rules ) );
+}
+
+/**
+ * The rules without temporary changes (all of them, or only those that are over).
+ *
+ * @param array                   $rules Rules.
+ * @param \DateTimeImmutable|null $now   Only those that ended before this moment; null for all.
+ * @return array
+ */
+function without_temp_rules( array $rules, $now = null ) {
+	$stamp = $now ? $now->format( 'Y-m-d H:i' ) : null;
+	return array_values(
+		array_filter(
+			$rules,
+			fn( $r ) => ! is_temp_rule( (array) $r ) || ( null !== $stamp && ( '' === ( $r['to'] ?? '' ) || $stamp < $r['to'] ) )
+		)
+	);
+}
+
+/**
+ * The temporary change of a link that is still running, or null.
+ *
+ * @param array              $link Link.
+ * @param \DateTimeImmutable $now  Now, in the site's time zone.
+ * @return array|null
+ */
+function running_temp_rule( array $link, \DateTimeImmutable $now ) {
+	foreach ( (array) ( $link['rules'] ?? array() ) as $r ) {
+		if ( is_temp_rule( (array) $r ) && ( '' === ( $r['to'] ?? '' ) || $now->format( 'Y-m-d H:i' ) < $r['to'] ) ) {
+			return $r;
+		}
+	}
+	return null;
+}
+
+/**
+ * Does an address lie on this site (same host, "www." does not count)? Used to offer
+ * linking a URL target to the post it shows.
+ *
+ * @param string $url  Address.
+ * @param string $home Home URL of the site.
+ * @return bool
+ */
+function on_own_site( $url, $home ) {
+	$host = fn( $u ) => preg_replace( '/^www\./', '', strtolower( (string) wp_parse_url( (string) $u, PHP_URL_HOST ) ) );
+	return preg_match( '#^https?://#i', (string) $url ) && '' !== $host( $url ) && $host( $url ) === $host( $home );
+}
+
+/**
+ * The fields of a link with only its target changed – for linking it to a post later.
+ * Starting with the publication only stays when the new target is content.
+ *
+ * @param array  $old    Link.
+ * @param string $target New target.
+ * @return array Fields for save_link().
+ */
+function retarget_data( array $old, $target ) {
+	$data           = editor_changes( $old, array() );
+	$data['target'] = clean_target( $target );
+	if ( 'publish' === $data['start_mode'] && ! target_post_id( $data['target'] ) ) {
+		$data['start_mode'] = '';
+	}
+	return $data;
 }

@@ -2,9 +2,9 @@
 Contributors: couchdev
 Tags: short links, url shortener, qr code, redirect, statistics
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.5.8
+Stable tag: 0.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ Clean Short Links gives posts, pages and any URL a short address on your own dom
 * Random (`k7mq4`, without easily confused characters like 0/O or 1/l), memorable (`blue-couch`), derived from the title (`summer-party`) or your own.
 * Optionally also as a short form right on the main address – `example.com/blue-couch`. It is only used where your site has no content, so existing pages always win and nothing collides.
 * Give a link a new short address at any time; the old one keeps working as an alias or is retired and answers "410 Gone".
+* Need an address that is already in use? See which link has it and take it over after a confirmation – for good or just for a while.
 * Posts and pages are followed by ID – the short link keeps working when their address changes.
 
 **Time windows and changing targets**
@@ -114,6 +115,31 @@ No. Clean Short Links works completely on its own. Only when the plugin Clean Mo
 Visits are only added up per day – no IP addresses, cookies or user IDs are stored. Only the host of a referring page is kept, never the full address.
 
 == Changelog ==
+
+= 0.6.1 =
+* …
+
+= 0.6.1 =
+* A lent address no longer leads to a link whose target the link check found unreachable – it goes the same way as that link's own visitors: to its fallback, otherwise "try again later".
+* German quotation marks around short link titles in target descriptions, e.g. in the "Until …" line of a temporary change.
+
+= 0.6.0 =
+* Hand over a short address that is in use: the edit screen says which link has it – title, target, visits and state – and takes it over only after you tick a box and confirm. The other link gets a new random address (or loses just that alias or QR address) and keeps its target, statistics, QR design and Wallet card. Retired addresses, also those of deleted links, can be released the same way. Addresses of invitation links, of Nextcloud shares and of other sites of the network stay protected.
+* Or lend it for a while: the address leads to the new link until a date and then back to its own link by itself – nothing printed has to change afterwards.
+* Link a short link with a post or page later, right from the list – for good or until a date. When a URL target is the address of a post of the site, the list offers to link it with that post, so the link follows when the post's address changes.
+* Temporary changes are shown in the list and on the edit screen with "End now", stay out of the way of calendar syncs and are removed once they are over.
+
+= 0.5.12 =
+* Wallet cards in English too (with Clean Mobile Connect 0.3.0): the automatic "Next" field gets an English version with an English date, and the guest page shows the card's English title in its "Continue to …" link.
+
+= 0.5.11 =
+* Short links on a short domain lead straight to posts of custom post types (a podcast episode, for example) instead of taking a detour via ?p=123: the real permalink is remembered on the post.
+
+= 0.5.10 =
+* A button whose short link leads back to the page the button is on is hidden too – e.g. a link that leads to the slides only on the day of a talk and otherwise to the post about it.
+
+= 0.5.9 =
+* Buttons follow their short link: a button that points to a short link of the network only shows while the link leads to its target – it appears when the link starts and disappears when it ends, is paused, has reached its limit or was retired. Rows without a visible button leave no gap. On by default, under Settings → Default target; filter `clean_short_links_button_shows`.
 
 = 0.5.8 =
 * Nextcloud links have a lean editor: title, short address, QR code and visits. Target and end are shown and follow the share; everything the share settles itself is left out.

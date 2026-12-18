@@ -21,6 +21,7 @@ const DB_VERSION = 4;
 // Version of the network-wide routes table (further domains).
 const ROUTES_VERSION = 1;
 
+
 /**
  * Table names of the current site.
  *
@@ -790,7 +791,9 @@ function save_link( array $data ) {
 	if ( ! is_valid_slug( $slug ) ) {
 		return new \WP_Error( 'slug', __( 'The short address is not valid.', 'clean-short-links' ) );
 	}
-	if ( ! slug_available( $slug, $id ) ) {
+	// Asked for explicitly: the link that holds the address lets go of it – once everything else is valid.
+	$take = ! slug_available( $slug, $id ) && ! empty( $data['take_slug'] ) && slug_owner( $slug );
+	if ( ! $take && ! slug_available( $slug, $id ) ) {
 		return new \WP_Error( 'slug', __( 'This short address is already taken.', 'clean-short-links' ) );
 	}
 	if ( '' !== $qr_slug && ( $qr_slug === $slug || ! is_valid_slug( $qr_slug ) ) ) {
@@ -805,6 +808,19 @@ function save_link( array $data ) {
 	}
 	if ( $id && target_link_id( $target ) === $id ) {
 		return new \WP_Error( 'target', __( 'A short link cannot lead to itself.', 'clean-short-links' ) );
+	}
+	if ( $take ) {
+		$plan = takeover_plan( slug_owner( $slug )->kind, slug_holder( $slug )['link'], $id, time() );
+		if ( ! $plan['allowed'] ) {
+			return new \WP_Error( 'slug', $plan['reason'] );
+		}
+		$released = release_slug( $slug, $id );
+		if ( is_wp_error( $released ) ) {
+			return $released;
+		}
+		if ( ! slug_available( $slug, $id ) ) {
+			return new \WP_Error( 'slug', __( 'This short address is already taken.', 'clean-short-links' ) );
+		}
 	}
 
 	$now = time();
@@ -849,6 +865,10 @@ function save_link( array $data ) {
 		if ( ! $id ) {
 			return new \WP_Error( 'db', __( 'The short link could not be saved.', 'clean-short-links' ) );
 		}
+	}
+	$target_post = target_post_id( $target ) ? get_post( target_post_id( $target ) ) : null;
+	if ( $target_post && 'publish' === $target_post->post_status ) {
+		target_permalink( $target_post ); // Remember it while the post type is known.
 	}
 
 	// Short addresses: the old main address becomes an alias or is retired.
@@ -903,6 +923,189 @@ function save_link( array $data ) {
 	do_action( 'clean_short_links_link_saved', $id, $old );
 	return $id;
 }
+
+/**
+ * Who holds a short address that is in use on this site, for the takeover question.
+ *
+ * @param string $slug Normalized short address.
+ * @return array{slug:string,kind:string,link:array|null}|null Null if the address is free here.
+ */
+function slug_holder( $slug ) {
+	$owner = slug_owner( $slug );
+	if ( ! $owner ) {
+		return null;
+	}
+	return array(
+		'slug' => (string) $slug,
+		'kind' => (string) $owner->kind,
+		'link' => (int) $owner->link_id ? link_by_id( (int) $owner->link_id ) : null,
+	);
+}
+
+/**
+ * Takes a short address away from the link that holds it, so another link of this site can
+ * use it. The holder keeps everything else: target, statistics, QR design, Wallet card.
+ *
+ * Its main address: it gets a new random one, its channel and location addresses follow, its
+ * further domains are written anew. Its QR address: its codes use the main address again. An
+ * alias, channel or location address, or a retired one (also of a deleted link): removed.
+ *
+ * @param string $slug  Normalized short address.
+ * @param int    $taker ID of the link that wants it, 0 for a new one.
+ * @return true|\WP_Error
+ */
+function release_slug( $slug, $taker = 0 ) {
+	global $wpdb;
+	$t      = tables();
+	$holder = slug_holder( $slug );
+	if ( ! $holder ) {
+		return true;
+	}
+	$plan = takeover_plan( $holder['kind'], $holder['link'], (int) $taker, time() );
+	if ( ! $plan['allowed'] ) {
+		return new \WP_Error( 'slug', $plan['reason'] );
+	}
+	$link = $holder['link'];
+	if ( 'new_slug' === $plan['effect'] ) {
+		$new = unique_random_slug();
+		$wpdb->update(
+			$t['links'],
+			array(
+				'slug'       => $new,
+				'kind'       => 'random',
+				'updated_at' => time(),
+			),
+			array( 'id' => $link['id'] )
+		);
+		$wpdb->delete( $t['slugs'], array( 'slug' => $slug ) );
+		$wpdb->replace(
+			$t['slugs'],
+			array(
+				'slug'       => $new,
+				'link_id'    => $link['id'],
+				'kind'       => 'main',
+				'created_at' => time(),
+			)
+		);
+		// The channel and location addresses were "<address>-<key>": they go with the address.
+		foreach ( array( 'channel', 'place' ) as $extra ) {
+			foreach ( array_keys( channel_slugs( $link['id'], $slug, $extra ) ) as $s ) {
+				$wpdb->delete( $t['slugs'], array( 'slug' => $s ) );
+			}
+		}
+		sync_channel_slugs( $link['id'], $new, $link['meta']['channels'], '' );
+		sync_channel_slugs( $link['id'], $new, array_column( $link['meta']['places'], 'key' ), '', 'place' );
+	} elseif ( 'drop_qr' === $plan['effect'] ) {
+		$wpdb->update( $t['links'], array( 'qr_slug' => '' ), array( 'id' => $link['id'] ) );
+		$wpdb->delete( $t['slugs'], array( 'slug' => $slug ) );
+	} else {
+		$wpdb->delete( $t['slugs'], array( 'slug' => $slug ) );
+	}
+	forget_links();
+	if ( $link ) {
+		$now = link_by_id( $link['id'] );
+		if ( $now && ( $now['meta']['hosts'] || $link['meta']['hosts'] ) ) {
+			sync_routes( $now );
+		}
+		/** This action is documented in includes/store.php */
+		do_action( 'clean_short_links_link_saved', (int) $link['id'], $link );
+	}
+	return true;
+}
+
+/**
+ * Lets a short address lead to another link for a while: the holder gets a temporary rule
+ * and is the same as before once it ends. Statistics, QR codes and Wallet card stay with it.
+ *
+ * @param string $slug  Normalized short address (main address of its holder).
+ * @param int    $taker ID of the link it should lead to.
+ * @param string $until Local date and time "Y-m-d H:i".
+ * @return true|\WP_Error
+ */
+function lend_slug( $slug, $taker, $until ) {
+	$holder = slug_holder( $slug );
+	$plan   = $holder ? takeover_plan( $holder['kind'], $holder['link'], (int) $taker, time() ) : null;
+	if ( ! $plan || ! $plan['temporary'] ) {
+		return new \WP_Error( 'slug', __( 'This short address cannot be handed over for a while – only for good.', 'clean-short-links' ) );
+	}
+	$taker_link = link_by_id( (int) $taker );
+	$label      = $taker_link && '' !== $taker_link['title'] ? $taker_link['title'] : __( 'Handed over for a while', 'clean-short-links' );
+	return add_temp_rule( $holder['link'], 'link:' . (int) $taker, $until, $label );
+}
+
+/**
+ * Gives a link a temporary target until a moment in the future.
+ *
+ * @param array  $link   Link.
+ * @param string $target Target.
+ * @param string $until  Local date and time "Y-m-d H:i".
+ * @param string $label  Name of the rule.
+ * @return true|\WP_Error
+ */
+function add_temp_rule( array $link, $target, $until, $label = '' ) {
+	$rule = temp_rule( $target, $until, $label );
+	if ( ! $rule ) {
+		return new \WP_Error( 'until', __( 'Please choose until when the change should last.', 'clean-short-links' ) );
+	}
+	if ( local_to_timestamp( $rule['to'] ) <= time() ) {
+		return new \WP_Error( 'until', __( 'The end of a temporary change must lie in the future.', 'clean-short-links' ) );
+	}
+	if ( target_link_id( $rule['target'] ) === (int) $link['id'] ) {
+		return new \WP_Error( 'target', __( 'A short link cannot lead to itself.', 'clean-short-links' ) );
+	}
+	update_rules( $link['id'], with_temp_rule( $link['rules'], $rule ) );
+	/** This action is documented in includes/store.php */
+	do_action( 'clean_short_links_link_saved', (int) $link['id'], $link );
+	return true;
+}
+
+/**
+ * Ends the temporary change of a link right away.
+ *
+ * @param array $link Link.
+ */
+function end_temp_rules( array $link ) {
+	update_rules( $link['id'], without_temp_rules( $link['rules'] ) );
+	/** This action is documented in includes/store.php */
+	do_action( 'clean_short_links_link_saved', (int) $link['id'], $link );
+}
+
+/**
+ * The post an address of this site shows, 0 if none. For URL targets that could be linked
+ * to their post, so they follow when its address changes.
+ *
+ * @param string $url Address.
+ * @return int Post ID.
+ */
+function post_for_url( $url ) {
+	if ( ! on_own_site( $url, home_url( '/' ) ) ) {
+		return 0;
+	}
+	$id = url_to_postid( (string) $url );
+	if ( ! $id && preg_match( '/[?&](?:p|page_id)=(\d+)/', (string) $url, $m ) ) {
+		$id = (int) $m[1];
+	}
+	$post = $id ? get_post( $id ) : null;
+	return $post && 'trash' !== $post->post_status && is_post_type_viewable( $post->post_type ) ? (int) $post->ID : 0;
+}
+
+/*
+ * Temporary changes that are over are removed once a day; they no longer apply anyway.
+ */
+add_action(
+	'clean_short_links_prune',
+	function () {
+		global $wpdb;
+		$now = new \DateTimeImmutable( 'now', wp_timezone() );
+		foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE rules LIKE %s', tables()['links'], '%' . $wpdb->esc_like( '"source":"temp"' ) . '%' ) ) as $row ) {
+			$link = row_to_link( $row );
+			$keep = without_temp_rules( $link['rules'], $now );
+			if ( count( $keep ) !== count( $link['rules'] ) ) {
+				update_rules( $link['id'], $keep );
+			}
+		}
+	}
+);
 
 /**
  * Channel addresses of a link (short address => channel key).
@@ -1297,7 +1500,16 @@ function target_url( $target, $depth = 0 ) {
 			fn( $t ) => target_url( $t, $depth + 1 ),
 			__NAMESPACE__ . '\\target_published'
 		);
-		return 302 === $result['status'] ? $result['url'] : null;
+		if ( 302 !== $result['status'] ) {
+			return null;
+		}
+		// A link that lends its address goes the same way as its own visitors: not to a target
+		// the link check found unreachable.
+		$use = checked_target( $link, $result['target'], ! empty( site_settings()['skip_broken'] ) );
+		if ( $use === $result['target'] ) {
+			return $result['url'];
+		}
+		return '' !== $use ? target_url( $use, $depth + 1 ) : null;
 	}
 	$post_id = target_post_id( $target );
 	if ( $post_id ) {
@@ -1305,11 +1517,26 @@ function target_url( $target, $depth = 0 ) {
 		if ( ! $post || 'publish' !== $post->post_status ) {
 			return null;
 		}
-		$url = get_permalink( $post );
+		$url = target_permalink( $post );
 		return $url ? $url : null;
 	}
 	return '' !== $target ? $target : null;
 }
+
+/*
+ * Keep the remembered permalink of posts with short links up to date when they are saved.
+ */
+add_action(
+	'save_post',
+	function ( $post_id, $post ) {
+		if ( wp_is_post_revision( $post_id ) || 'publish' !== $post->post_status || ! links_for_post( (int) $post_id ) ) {
+			return;
+		}
+		target_permalink( $post );
+	},
+	20,
+	2
+);
 
 /**
  * Publication time of a target post, null if it is not published (yet).
@@ -1343,8 +1570,10 @@ function target_label( $target ) {
 			return __( '(deleted short link)', 'clean-short-links' );
 		}
 		list( $p ) = prefixes();
+		/* translators: %s: title of a short link */
+		$title = '' !== $link['title'] ? sprintf( __( '“%s”', 'clean-short-links' ), $link['title'] ) : '';
 		/* translators: 1: title of the short link, 2: its short address */
-		return sprintf( __( 'Short link %1$s (/%2$s)', 'clean-short-links' ), '' !== $link['title'] ? '“' . $link['title'] . '”' : '', $p . '/' . $link['slug'] );
+		return sprintf( __( 'Short link %1$s (/%2$s)', 'clean-short-links' ), $title, $p . '/' . $link['slug'] );
 	}
 	$post_id = target_post_id( $target );
 	if ( $post_id ) {

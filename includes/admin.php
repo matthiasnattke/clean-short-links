@@ -101,6 +101,33 @@ function admin_js_data() {
 			'shortLink'   => __( 'Short link', 'clean-short-links' ),
 			'homePage'    => __( 'Home page', 'clean-short-links' ),
 			'chooseImage' => __( 'Choose preview image', 'clean-short-links' ),
+			/* translators: 1: short address, 2: title of the short link that uses it */
+			'takeMain'    => __( '“%1$s” is the short address of “%2$s”.', 'clean-short-links' ),
+			/* translators: 1: short address, 2: title of the short link that uses it */
+			'takeOther'   => __( '“%1$s” is a further address of “%2$s”.', 'clean-short-links' ),
+			/* translators: 1: short address, 2: title of the short link that used it */
+			'takeRetired' => __( '“%1$s” is an earlier, retired address of “%2$s” and answers “gone” (410).', 'clean-short-links' ),
+			/* translators: %s: short address */
+			'takeDeleted' => __( '“%s” was used by a short link that has been deleted. It is retired and answers “gone” (410).', 'clean-short-links' ),
+			/* translators: %s: target of the short link */
+			'takeTarget'  => __( 'Leads to: %s', 'clean-short-links' ),
+			/* translators: 1: visits in total, 2: visits in the last 30 days */
+			'takeClicks'  => __( 'Visits: %1$s in total, %2$s in the last 30 days', 'clean-short-links' ),
+			/* translators: %s: state, e.g. "Expired" */
+			'takeState'   => __( 'State: %s', 'clean-short-links' ),
+			'takeEffect_new_slug' => __( 'The other link gets a new random short address and keeps everything else: target, visits, QR design.', 'clean-short-links' ),
+			'takeEffect_drop_qr'  => __( 'The other link’s QR codes use its main address again; it keeps everything else.', 'clean-short-links' ),
+			'takeEffect_drop'     => __( 'The other link loses only this address and keeps everything else.', 'clean-short-links' ),
+			'takeEffect_release'  => __( 'The address is released and used by this link.', 'clean-short-links' ),
+			'takePrinted' => __( 'Printed QR codes, NFC tags, mails and posts with this address will lead to this link from now on.', 'clean-short-links' ),
+			'takeWallet'  => __( 'Printed QR codes, NFC tags, mails and Wallet cards already handed out with this address will lead to this link from now on – issue the other link’s Wallet card anew if needed.', 'clean-short-links' ),
+			'takeTempNote' => __( 'This link keeps its own short address. The wished one leads here until the end, then back to the other link by itself. Its visits keep counting for the other link.', 'clean-short-links' ),
+			/* translators: 1: short address, 2: title of the other link, 3: its target, 4: its visits */
+			'takeConfirm' => __( 'Take “%1$s” away from “%2$s” (leads to %3$s, %4$s visits) for good and use it for this link?', 'clean-short-links' ),
+			/* translators: 1: short address, 2: title of the other link, 3: its target, 4: its visits */
+			'takeConfirmTemp' => __( 'Let “%1$s” of “%2$s” (leads to %3$s, %4$s visits) lead to this link until the chosen end?', 'clean-short-links' ),
+			/* translators: %s: short address */
+			'takeConfirmDeleted' => __( 'Release the retired address “%s” and use it for this link?', 'clean-short-links' ),
 		),
 	);
 }
@@ -114,25 +141,6 @@ function admin_js_data() {
  */
 function admin_page_url( $page = '', array $args = array() ) {
 	return add_query_arg( $args, admin_url( 'admin.php?page=clean-short-links' . ( '' !== $page ? '-' . $page : '' ) ) );
-}
-
-/**
- * Human-readable state.
- *
- * @param string $state State.
- * @return string
- */
-function state_label( $state ) {
-	$labels = array(
-		'active'  => __( 'Active', 'clean-short-links' ),
-		'waiting' => __( 'Starts later', 'clean-short-links' ),
-		'expired' => __( 'Expired', 'clean-short-links' ),
-		'paused'    => __( 'Paused', 'clean-short-links' ),
-		'exhausted'   => __( 'Limit reached', 'clean-short-links' ),
-		'unreachable' => __( 'Temporarily unreachable', 'clean-short-links' ),
-		'gone'        => __( 'Permanently unreachable', 'clean-short-links' ),
-	);
-	return $labels[ $state ] ?? $state;
 }
 
 /**
@@ -239,6 +247,11 @@ function action_notice() {
 		'checked'  => __( 'Link check done.', 'clean-short-links' ),
 		'wallet-anew' => __( 'A new Wallet card was issued.', 'clean-short-links' ),
 		'wallet-none' => __( 'There was no Wallet card to issue anew.', 'clean-short-links' ),
+		'taken'       => __( 'Short link saved. The short address was taken over from where it was used before.', 'clean-short-links' ),
+		'lent'        => __( 'Short link saved. The wished short address leads here until the chosen end, then back to its own link.', 'clean-short-links' ),
+		'linked'      => __( 'The short link now leads to the chosen content.', 'clean-short-links' ),
+		'temp'        => __( 'Temporary change saved. Afterwards the short link leads to its own target again.', 'clean-short-links' ),
+		'temp-ended'  => __( 'Temporary change ended.', 'clean-short-links' ),
 	);
 	if ( isset( $messages[ $msg ] ) ) {
 		printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( $messages[ $msg ] ) );
@@ -261,6 +274,71 @@ function action_notice() {
 	if ( '' !== $err ) {
 		printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html( $err ) );
 	}
+}
+
+/**
+ * The running temporary change of a link, with a button to end it now.
+ *
+ * @param array $link Link.
+ */
+function temp_line( array $link ) {
+	$rule = running_temp_rule( $link, new \DateTimeImmutable( 'now', wp_timezone() ) );
+	if ( ! $rule ) {
+		return;
+	}
+	$end = wp_nonce_url( admin_url( 'admin-post.php?action=clean_short_links_end_temp&id=' . $link['id'] ), 'clean_short_links_end_temp_' . $link['id'] );
+	?>
+	<p class="csl-link-temp">
+		<?php the_icon( 'clock' ); ?>
+		<span>
+			<?php
+			/* translators: %s: date and time the temporary change ends */
+			echo esc_html( sprintf( __( 'Until %s:', 'clean-short-links' ), wp_date( get_option( 'date_format' ) . ', ' . get_option( 'time_format' ), local_to_timestamp( $rule['to'] ) ) ) );
+			?>
+			<?php target_link( $rule['target'] ); ?>
+		</span>
+		<a class="csl-temp-end" href="<?php echo esc_url( $end ); ?>"><?php esc_html_e( 'End now', 'clean-short-links' ); ?></a>
+	</p>
+	<?php
+}
+
+/**
+ * The form under a link in the list that links it with a post or page – for good or for a
+ * while. When the target is an address of this site that shows a post, that post is offered.
+ *
+ * @param array $link Link.
+ */
+function retarget_form( array $link ) {
+	$guess = target_post_id( $link['target'] ) || target_link_id( $link['target'] ) ? 0 : post_for_url( $link['target'] );
+	$box   = 'csl-retarget-' . $link['id'];
+	if ( $guess ) {
+		$one = wp_nonce_url( admin_url( 'admin-post.php?action=clean_short_links_retarget&id=' . $link['id'] . '&target=post:' . $guess ), 'clean_short_links_retarget_' . $link['id'] );
+		?>
+		<p class="csl-link-guess">
+			<?php
+			/* translators: %s: title of a post or page */
+			echo esc_html( sprintf( __( 'The target is the address of “%s” – link it with the content, so it follows when its address changes?', 'clean-short-links' ), plain_post_title( $guess ) ) );
+			?>
+			<a class="button csl-btn" href="<?php echo esc_url( $one ); ?>"><?php the_icon( 'link' ); ?><?php esc_html_e( 'Link it', 'clean-short-links' ); ?></a>
+		</p>
+		<?php
+	}
+	?>
+	<form class="csl-retarget" id="<?php echo esc_attr( $box ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" hidden>
+		<input type="hidden" name="action" value="clean_short_links_retarget">
+		<input type="hidden" name="id" value="<?php echo esc_attr( (string) $link['id'] ); ?>">
+		<?php wp_nonce_field( 'clean_short_links_retarget_' . $link['id'] ); ?>
+		<label class="csl-field" for="<?php echo esc_attr( $box . '-q' ); ?>"><span><?php esc_html_e( 'Post or page', 'clean-short-links' ); ?></span></label>
+		<?php target_picker( 'target', '', $box . '-q', true, true ); ?>
+		<div class="csl-retarget-how">
+			<label><input type="radio" name="mode" value="permanent" checked> <?php esc_html_e( 'For good', 'clean-short-links' ); ?></label>
+			<label><input type="radio" name="mode" value="temp"> <?php esc_html_e( 'For a while, until', 'clean-short-links' ); ?></label>
+			<input type="datetime-local" name="until" aria-label="<?php esc_attr_e( 'Until', 'clean-short-links' ); ?>">
+		</div>
+		<p class="csl-help"><?php esc_html_e( 'For a while: the short link keeps its own target and leads back to it by itself afterwards.', 'clean-short-links' ); ?></p>
+		<button type="submit" class="button button-primary csl-btn"><?php esc_html_e( 'Link it', 'clean-short-links' ); ?></button>
+	</form>
+	<?php
 }
 
 /* ---------------------------------------------------------------------------
@@ -424,6 +502,7 @@ function page_list() {
 					</div>
 					<h3 class="csl-link-name"><a href="<?php echo esc_url( $edit ); ?>"><?php echo esc_html( $label ); ?></a></h3>
 					<p class="csl-link-target"><?php the_icon( 'target' ); ?><?php target_link( $l['target'] ); ?></p>
+					<?php temp_line( $l ); ?>
 					<div class="csl-link-urls">
 						<?php copy_field( $urls['short'] ); ?>
 						<?php
@@ -438,8 +517,16 @@ function page_list() {
 					<div class="csl-link-foot">
 						<span class="csl-link-visits" title="<?php esc_attr_e( 'Visits in 30 days / total', 'clean-short-links' ); ?>"><?php the_icon( 'chart' ); ?><strong><?php echo esc_html( number_format_i18n( $v30[ $l['id'] ] ?? 0 ) ); ?></strong> / <?php echo esc_html( number_format_i18n( $vall[ $l['id'] ] ?? 0 ) ); ?></span>
 						<a class="button csl-btn" href="<?php echo esc_url( $edit ); ?>"><?php the_icon( 'pencil' ); ?><?php esc_html_e( 'Edit', 'clean-short-links' ); ?></a>
+						<?php if ( ! is_nextcloud_link( $l ) ) : ?>
+							<button type="button" class="csl-icon-link csl-retarget-open" aria-expanded="false" aria-controls="csl-retarget-<?php echo esc_attr( (string) $l['id'] ); ?>" title="<?php esc_attr_e( 'Link with a post or page', 'clean-short-links' ); ?>"><?php the_icon( 'link' ); ?><span class="screen-reader-text"><?php esc_html_e( 'Link with a post or page', 'clean-short-links' ); ?></span></button>
+						<?php endif; ?>
 						<a class="csl-icon-link csl-delete" href="<?php echo esc_url( $del ); ?>" title="<?php esc_attr_e( 'Delete', 'clean-short-links' ); ?>"><?php the_icon( 'trash' ); ?><span class="screen-reader-text"><?php esc_html_e( 'Delete', 'clean-short-links' ); ?></span></a>
 					</div>
+					<?php
+					if ( ! is_nextcloud_link( $l ) ) {
+						retarget_form( $l );
+					}
+					?>
 				</article>
 			<?php endforeach; ?>
 		</div>
@@ -475,8 +562,9 @@ function page_list() {
  * @param string $target Current target.
  * @param string $id     HTML ID of the search field.
  * @param bool   $required Required field.
+ * @param bool   $posts_only Only posts and pages, no URLs or short links.
  */
-function target_picker( $name, $target, $id, $required = false ) {
+function target_picker( $name, $target, $id, $required = false, $posts_only = false ) {
 	$label = '' !== $target ? target_label( $target ) : '';
 	$kind  = target_post_id( $target ) ? get_post_type( target_post_id( $target ) ) : ( '' !== $target ? 'url' : '' );
 	$kind  = target_link_id( $target ) ? 'link' : ( 'home' === $target ? 'home' : $kind );
@@ -487,9 +575,9 @@ function target_picker( $name, $target, $id, $required = false ) {
 		'home' => __( 'Home page', 'clean-short-links' ),
 	);
 	?>
-	<div class="csl-picker">
+	<div class="csl-picker"<?php echo $posts_only ? ' data-only="post"' : ''; ?>>
 		<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $target ); ?>" class="csl-picker-value">
-		<input type="search" id="<?php echo esc_attr( $id ); ?>" class="regular-text csl-picker-input" autocomplete="off" value="<?php echo esc_attr( preg_match( '/^https?:/', $target ) ? $target : $label ); ?>" placeholder="<?php esc_attr_e( 'Search posts and pages or paste a URL', 'clean-short-links' ); ?>"<?php echo $required ? ' required' : ''; ?>>
+		<input type="search" id="<?php echo esc_attr( $id ); ?>" class="regular-text csl-picker-input" autocomplete="off" value="<?php echo esc_attr( preg_match( '/^https?:/', $target ) ? $target : $label ); ?>" placeholder="<?php echo esc_attr( $posts_only ? __( 'Search posts and pages', 'clean-short-links' ) : __( 'Search posts and pages or paste a URL', 'clean-short-links' ) ); ?>"<?php echo $required ? ' required' : ''; ?>>
 		<span class="csl-picker-kind"><?php echo esc_html( $pto ? $pto->labels->singular_name : ( $names[ $kind ] ?? '' ) ); ?></span>
 		<ul class="csl-picker-results" hidden></ul>
 	</div>
@@ -508,13 +596,16 @@ function rule_row( $i, array $rule ) {
 	?>
 	<fieldset class="csl-rule<?php echo 'ical' === ( $rule['source'] ?? '' ) ? ' csl-rule-ical' : ''; ?>">
 		<legend class="screen-reader-text"><?php esc_html_e( 'Rule', 'clean-short-links' ); ?></legend>
-		<?php if ( 'ical' === ( $rule['source'] ?? '' ) ) : ?>
-			<input type="hidden" name="<?php echo esc_attr( $n ); ?>[source]" value="ical">
+		<?php if ( in_array( $rule['source'] ?? '', array( 'ical', 'temp' ), true ) ) : ?>
+			<input type="hidden" name="<?php echo esc_attr( $n ); ?>[source]" value="<?php echo esc_attr( $rule['source'] ); ?>">
 		<?php endif; ?>
 		<div class="csl-rule-head">
 			<span class="csl-rule-no"></span>
 			<?php if ( 'ical' === ( $rule['source'] ?? '' ) ) : ?>
 				<span class="csl-badge csl-badge-soft" title="<?php esc_attr_e( 'Replaced on the next calendar sync', 'clean-short-links' ); ?>"><?php the_icon( 'calendar' ); ?><?php esc_html_e( 'from calendar', 'clean-short-links' ); ?></span>
+			<?php endif; ?>
+			<?php if ( 'temp' === ( $rule['source'] ?? '' ) ) : ?>
+				<span class="csl-badge csl-badge-soft" title="<?php esc_attr_e( 'Removed by itself once it is over', 'clean-short-links' ); ?>"><?php the_icon( 'clock' ); ?><?php esc_html_e( 'temporary', 'clean-short-links' ); ?></span>
 			<?php endif; ?>
 			<input type="text" name="<?php echo esc_attr( $n ); ?>[label]" value="<?php echo esc_attr( $rule['label'] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'Name, e.g. “Festival weekend”', 'clean-short-links' ); ?>" class="csl-rule-label">
 			<button type="button" class="csl-icon-link csl-rule-up" title="<?php esc_attr_e( 'Move up', 'clean-short-links' ); ?>"><span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Move up', 'clean-short-links' ); ?></span></button>
@@ -1255,6 +1346,11 @@ function page_edit() {
 					<label class="csl-field" for="csl-target"><span><?php esc_html_e( 'Leads to', 'clean-short-links' ); ?></span></label>
 					<?php target_picker( 'target', $link['target'], 'csl-target', true ); ?>
 					<span class="csl-help"><?php esc_html_e( 'Posts and pages are followed by ID – the short link keeps working when their address changes.', 'clean-short-links' ); ?></span>
+					<?php
+					if ( $link['id'] ) {
+						temp_line( $link );
+					}
+					?>
 					<?php endif; ?>
 					<div class="csl-sub">
 						<label class="csl-field" for="csl-title"><span><?php esc_html_e( 'Title', 'clean-short-links' ); ?></span></label>
@@ -1278,6 +1374,22 @@ function page_edit() {
 							<button type="button" class="button csl-btn csl-reroll" <?php echo $nc ? 'hidden' : ''; ?>><?php the_icon( 'shuffle' ); ?><?php esc_html_e( 'New suggestion', 'clean-short-links' ); ?></button>
 						</div>
 						<p class="csl-slug-msg" aria-live="polite"></p>
+						<?php if ( ! $nc ) : ?>
+							<div class="csl-take" hidden>
+								<p class="csl-take-who"></p>
+								<ul class="csl-take-facts"></ul>
+								<p class="csl-take-why" hidden></p>
+								<label class="csl-take-ask"><input type="checkbox" name="take_slug" value="1" id="csl-take"> <strong><?php esc_html_e( 'Use this short address for this link anyway', 'clean-short-links' ); ?></strong></label>
+								<div class="csl-take-how" hidden>
+									<label><input type="radio" name="take_mode" value="permanent" checked> <?php esc_html_e( 'For good', 'clean-short-links' ); ?></label>
+									<span class="csl-take-temp">
+										<label><input type="radio" name="take_mode" value="temp"> <?php esc_html_e( 'For a while, until', 'clean-short-links' ); ?></label>
+										<input type="datetime-local" name="take_until" aria-label="<?php esc_attr_e( 'Until', 'clean-short-links' ); ?>">
+									</span>
+									<p class="csl-help csl-take-note"></p>
+								</div>
+							</div>
+						<?php endif; ?>
 						<?php if ( $link['id'] ) : ?>
 							<div class="csl-old-slug" hidden>
 								<p><strong><?php /* translators: %s: old short address */ echo esc_html( sprintf( __( 'What happens to the old short address “%s”?', 'clean-short-links' ), $link['slug'] ) ); ?></strong></p>
@@ -1641,6 +1753,27 @@ add_action(
 			$data = nextcloud_form_data( $old, $data );
 			$p    = array_intersect_key( $p, array_flip( array( 'id', 'title', 'slug', 'old_slug', 'qr_design', 'paused' ) ) );
 		}
+		// A short address in use: handed over for good, or lent until a date (asked for on the screen).
+		$lend  = '';
+		$take  = ! $nc && ! empty( $p['take_slug'] ) ? ( 'temp' === ( $p['take_mode'] ?? '' ) ? 'temp' : 'permanent' ) : '';
+		$until = clean_local_datetime( sanitize_text_field( $p['take_until'] ?? '' ) );
+		if ( 'permanent' === $take ) {
+			$data['take_slug'] = true;
+		} elseif ( 'temp' === $take && normalize_slug( $data['slug'] ) !== ( $old ? $old['slug'] : '' ) ) {
+			if ( '' === $until || local_to_timestamp( $until ) <= time() ) {
+				wp_safe_redirect( admin_page_url( 'edit', array_filter( array( 'id' => $id, 'csl-error' => __( 'The end of a temporary change must lie in the future.', 'clean-short-links' ) ) ) ) );
+				exit;
+			}
+			$holder = slug_holder( normalize_slug( $data['slug'] ) );
+			if ( ! $holder || ! takeover_plan( $holder['kind'], $holder['link'], $id, time() )['temporary'] ) {
+				wp_safe_redirect( admin_page_url( 'edit', array_filter( array( 'id' => $id, 'csl-error' => __( 'This short address cannot be handed over for a while – only for good.', 'clean-short-links' ) ) ) ) );
+				exit;
+			}
+			// The link keeps (or gets) an address of its own; the wished one leads here for a while.
+			$lend         = normalize_slug( $data['slug'] );
+			$data['slug'] = $old ? $old['slug'] : unique_random_slug();
+			$data['kind'] = $old ? $data['kind'] : 'random';
+		}
 		$result = save_link( $data );
 		if ( is_wp_error( $result ) ) {
 			// Keep what was typed is not possible across a redirect – go back with the message.
@@ -1676,8 +1809,15 @@ add_action(
 		}
 		$msg = array(
 			'id'      => $result,
-			'csl-msg' => 'saved',
+			'csl-msg' => 'permanent' === $take ? 'taken' : 'saved',
 		);
+		if ( '' !== $lend ) {
+			$lent = lend_slug( $lend, (int) $result, $until );
+			$msg  = is_wp_error( $lent ) ? $msg + array( 'csl-error' => $lent->get_error_message() ) : array(
+				'id'      => $result,
+				'csl-msg' => 'lent',
+			);
+		}
 		if ( null !== $cal_msg ) {
 			$msg = is_wp_error( $cal_msg ) ? $msg + array( 'csl-error' => $cal_msg->get_error_message() ) : array(
 				'id'      => $result,
@@ -1758,6 +1898,67 @@ add_action(
 			exit;
 		}
 		wp_safe_redirect( admin_page_url( '', array( 'csl-msg' => 'deleted' ) ) );
+		exit;
+	}
+);
+
+/*
+ * Links a short link with a post or page, for good or until a date (list).
+ */
+add_action(
+	'admin_post_clean_short_links_retarget',
+	function () {
+		$id = isset( $_REQUEST['id'] ) ? absint( $_REQUEST['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is part of the nonce action checked right below.
+		if ( ! current_user_can( capability() ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'clean-short-links' ) );
+		}
+		check_admin_referer( 'clean_short_links_retarget_' . $id );
+		$link   = link_by_id( $id );
+		$target = clean_target( sanitize_text_field( wp_unslash( $_REQUEST['target'] ?? '' ) ) );
+		$post   = target_post_id( $target ) ? get_post( target_post_id( $target ) ) : null;
+		if ( ! $link || $link['parent_id'] || is_nextcloud_link( $link ) ) {
+			wp_safe_redirect( admin_page_url( '', array( 'csl-error' => __( 'This short link no longer exists.', 'clean-short-links' ) ) ) );
+			exit;
+		}
+		if ( ! $post || 'trash' === $post->post_status || ! current_user_can( 'read_post', $post->ID ) ) {
+			wp_safe_redirect( admin_page_url( '', array( 'csl-error' => __( 'Please choose a post or a page.', 'clean-short-links' ) ) ) );
+			exit;
+		}
+		if ( 'temp' === sanitize_key( wp_unslash( $_REQUEST['mode'] ?? '' ) ) ) {
+			$done = add_temp_rule( $link, $target, sanitize_text_field( wp_unslash( $_REQUEST['until'] ?? '' ) ), plain_post_title( $post->ID ) );
+			$msg  = 'temp';
+		} else {
+			$done = save_link( retarget_data( $link, $target ) );
+			$msg  = 'linked';
+			if ( ! is_wp_error( $done ) ) {
+				$saved = link_by_id( $id );
+				if ( $saved ) {
+					check_link( $saved );
+				}
+			}
+		}
+		wp_safe_redirect( admin_page_url( '', is_wp_error( $done ) ? array( 'csl-error' => $done->get_error_message() ) : array( 'csl-msg' => $msg ) ) );
+		exit;
+	}
+);
+
+/*
+ * Ends the temporary change of a link right away.
+ */
+add_action(
+	'admin_post_clean_short_links_end_temp',
+	function () {
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is part of the nonce action checked right below.
+		if ( ! current_user_can( capability() ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'clean-short-links' ) );
+		}
+		check_admin_referer( 'clean_short_links_end_temp_' . $id );
+		$link = link_by_id( $id );
+		if ( $link ) {
+			end_temp_rules( $link );
+		}
+		$ref = wp_get_referer();
+		wp_safe_redirect( add_query_arg( 'csl-msg', 'temp-ended', $ref ? $ref : admin_page_url() ) );
 		exit;
 	}
 );
@@ -1900,6 +2101,7 @@ function page_settings() {
 						</div>
 						<div class="csl-sub"><?php toggle( 'default_unknown', ! empty( $s['default_unknown'] ), __( 'For unknown short addresses', 'clean-short-links' ), __( 'e.g. a mistyped example.com/s/…', 'clean-short-links' ) ); ?></div>
 						<div class="csl-sub"><?php toggle( 'default_inactive', ! empty( $s['default_inactive'] ), __( 'For short links that do not lead anywhere right now', 'clean-short-links' ), __( 'Not started yet, expired, limit reached, paused or retired – unless the link has a fallback of its own.', 'clean-short-links' ) ); ?></div>
+						<div class="csl-sub"><?php toggle( 'hide_dead_buttons', ! empty( $s['hide_dead_buttons'] ), __( 'Hide buttons to such short links', 'clean-short-links' ), __( 'A button on this site that points to a short link only shows while the link leads to its target: it appears when the link starts and disappears when it ends, is paused, has reached its limit or leads back to the page the button is on.', 'clean-short-links' ) ); ?></div>
 					<?php card_close(); ?>
 
 					<?php card_open( 'csl-sec-auto', 'bolt', __( 'Create automatically', 'clean-short-links' ), __( 'When something of these types is published for the first time it gets a short link that starts with the publication.', 'clean-short-links' ), '', fold( false, $s['auto_types'] ? implode( ', ', array_map( fn( $t ) => isset( $types[ $t ] ) ? $types[ $t ]->labels->name : $t, (array) $s['auto_types'] ) ) : __( 'Off', 'clean-short-links' ) ) ); ?>
@@ -2066,6 +2268,7 @@ add_action(
 			'default_inactive' => empty( $p['default_inactive'] ) ? 0 : 1,
 			'auto_check'    => empty( $p['auto_check'] ) ? 0 : 1,
 			'skip_broken'   => empty( $p['skip_broken'] ) ? 0 : 1,
+			'hide_dead_buttons' => empty( $p['hide_dead_buttons'] ) ? 0 : 1,
 			'gone_days'     => min( 365, max( 1, absint( $p['gone_days'] ?? 30 ) ) ),
 			'utm_default'   => empty( $p['utm_default'] ) ? 0 : 1,
 			'bio_enabled'   => empty( $p['bio_enabled'] ) ? 0 : 1,

@@ -129,6 +129,47 @@ function link_for_js( $link ) {
 	);
 }
 
+/**
+ * The link that holds a short address, as the edit screen shows it before handing the
+ * address over: title, target, clicks, state, and what would happen.
+ *
+ * @param string $slug  Normalized short address.
+ * @param int    $taker ID of the link that wants it, 0 for a new one.
+ * @return array|null Null if no link of this site holds it (free, or taken elsewhere).
+ */
+function holder_for_js( $slug, $taker ) {
+	$h = slug_holder( $slug );
+	if ( ! $h ) {
+		return null;
+	}
+	$link = $h['link'];
+	$plan = takeover_plan( $h['kind'], $link, $taker, time() );
+	$out  = array(
+		'kind'      => $h['kind'],
+		'allowed'   => $plan['allowed'],
+		'reason'    => $plan['reason'],
+		'effect'    => $plan['effect'],
+		'temporary' => $plan['temporary'],
+		'deleted'   => ! $link,
+	);
+	if ( $link ) {
+		$all  = totals( array( $link['id'] ), 0 );
+		$days = totals( array( $link['id'] ), 30 );
+		$out += array(
+			'id'       => $link['id'],
+			'title'    => '' !== $link['title'] ? $link['title'] : $link['slug'],
+			'slug'     => $link['slug'],
+			'target'   => target_label( $link['target'] ),
+			'clicks'   => (int) ( $all[ $link['id'] ] ?? 0 ),
+			'clicks30' => (int) ( $days[ $link['id'] ] ?? 0 ),
+			'state'    => state_label( takeover_holder_state( $link, time() ) ),
+			'wallet'   => wallet_enabled() && function_exists( 'clean_mobile_connect_wallet_card' ) && null !== \clean_mobile_connect_wallet_card( WALLET_OWNER, wallet_ref( $link['id'] ) ),
+			'hosts'    => array_values( (array) $link['meta']['hosts'] ),
+		);
+	}
+	return $out;
+}
+
 add_action(
 	'rest_api_init',
 	function () {
@@ -231,6 +272,7 @@ add_action(
 					$hosts     = array_values( array_filter( array_map( 'trim', explode( ',', strtolower( (string) $r['hosts'] ) ) ) ) );
 					$c['taken_hosts']  = $c['ok'] && $hosts ? hosts_taken( $c['slug'], $hosts, (int) $r['id'] ) : array();
 					$c['alternatives'] = $c['taken_hosts'] ? host_alternatives( $c['slug'], $hosts, (int) $r['id'] ) : array();
+					$c['holder']       = $c['ok'] ? null : holder_for_js( $c['slug'], (int) $r['id'] );
 					return $c;
 				},
 			)
