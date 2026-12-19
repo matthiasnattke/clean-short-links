@@ -96,6 +96,12 @@ CREATE TABLE {$t['clicks']} (
   KEY day (day)
 ) $charset;"
 	);
+	// A site that has never run the plugin starts without passing the parameters of a short
+	// link on to the target (they are switched on in the settings); sites that already work
+	// with it keep their behaviour.
+	if ( false === get_option( 'clean_short_links_db' ) && false === get_option( 'clean_short_links_site' ) ) {
+		add_option( 'clean_short_links_site', array( 'pass_query' => 0 ) );
+	}
 	update_option( 'clean_short_links_db', DB_VERSION );
 	if ( ! wp_next_scheduled( 'clean_short_links_prune' ) ) {
 		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'clean_short_links_prune' );
@@ -809,6 +815,10 @@ function save_link( array $data ) {
 	if ( $id && target_link_id( $target ) === $id ) {
 		return new \WP_Error( 'target', __( 'A short link cannot lead to itself.', 'clean-short-links' ) );
 	}
+	// Content that is not public (forms, templates, internal types) is no target – existing links keep theirs until changed.
+	if ( target_post_id( $target ) && ( ! $old || $old['target'] !== $target ) && ! post_servable( get_post( target_post_id( $target ) ) ) ) {
+		return new \WP_Error( 'target', __( 'This content is not public and cannot be the target of a short link.', 'clean-short-links' ) );
+	}
 	if ( $take ) {
 		$plan = takeover_plan( slug_owner( $slug )->kind, slug_holder( $slug )['link'], $id, time() );
 		if ( ! $plan['allowed'] ) {
@@ -1514,7 +1524,7 @@ function target_url( $target, $depth = 0 ) {
 	$post_id = target_post_id( $target );
 	if ( $post_id ) {
 		$post = get_post( $post_id );
-		if ( ! $post || 'publish' !== $post->post_status ) {
+		if ( ! $post || 'publish' !== $post->post_status || ! post_servable( $post ) ) {
 			return null;
 		}
 		$url = target_permalink( $post );
@@ -1546,7 +1556,7 @@ add_action(
  */
 function target_published( $target ) {
 	$post = get_post( target_post_id( $target ) );
-	if ( ! $post || ! in_array( $post->post_status, array( 'publish', 'future' ), true ) ) {
+	if ( ! $post || ! in_array( $post->post_status, array( 'publish', 'future' ), true ) || ! post_servable( $post ) ) {
 		return null;
 	}
 	$ts = (int) get_post_time( 'U', true, $post );

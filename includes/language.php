@@ -79,7 +79,10 @@ function localized_url( $url, $target, $path, $accept ) {
 		$blog = get_current_blog_id();
 	} else {
 		$host = (string) wp_parse_url( (string) $url, PHP_URL_HOST );
-		$blog = '' !== $host ? (int) get_blog_id_from_url( $host, '/' ) : 0;
+		$path = (string) wp_parse_url( (string) $url, PHP_URL_PATH );
+		$site = '' !== $host ? get_site_by_path( $host, '' !== $path ? $path : '/' ) : false;
+		// Sites in a sub-directory are found by their path; deleted, archived and spam sites never answer.
+		$blog = $site && site_serves( (int) $site->blog_id ) ? (int) $site->blog_id : 0;
 	}
 	if ( $blog <= 0 ) {
 		return (string) $url;

@@ -1548,6 +1548,33 @@ test( 'visitors who prefer English go to the English version', function () {
 	same( 'https://other.org/hello/', add_language_prefix( 'https://other.org/hello/', 'https://ex.org', 'en' ), 'other site unchanged' );
 } );
 
+test( 'a click limit withholds the target from uncounted requests', function () {
+	$limited = array( 'max_clicks' => 1 );
+	$open    = array( 'max_clicks' => 0 );
+	$browser = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1';
+	same( true, withhold_target( $limited, 'HEAD', $browser ), 'HEAD' );
+	same( true, withhold_target( $limited, 'GET', 'curl/8.4.0' ), 'curl' );
+	same( true, withhold_target( $limited, 'GET', '' ), 'no user agent' );
+	same( true, withhold_target( $limited, 'GET', 'WhatsApp/2.23', '' ), 'preview robot' );
+	same( true, withhold_target( $limited, 'GET', $browser, 'prefetch' ), 'prefetch' );
+	same( false, withhold_target( $limited, 'GET', $browser ), 'a browser gets it (and uses it up)' );
+	same( false, withhold_target( $open, 'HEAD', 'curl/8.4.0' ), 'no limit: unchanged' );
+	same( true, uncounted_request( 'POST', $browser ) );
+	same( false, uncounted_request( '', $browser ), 'empty method counts as GET' );
+} );
+
+test( 'editors cannot add outside addresses to links on further domains', function () {
+	$old = array( 'target' => 'post:1', 'fallback' => '', 'rules' => array(), 'meta' => array( 'variants' => array() ) );
+	same( array(), added_external_targets( $old, $old ), 'unchanged' );
+	same( array(), added_external_targets( array( 'target' => 'link:5', 'rules' => array( array( 'target' => 'home' ) ) ) + $old, $old ), 'internal targets' );
+	same( array( 'https://evil.example/' ), added_external_targets( array( 'target' => 'https://evil.example/' ) + $old, $old ), 'new main target' );
+	same( array( 'https://evil.example/' ), added_external_targets( array( 'rules' => array( array( 'target' => 'https://evil.example/' ) ) ) + $old, $old ), 'new rule target' );
+	$ext = array( 'target' => 'https://a.example/', 'fallback' => '', 'rules' => array(), 'meta' => array() );
+	same( array(), added_external_targets( array( 'title' => 'x' ) + $ext, $ext ), 'an existing outside target may stay' );
+	same( array( 'https://b.example/' ), added_external_targets( array( 'target' => 'https://b.example/' ) + $ext, $ext ), 'but not be replaced' );
+	same( array( 'https://b.example/' ), added_external_targets( array( 'target' => 'https://b.example/', 'rules' => array(), 'fallback' => '' ), null ), 'new link' );
+} );
+
 $fail = $GLOBALS['fail'];
 echo "\n" . $GLOBALS['pass'] . ' passed, ' . count( $fail ) . " failed\n";
 exit( $fail ? 1 : 0 );

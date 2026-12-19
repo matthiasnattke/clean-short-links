@@ -339,7 +339,7 @@ add_action(
 				'blog'  => get_main_site_id(),
 			)
 		);
-		wp_cache_delete( 'alias_hosts', 'clean_short_links' );
+		wp_cache_delete( 'alias_hosts', 'clean_short_links_routes' );
 		if ( $new['prefix'] === $new['qr_prefix'] ) {
 			$new['qr_prefix'] = 's' === $new['prefix'] ? 'q' : $d['qr_prefix'];
 		}

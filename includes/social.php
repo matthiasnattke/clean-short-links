@@ -49,7 +49,7 @@ function preview_data( array $link, $target, $depth = 0 ) {
 	$post_id = target_post_id( $target );
 	if ( $post_id ) {
 		$post = get_post( $post_id );
-		if ( ! $post || 'publish' !== $post->post_status || '' !== $post->post_password ) {
+		if ( ! $post || 'publish' !== $post->post_status || '' !== $post->post_password || ! post_servable( $post ) ) {
 			return null; // Unpublished or password-protected: no preview, nothing of its text.
 		}
 		$image = get_the_post_thumbnail_url( $post, 'large' );
@@ -85,8 +85,9 @@ function preview_data( array $link, $target, $depth = 0 ) {
  * Answers a preview robot with a small page that carries the preview and sends real
  * browsers on right away. Never returns.
  *
- * @param array  $data Preview.
- * @param string $url  Where the link leads.
+ * @param array       $data Preview.
+ * @param string|null $url  Where the link leads; null for a link with a click limit: the preview
+ *                          then carries nothing that leads to the target.
  */
 function render_preview( array $data, $url ) {
 	nocache_headers();
@@ -100,12 +101,16 @@ function render_preview( array $data, $url ) {
 <meta charset="utf-8">
 <title><?php echo esc_html( $title ); ?></title>
 <meta name="robots" content="noindex">
+	<?php if ( null !== $url ) : ?>
 <meta http-equiv="refresh" content="0;url=<?php echo esc_url( $url ); ?>">
 <link rel="canonical" href="<?php echo esc_url( $data['url'] ); ?>">
+	<?php endif; ?>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 <meta property="og:title" content="<?php echo esc_attr( $title ); ?>">
+	<?php if ( null !== $url ) : ?>
 <meta property="og:url" content="<?php echo esc_url( $data['url'] ); ?>">
+	<?php endif; ?>
 	<?php if ( '' !== $data['description'] ) : ?>
 <meta property="og:description" content="<?php echo esc_attr( $data['description'] ); ?>">
 <meta name="description" content="<?php echo esc_attr( $data['description'] ); ?>">
@@ -117,7 +122,7 @@ function render_preview( array $data, $url ) {
 <meta name="twitter:card" content="<?php echo '' !== $data['image'] ? 'summary_large_image' : 'summary'; ?>">
 <meta name="twitter:title" content="<?php echo esc_attr( $title ); ?>">
 </head>
-<body><p><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $title ); ?></a></p></body>
+<body><p><?php if ( null !== $url ) : ?><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $title ); ?></a><?php else : ?><?php echo esc_html( $title ); ?><?php endif; ?></p></body>
 </html>
 	<?php
 	exit;
