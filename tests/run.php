@@ -1575,6 +1575,16 @@ test( 'editors cannot add outside addresses to links on further domains', functi
 	same( array( 'https://b.example/' ), added_external_targets( array( 'target' => 'https://b.example/', 'rules' => array(), 'fallback' => '' ), null ), 'new link' );
 } );
 
+test( 'a short link request from the app is checked', function () {
+	same( array( 'url' => 'https://ex.org/a?b=1', 'slug' => 'mein-link', 'title' => 'Titel' ), app_link_request( array( 'url' => ' https://ex.org/a?b=1 ', 'slug' => 'Mein-Link', 'title' => "<b>Titel</b>\n" ) ) );
+	same( '', app_link_request( array( 'url' => 'https://ex.org/' ) )['slug'], 'no wish' );
+	foreach ( array( '', 'post:12', 'link:3', 'home', 'javascript:alert(1)', 'ftp://ex.org/', 'https://', 'https://ex.org/' . str_repeat( 'a', 2000 ), array( 'x' ) ) as $bad ) {
+		same( 'url', app_link_request( array( 'url' => $bad ) ) );
+	}
+	same( 'slug', app_link_request( array( 'url' => 'https://ex.org/', 'slug' => '///' ) ) );
+	same( 'slug', app_link_request( array( 'url' => 'https://ex.org/', 'slug' => str_repeat( 'a', 201 ) ) ) );
+} );
+
 $fail = $GLOBALS['fail'];
 echo "\n" . $GLOBALS['pass'] . ' passed, ' . count( $fail ) . " failed\n";
 exit( $fail ? 1 : 0 );

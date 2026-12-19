@@ -58,6 +58,7 @@ require dirname( __DIR__ ) . '/includes/calendar.php';
 require dirname( __DIR__ ) . '/includes/wallet.php';
 require dirname( __DIR__ ) . '/includes/wallet-admin.php';
 require dirname( __DIR__ ) . '/includes/nextcloud.php';
+require dirname( __DIR__ ) . '/includes/app.php';
 
 /* Stand-ins for uninstall.php and Connect's card API (test: uninstall ends the cards). */
 function clean_mobile_connect_wallet_end_card( $owner, $ref ) { $GLOBALS['csl_ended'][] = $owner . '|' . $ref; }
