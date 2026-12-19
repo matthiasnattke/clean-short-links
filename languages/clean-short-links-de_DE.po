@@ -1810,6 +1810,26 @@ msgstr "Kurzlinks anlegen"
 msgid "One short link per line: short address ; target ; title – separated by semicolons or tabs. Targets on this site are recognised as posts and pages. Imported links also get the short form without prefix, so existing short links like example.com/abc keep working."
 msgstr "Ein Kurzlink pro Zeile: Kurzadresse ; Ziel ; Titel – getrennt durch Semikolon oder Tabulator. Ziele auf dieser Website werden als Beiträge und Seiten erkannt. Importierte Links bekommen auch die Kurzform ohne Präfix, damit bestehende Kurzlinks wie example.com/abc weiter funktionieren."
 
+#: includes/app.php:51
+msgid "You are not allowed to create short links on this site."
+msgstr "Du darfst auf dieser Website keine Kurzlinks anlegen."
+
+#: includes/app.php:55
+msgid "This is not a web address."
+msgstr "Das ist keine Webadresse."
+
+#: includes/app.php:58 includes/store.php:729
+msgid "Use letters, digits and dashes only."
+msgstr "Bitte nur Buchstaben, Ziffern und Bindestriche."
+
+#: includes/app.php:61
+msgid "This address already is a short link."
+msgstr "Diese Adresse ist schon ein Kurzlink."
+
+#: includes/app.php:80 includes/store.php:747 includes/store.php:803 includes/store.php:832
+msgid "This short address is already taken."
+msgstr "Diese Kurzadresse ist schon vergeben."
+
 #: includes/calendar.php:327
 msgid "This is not an iCal calendar."
 msgstr "Das ist kein iCal-Kalender."
@@ -2178,10 +2198,6 @@ msgstr[1] "%1$s: %2$d Aufrufe"
 msgid "Visits per day"
 msgstr "Aufrufe pro Tag"
 
-#: includes/store.php:729
-msgid "Use letters, digits and dashes only."
-msgstr "Bitte nur Buchstaben, Ziffern und Bindestriche."
-
 #: includes/store.php:738
 msgid "This is the address of the link-in-bio page."
 msgstr "Das ist die Adresse der Link-in-Bio-Seite."
@@ -2189,10 +2205,6 @@ msgstr "Das ist die Adresse der Link-in-Bio-Seite."
 #: includes/store.php:747
 msgid "This short address was used before and is retired."
 msgstr "Diese Kurzadresse war schon vergeben und ist stillgelegt."
-
-#: includes/store.php:747 includes/store.php:803 includes/store.php:832
-msgid "This short address is already taken."
-msgstr "Diese Kurzadresse ist schon vergeben."
 
 #: includes/store.php:766
 msgid "a reserved word"

@@ -4,7 +4,7 @@ Tags: short links, url shortener, qr code, redirect, statistics
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.7.1
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,9 @@ No. Clean Short Links works completely on its own. Only when the plugin Clean Mo
 Visits are only added up per day – no IP addresses, cookies or user IDs are stored. Only the host of a referring page is kept, never the full address.
 
 == Changelog ==
+
+= 0.8.0 =
+* New: short links from an app. A phone paired in Clean Mobile Connect (0.22.0 or later) can create a short link with the rights of its user; a post that already has one keeps it.
 
 = 0.7.1 =
 * Security: a link with a click limit (for example a one-time invitation) no longer hands its target to requests that are not counted – HEAD requests, robots, prefetching. Preview robots still get the title and image, but nothing that leads to the target.

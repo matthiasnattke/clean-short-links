@@ -1809,6 +1809,26 @@ msgstr ""
 msgid "One short link per line: short address ; target ; title – separated by semicolons or tabs. Targets on this site are recognised as posts and pages. Imported links also get the short form without prefix, so existing short links like example.com/abc keep working."
 msgstr ""
 
+#: includes/app.php:51
+msgid "You are not allowed to create short links on this site."
+msgstr ""
+
+#: includes/app.php:55
+msgid "This is not a web address."
+msgstr ""
+
+#: includes/app.php:58 includes/store.php:729
+msgid "Use letters, digits and dashes only."
+msgstr ""
+
+#: includes/app.php:61
+msgid "This address already is a short link."
+msgstr ""
+
+#: includes/app.php:80 includes/store.php:747 includes/store.php:803 includes/store.php:832
+msgid "This short address is already taken."
+msgstr ""
+
 #: includes/calendar.php:327
 msgid "This is not an iCal calendar."
 msgstr ""
@@ -2177,20 +2197,12 @@ msgstr[1] ""
 msgid "Visits per day"
 msgstr ""
 
-#: includes/store.php:729
-msgid "Use letters, digits and dashes only."
-msgstr ""
-
 #: includes/store.php:738
 msgid "This is the address of the link-in-bio page."
 msgstr ""
 
 #: includes/store.php:747
 msgid "This short address was used before and is retired."
-msgstr ""
-
-#: includes/store.php:747 includes/store.php:803 includes/store.php:832
-msgid "This short address is already taken."
 msgstr ""
 
 #: includes/store.php:766
