@@ -1530,6 +1530,24 @@ test( 'addresses on the own site', function () {
 	same( 'Expired', state_label( 'expired' ) );
 } );
 
+test( 'visitors who prefer English go to the English version', function () {
+	same( 'en', visitor_language( '/abc', 'en-US,en;q=0.9,de;q=0.5', array( 'de', 'en' ), 'de' ), 'browser English' );
+	same( 'de', visitor_language( '/abc', 'de-DE,de;q=0.9,en;q=0.5', array( 'de', 'en' ), 'de' ), 'browser German' );
+	same( 'de', visitor_language( '/abc', '', array( 'de', 'en' ), 'de' ), 'no header (search engines)' );
+	same( 'de', visitor_language( '/abc', 'fr-FR', array( 'de', 'en' ), 'de' ), 'other language: main language' );
+	same( 'en', visitor_language( '/en/abc', 'de-DE', array( 'de', 'en' ), 'de' ), 'prefix in the short address wins' );
+	same( 'de', visitor_language( '/es/abc', 'de-DE', array( 'de', 'en' ), 'de' ), 'unknown prefix is ignored' );
+	same( array( 'en', '/' ), path_language( '/en/', array( 'de', 'en' ) ), 'English home' );
+	same( array( 'en', '/' ), path_language( '/en', array( 'de', 'en' ) ), 'English home without slash' );
+	same( array( 'en', '/xyz' ), path_language( '/en/xyz', array( 'de', 'en' ) ), 'unknown link in English' );
+	same( array( '', '/end' ), path_language( '/end', array( 'de', 'en' ) ), 'a link starting with en is no prefix' );
+	same( 'https://ex.org/en/2020/01/01/hello/', add_language_prefix( 'https://ex.org/2020/01/01/hello/', 'https://ex.org', 'en' ) );
+	same( 'https://ex.org/en/', add_language_prefix( 'https://ex.org', 'https://ex.org/', 'en' ), 'home' );
+	same( 'https://ex.org/en/hello/?a=1', add_language_prefix( 'https://ex.org/hello/?a=1', 'https://ex.org', 'en' ), 'query kept' );
+	same( 'https://ex.org/en/hello/', add_language_prefix( 'https://ex.org/en/hello/', 'https://ex.org', 'en' ), 'no double prefix' );
+	same( 'https://other.org/hello/', add_language_prefix( 'https://other.org/hello/', 'https://ex.org', 'en' ), 'other site unchanged' );
+} );
+
 $fail = $GLOBALS['fail'];
 echo "\n" . $GLOBALS['pass'] . ' passed, ' . count( $fail ) . " failed\n";
 exit( $fail ? 1 : 0 );

@@ -48,7 +48,9 @@ function wp_json_encode( $v ) { return json_encode( $v ); }
 function absint( $v ) { return abs( (int) $v ); }
 
 define( 'CLEAN_SHORT_LINKS_FILE', dirname( __DIR__ ) . '/clean-short-links.php' );
+if ( ! function_exists( 'untrailingslashit' ) ) { function untrailingslashit( $s ) { return rtrim( (string) $s, '/\\' ); } }
 require dirname( __DIR__ ) . '/includes/core.php';
+require dirname( __DIR__ ) . '/includes/language.php';
 require dirname( __DIR__ ) . '/includes/checker.php';
 require dirname( __DIR__ ) . '/includes/social.php';
 require dirname( __DIR__ ) . '/includes/maintenance.php';
