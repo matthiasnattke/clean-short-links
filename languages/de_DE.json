@@ -590,5 +590,7 @@
 	"This short address cannot be handed over for a while – only for good.": "Diese Kurzadresse kann nicht befristet abgegeben werden – nur dauerhaft.",
 	"Handed over for a while": "Befristet übergeben",
 	"Please choose until when the change should last.": "Bitte wähle, bis wann die Änderung gelten soll.",
-	"This address belongs to a Nextcloud share and follows it – change it in Nextcloud.": "Diese Adresse gehört zu einer Nextcloud-Freigabe und folgt ihr – ändere sie in Nextcloud."
+	"This address belongs to a Nextcloud share and follows it – change it in Nextcloud.": "Diese Adresse gehört zu einer Nextcloud-Freigabe und folgt ihr – ändere sie in Nextcloud.",
+	"This content is not public and cannot be the target of a short link.": "Dieser Inhalt ist nicht öffentlich und kann kein Ziel eines Kurzlinks sein.",
+	"A link on a further domain can only lead to content of this site or to another short link. Addresses elsewhere are set by the administrators.": "Ein Link auf einer weiteren Domain kann nur zu Inhalten dieser Website oder zu einem anderen Kurzlink führen. Adressen woanders legen die Administratoren fest."
 }

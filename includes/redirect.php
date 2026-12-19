@@ -595,14 +595,24 @@ function handle( array $found, $source, $slug = '', $fast = false ) {
 	// Social networks and messengers get a preview – from the post itself, or what was
 	// entered for an address outside the site. Without one they simply follow the redirect.
 	$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+	// Only real uses count – not the way to the fallback page of an expired link.
+	$used = 'default' === $result['state'] || 0 === strpos( $result['state'], 'rule-' );
+	// A link with a click limit gives its target only to a visit that can be counted: HEAD
+	// requests, robots and prefetching get no address (and previews none that leads there).
+	$purpose = '';
+	foreach ( array( 'HTTP_SEC_PURPOSE', 'HTTP_PURPOSE', 'HTTP_X_MOZ', 'HTTP_X_PURPOSE' ) as $key ) {
+		$purpose .= isset( $_SERVER[ $key ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) : '';
+	}
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
+	if ( $used && withhold_target( $link, $method, $ua, $purpose ) ) {
+		withhold( $link, $result, $method, $ua );
+	}
 	if ( is_preview_bot( $ua ) ) {
 		$data = preview_data( $link, $result['target'] );
 		if ( $data ) {
 			render_preview( $data, $result['url'] );
 		}
 	}
-	// Only real uses count – not the way to the fallback page of an expired link.
-	$used = 'default' === $result['state'] || 0 === strpos( $result['state'], 'rule-' );
 	// With a click limit the use is claimed before the redirect, in one database step – two
 	// visitors at the same moment can never both get the last use.
 	if ( $used && ! empty( $link['max_clicks'] ) && visit_data( $source, $channel ) ) {
@@ -738,6 +748,34 @@ function dead_end( $status, $link, $source, $fast = false ) {
 }
 
 /**
+ * Answers a request that must not learn the target of a link with a click limit: a plain
+ * page with status 200 and no address – robots that build a preview get the preview, but
+ * without a way on. Never returns.
+ *
+ * @param array  $link   Link.
+ * @param array  $result Result of resolve().
+ * @param string $method Request method.
+ * @param string $ua     User agent.
+ */
+function withhold( array $link, array $result, $method, $ua ) {
+	if ( 'GET' === strtoupper( $method ) && is_preview_bot( $ua ) ) {
+		$data = preview_data( $link, $result['target'] );
+		if ( $data ) {
+			render_preview( $data, null );
+		}
+	}
+	nocache_headers();
+	header( 'Cache-Control: no-store' );
+	header( 'X-Robots-Tag: noindex' );
+	header( 'Content-Type: text/html; charset=utf-8' );
+	status_header( 200 );
+	if ( 'HEAD' !== strtoupper( $method ) ) {
+		echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>' . esc_html( get_bloginfo( 'name' ) ) . '</title>';
+	}
+	exit;
+}
+
+/**
  * Sends the visitor on. Never returns.
  *
  * @param string     $url    Target URL, already final (see final_url()).
@@ -811,10 +849,7 @@ function visit_data( $source, $channel = '' ) {
 	};
 	$method = '' !== $h( 'REQUEST_METHOD' ) ? $h( 'REQUEST_METHOD' ) : 'GET';
 	$ua     = $h( 'HTTP_USER_AGENT' );
-	if ( 'GET' !== $method || is_bot( $ua ) ) {
-		return null;
-	}
-	if ( false !== stripos( $h( 'HTTP_SEC_PURPOSE' ) . $h( 'HTTP_PURPOSE' ) . $h( 'HTTP_X_MOZ' ) . $h( 'HTTP_X_PURPOSE' ), 'prefetch' ) ) {
+	if ( uncounted_request( $method, $ua, $h( 'HTTP_SEC_PURPOSE' ) . $h( 'HTTP_PURPOSE' ) . $h( 'HTTP_X_MOZ' ) . $h( 'HTTP_X_PURPOSE' ) ) ) {
 		return null;
 	}
 	if ( empty( site_settings()['count_editors'] ) && is_user_logged_in() && current_user_can( 'edit_posts' ) ) {

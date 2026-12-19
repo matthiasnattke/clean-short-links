@@ -13,7 +13,7 @@ msgid "Short links"
 msgstr ""
 
 #. translators: %s: version number
-#: includes/admin.php:17 includes/admin.php:17 includes/admin.php:1288 includes/admin.php:2044 includes/dashboard.php:108 includes/ui.php:113
+#: includes/admin.php:17 includes/admin.php:17 includes/admin.php:1288 includes/admin.php:2049 includes/dashboard.php:108 includes/ui.php:113
 msgid "All short links"
 msgstr ""
 
@@ -25,12 +25,12 @@ msgstr ""
 msgid "Add new"
 msgstr ""
 
-#: includes/admin.php:19 includes/admin.php:2036
+#: includes/admin.php:19 includes/admin.php:2041
 msgid "Short link settings"
 msgstr ""
 
 #. translators: %s: version number
-#: includes/admin.php:19 includes/admin.php:402 includes/admin.php:1131 includes/admin.php:2039 includes/network.php:111 includes/ui.php:113
+#: includes/admin.php:19 includes/admin.php:402 includes/admin.php:1131 includes/admin.php:2044 includes/network.php:111 includes/ui.php:113
 msgid "Settings"
 msgstr ""
 
@@ -151,11 +151,11 @@ msgstr ""
 msgid "Remove this rule?"
 msgstr ""
 
-#: includes/admin.php:101 includes/admin.php:574 includes/admin.php:978 includes/admin.php:2448 includes/rest.php:92 includes/rest.php:378 includes/rest.php:500 includes/rest.php:524
+#: includes/admin.php:101 includes/admin.php:574 includes/admin.php:978 includes/admin.php:2453 includes/rest.php:92 includes/rest.php:378 includes/rest.php:500 includes/rest.php:524
 msgid "Short link"
 msgstr ""
 
-#: includes/admin.php:102 includes/admin.php:575 includes/admin.php:2029 includes/admin.php:2094 includes/store.php:1564
+#: includes/admin.php:102 includes/admin.php:575 includes/admin.php:2034 includes/admin.php:2099 includes/store.php:1574
 msgid "Home page"
 msgstr ""
 
@@ -381,21 +381,21 @@ msgid "All"
 msgstr ""
 
 #. translators: %d: number of visits
-#: includes/admin.php:374 includes/core.php:1640 includes/dashboard.php:75 includes/rest.php:391
+#: includes/admin.php:374 includes/core.php:1723 includes/dashboard.php:75 includes/rest.php:391
 msgid "Starts later"
 msgstr ""
 
 #. translators: %d: number of visits
-#: includes/admin.php:375 includes/core.php:1641 includes/dashboard.php:76 includes/rest.php:392
+#: includes/admin.php:375 includes/core.php:1724 includes/dashboard.php:76 includes/rest.php:392
 msgid "Expired"
 msgstr ""
 
 #. translators: %d: number of visits
-#: includes/admin.php:376 includes/admin.php:1656 includes/core.php:1642 includes/dashboard.php:78 includes/rest.php:393
+#: includes/admin.php:376 includes/admin.php:1656 includes/core.php:1725 includes/dashboard.php:78 includes/rest.php:393
 msgid "Paused"
 msgstr ""
 
-#: includes/admin.php:377 includes/core.php:1643 includes/dashboard.php:77 includes/rest.php:428
+#: includes/admin.php:377 includes/core.php:1726 includes/dashboard.php:77 includes/rest.php:428
 msgid "Limit reached"
 msgstr ""
 
@@ -447,7 +447,7 @@ msgstr ""
 msgid "No short links yet."
 msgstr ""
 
-#: includes/admin.php:486 includes/admin.php:2023 includes/admin.php:2185
+#: includes/admin.php:486 includes/admin.php:2028 includes/admin.php:2190
 msgid "Link check"
 msgstr ""
 
@@ -636,7 +636,7 @@ msgstr ""
 msgid "The first variant that fits the visitor decides – for the main target; rules by date and time come first. Device and system are recognised on the server and never stored. Screen widths are only known to the browser: such links show a tiny page that forwards at once."
 msgstr ""
 
-#: includes/admin.php:698 includes/admin.php:848 includes/admin.php:1150 includes/admin.php:1474 includes/admin.php:1563 includes/admin.php:2090 includes/admin.php:2093
+#: includes/admin.php:698 includes/admin.php:848 includes/admin.php:1150 includes/admin.php:1474 includes/admin.php:1563 includes/admin.php:2095 includes/admin.php:2098
 msgid "None"
 msgstr ""
 
@@ -1012,7 +1012,7 @@ msgstr ""
 msgid "Export all invitations as CSV"
 msgstr ""
 
-#: includes/admin.php:1202 includes/admin.php:1920 includes/rest.php:317 includes/rest.php:346 includes/store.php:787
+#: includes/admin.php:1202 includes/admin.php:1925 includes/rest.php:317 includes/rest.php:346 includes/store.php:793
 msgid "This short link no longer exists."
 msgstr ""
 
@@ -1048,7 +1048,7 @@ msgstr ""
 msgid "Visits"
 msgstr ""
 
-#: includes/admin.php:1263 includes/admin.php:1832
+#: includes/admin.php:1263 includes/admin.php:1837
 msgid "Invitations"
 msgstr ""
 
@@ -1109,27 +1109,27 @@ msgstr ""
 msgid "Kind of short address"
 msgstr ""
 
-#: includes/admin.php:1364 includes/admin.php:2119 includes/admin.php:2127 includes/rest.php:381
+#: includes/admin.php:1364 includes/admin.php:2124 includes/admin.php:2132 includes/rest.php:381
 msgid "Random"
 msgstr ""
 
-#: includes/admin.php:1364 includes/admin.php:2119 includes/admin.php:2127
+#: includes/admin.php:1364 includes/admin.php:2124 includes/admin.php:2132
 msgid "Short and unique, e.g. k7mq4"
 msgstr ""
 
-#: includes/admin.php:1365 includes/admin.php:2118 includes/admin.php:2128 includes/rest.php:382
+#: includes/admin.php:1365 includes/admin.php:2123 includes/admin.php:2133 includes/rest.php:382
 msgid "Memorable"
 msgstr ""
 
-#: includes/admin.php:1365 includes/admin.php:2118 includes/admin.php:2128
+#: includes/admin.php:1365 includes/admin.php:2123 includes/admin.php:2133
 msgid "Two words, e.g. blue-couch"
 msgstr ""
 
-#: includes/admin.php:1366 includes/admin.php:2117 includes/rest.php:383
+#: includes/admin.php:1366 includes/admin.php:2122 includes/rest.php:383
 msgid "From the title"
 msgstr ""
 
-#: includes/admin.php:1366 includes/admin.php:2117
+#: includes/admin.php:1366 includes/admin.php:2122
 msgid "The first words of the title"
 msgstr ""
 
@@ -1402,7 +1402,7 @@ msgstr ""
 msgid "Short form"
 msgstr ""
 
-#: includes/admin.php:1611 includes/admin.php:2135 includes/admin.php:2136
+#: includes/admin.php:1611 includes/admin.php:2140 includes/admin.php:2141
 msgid "Link-in-bio page"
 msgstr ""
 
@@ -1453,7 +1453,7 @@ msgstr ""
 msgid "Save short link"
 msgstr ""
 
-#: includes/admin.php:1655 includes/admin.php:2450 includes/rest.php:384
+#: includes/admin.php:1655 includes/admin.php:2455 includes/rest.php:384
 msgid "Create short link"
 msgstr ""
 
@@ -1461,347 +1461,351 @@ msgstr ""
 msgid "Delete short link"
 msgstr ""
 
-#: includes/admin.php:1703 includes/admin.php:1846 includes/admin.php:1870 includes/admin.php:1891 includes/admin.php:1913 includes/admin.php:1953 includes/admin.php:1971 includes/admin.php:1985 includes/admin.php:2249 includes/admin.php:2320 includes/admin.php:2380 includes/network.php:286 includes/network.php:299 includes/wallet-admin.php:328 includes/wallet-admin.php:332
+#: includes/admin.php:1703 includes/admin.php:1851 includes/admin.php:1875 includes/admin.php:1896 includes/admin.php:1918 includes/admin.php:1958 includes/admin.php:1976 includes/admin.php:1990 includes/admin.php:2254 includes/admin.php:2325 includes/admin.php:2385 includes/network.php:286 includes/network.php:299 includes/wallet-admin.php:328 includes/wallet-admin.php:332
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/admin.php:1764 includes/store.php:1051
+#: includes/admin.php:1740
+msgid "A link on a further domain can only lead to content of this site or to another short link. Addresses elsewhere are set by the administrators."
+msgstr ""
+
+#: includes/admin.php:1769 includes/store.php:1061
 msgid "The end of a temporary change must lie in the future."
 msgstr ""
 
-#: includes/admin.php:1769 includes/store.php:1029
+#: includes/admin.php:1774 includes/store.php:1039
 msgid "This short address cannot be handed over for a while – only for good."
 msgstr ""
 
-#: includes/admin.php:1924
+#: includes/admin.php:1929
 msgid "Please choose a post or a page."
 msgstr ""
 
-#: includes/admin.php:2012 includes/network.php:96
+#: includes/admin.php:2017 includes/network.php:96
 msgid "3 months"
 msgstr ""
 
-#: includes/admin.php:2013 includes/network.php:97
+#: includes/admin.php:2018 includes/network.php:97
 msgid "1 year"
 msgstr ""
 
-#: includes/admin.php:2014 includes/network.php:98
+#: includes/admin.php:2019 includes/network.php:98
 msgid "2 years"
 msgstr ""
 
-#: includes/admin.php:2015 includes/network.php:99
+#: includes/admin.php:2020 includes/network.php:99
 msgid "Forever"
 msgstr ""
 
-#: includes/admin.php:2018 includes/admin.php:2064
+#: includes/admin.php:2023 includes/admin.php:2069
 msgid "Addresses"
 msgstr ""
 
-#: includes/admin.php:2019 includes/admin.php:2090 includes/admin.php:2099
+#: includes/admin.php:2024 includes/admin.php:2095 includes/admin.php:2104
 msgid "Default target"
 msgstr ""
 
-#: includes/admin.php:2020 includes/admin.php:2107
+#: includes/admin.php:2025 includes/admin.php:2112
 msgid "Create automatically"
 msgstr ""
 
-#: includes/admin.php:2021 includes/admin.php:2135
+#: includes/admin.php:2026 includes/admin.php:2140
 msgid "Social media"
 msgstr ""
 
-#: includes/admin.php:2022 includes/admin.php:2161
+#: includes/admin.php:2027 includes/admin.php:2166
 msgid "Maintenance mode"
 msgstr ""
 
-#: includes/admin.php:2024 includes/admin.php:2195
+#: includes/admin.php:2029 includes/admin.php:2200
 msgid "Statistics"
 msgstr ""
 
-#: includes/admin.php:2025
+#: includes/admin.php:2030
 msgid "Existing content"
 msgstr ""
 
-#: includes/admin.php:2026 includes/admin.php:2230 includes/admin.php:2234 includes/admin.php:2236
+#: includes/admin.php:2031 includes/admin.php:2235 includes/admin.php:2239 includes/admin.php:2241
 msgid "Import"
 msgstr ""
 
-#: includes/admin.php:2064
+#: includes/admin.php:2069
 msgid "Under which paths short links and QR codes live."
 msgstr ""
 
-#: includes/admin.php:2067
+#: includes/admin.php:2072
 msgid "Links"
 msgstr ""
 
-#: includes/admin.php:2069
+#: includes/admin.php:2074
 msgid "QR codes"
 msgstr ""
 
-#: includes/admin.php:2072
+#: includes/admin.php:2077
 msgid "Wallet cards"
 msgstr ""
 
-#: includes/admin.php:2076
+#: includes/admin.php:2081
 msgid "Changing a prefix changes all short links – printed QR codes then stop working. Best decide once."
 msgstr ""
 
-#: includes/admin.php:2079 includes/admin.php:2206
+#: includes/admin.php:2084 includes/admin.php:2211
 msgid "Set for the whole network."
 msgstr ""
 
-#: includes/admin.php:2082 includes/network.php:189
+#: includes/admin.php:2087 includes/network.php:189
 msgid "Allow the short form without prefix (example.com/slug) – only used where the site has no content"
 msgstr ""
 
-#: includes/admin.php:2085
+#: includes/admin.php:2090
 msgid "New memorable and own short addresses also get the short form without prefix"
 msgstr ""
 
-#: includes/admin.php:2087
+#: includes/admin.php:2092
 msgid "Pass parameters such as ?utm_source=… on to the target"
 msgstr ""
 
-#: includes/admin.php:2090
+#: includes/admin.php:2095
 msgid "Where visitors go when a short link does not lead anywhere – instead of a “not found” page."
 msgstr ""
 
-#: includes/admin.php:2093 includes/admin.php:2175
+#: includes/admin.php:2098 includes/admin.php:2180
 msgid "“Not found” or “gone” as usual."
 msgstr ""
 
-#: includes/admin.php:2094
+#: includes/admin.php:2099
 msgid "Visitors land on the home page."
 msgstr ""
 
-#: includes/admin.php:2095
+#: includes/admin.php:2100
 msgid "My choice"
 msgstr ""
 
-#: includes/admin.php:2095
+#: includes/admin.php:2100
 msgid "A page, a post, a short link or a URL."
 msgstr ""
 
-#: includes/admin.php:2102
+#: includes/admin.php:2107
 msgid "For unknown short addresses"
 msgstr ""
 
-#: includes/admin.php:2102
+#: includes/admin.php:2107
 msgid "e.g. a mistyped example.com/s/…"
 msgstr ""
 
-#: includes/admin.php:2103
+#: includes/admin.php:2108
 msgid "For short links that do not lead anywhere right now"
 msgstr ""
 
-#: includes/admin.php:2103
+#: includes/admin.php:2108
 msgid "Not started yet, expired, limit reached, paused or retired – unless the link has a fallback of its own."
 msgstr ""
 
-#: includes/admin.php:2104
+#: includes/admin.php:2109
 msgid "Hide buttons to such short links"
 msgstr ""
 
-#: includes/admin.php:2104
+#: includes/admin.php:2109
 msgid "A button on this site that points to a short link only shows while the link leads to its target: it appears when the link starts and disappears when it ends, is paused, has reached its limit or leads back to the page the button is on."
 msgstr ""
 
-#: includes/admin.php:2107
+#: includes/admin.php:2112
 msgid "When something of these types is published for the first time it gets a short link that starts with the publication."
 msgstr ""
 
-#: includes/admin.php:2107 includes/admin.php:2135 includes/admin.php:2185
+#: includes/admin.php:2112 includes/admin.php:2140 includes/admin.php:2190
 msgid "Off"
 msgstr ""
 
-#: includes/admin.php:2114
+#: includes/admin.php:2119
 msgid "Short address for posts and pages"
 msgstr ""
 
-#: includes/admin.php:2124
+#: includes/admin.php:2129
 msgid "Short address for all other targets"
 msgstr ""
 
-#: includes/admin.php:2131
+#: includes/admin.php:2136
 msgid "The default for new short links – each link can still get a different kind."
 msgstr ""
 
-#: includes/admin.php:2135
+#: includes/admin.php:2140
 msgid "Link previews for posts and pages always come straight from the content – there is nothing to set up for them."
 msgstr ""
 
-#: includes/admin.php:2136
+#: includes/admin.php:2141
 msgid "A simple page with buttons for chosen short links – for the link in your Instagram, TikTok or Mastodon profile. Name, tagline and icon come from the site settings."
 msgstr ""
 
-#: includes/admin.php:2138
+#: includes/admin.php:2143
 msgid "Address of the page"
 msgstr ""
 
-#: includes/admin.php:2143
+#: includes/admin.php:2148
 msgid "Which short links appear is chosen at each short link under “Sharing”."
 msgstr ""
 
-#: includes/admin.php:2145
+#: includes/admin.php:2150
 msgid "New short links add UTM parameters"
 msgstr ""
 
-#: includes/admin.php:2145
+#: includes/admin.php:2150
 msgid "Can be changed per short link."
 msgstr ""
 
-#: includes/admin.php:2149
+#: includes/admin.php:2154
 msgid "Home page and error page"
 msgstr ""
 
-#: includes/admin.php:2149
+#: includes/admin.php:2154
 msgid "The short domain says in a few words what it is, and catches short links that have ended or do not exist. The lead comes from the site’s tagline."
 msgstr ""
 
-#: includes/admin.php:2151
+#: includes/admin.php:2156
 msgid "Imprint"
 msgstr ""
 
-#: includes/admin.php:2152
+#: includes/admin.php:2157
 msgid "Privacy"
 msgstr ""
 
-#: includes/admin.php:2154
+#: includes/admin.php:2159
 msgid "Shown at the foot of both pages. Empty = a page of this site named “impressum” or “imprint”, and its privacy policy page."
 msgstr ""
 
-#: includes/admin.php:2155
+#: includes/admin.php:2160
 msgid "Open the home page"
 msgstr ""
 
-#: includes/admin.php:2161
+#: includes/admin.php:2166
 msgid "How short links and the maintenance mode of Clean Maintenance work together on this site. The same setting appears in the maintenance mode settings."
 msgstr ""
 
-#: includes/admin.php:2163
+#: includes/admin.php:2168
 msgid "While maintenance mode is on"
 msgstr ""
 
-#: includes/admin.php:2166
+#: includes/admin.php:2171
 msgid "Redirect as usual"
 msgstr ""
 
-#: includes/admin.php:2166
+#: includes/admin.php:2171
 msgid "Short links work; pages of this site show the maintenance page."
 msgstr ""
 
-#: includes/admin.php:2167
+#: includes/admin.php:2172
 msgid "Let targets through"
 msgstr ""
 
-#: includes/admin.php:2167
+#: includes/admin.php:2172
 msgid "Pages that active short links lead to stay reachable."
 msgstr ""
 
-#: includes/admin.php:2168
+#: includes/admin.php:2173
 msgid "Pause short links"
 msgstr ""
 
-#: includes/admin.php:2168
+#: includes/admin.php:2173
 msgid "Short links show the maintenance page too."
 msgstr ""
 
-#: includes/admin.php:2172
+#: includes/admin.php:2177
 msgid "Short links that do not work"
 msgstr ""
 
-#: includes/admin.php:2175
+#: includes/admin.php:2180
 msgid "Error page"
 msgstr ""
 
-#: includes/admin.php:2176
+#: includes/admin.php:2181
 msgid "Maintenance page when temporary"
 msgstr ""
 
-#: includes/admin.php:2176
+#: includes/admin.php:2181
 msgid "For targets that are only temporarily unreachable."
 msgstr ""
 
-#: includes/admin.php:2177
+#: includes/admin.php:2182
 msgid "Always the maintenance page"
 msgstr ""
 
-#: includes/admin.php:2177
+#: includes/admin.php:2182
 msgid "Instead of every error page – also without maintenance mode."
 msgstr ""
 
-#: includes/admin.php:2180
+#: includes/admin.php:2185
 msgid "A fallback of the short link and the default target always come first."
 msgstr ""
 
-#: includes/admin.php:2185
+#: includes/admin.php:2190
 msgid "Checks whether short links answer and whether their targets can still be reached. Only the target addresses are requested – nothing else is sent."
 msgstr ""
 
-#: includes/admin.php:2185
+#: includes/admin.php:2190
 msgid "Daily"
 msgstr ""
 
-#: includes/admin.php:2186
+#: includes/admin.php:2191
 msgid "Check automatically once a day"
 msgstr ""
 
-#: includes/admin.php:2186
+#: includes/admin.php:2191
 msgid "Up to 25 short links per day, the ones checked longest ago first. New and changed links are checked when you save them."
 msgstr ""
 
-#: includes/admin.php:2188
+#: includes/admin.php:2193
 msgid "Permanently unreachable after"
 msgstr ""
 
-#: includes/admin.php:2189
+#: includes/admin.php:2194
 msgid "days"
 msgstr ""
 
-#: includes/admin.php:2190
+#: includes/admin.php:2195
 msgid "Until then an unreachable target counts as temporarily unreachable: “try again later” (503). Afterwards: “gone” (410). If the target answers again, the link works again."
 msgstr ""
 
-#: includes/admin.php:2192
+#: includes/admin.php:2197
 msgid "Do not send visitors to unreachable targets"
 msgstr ""
 
-#: includes/admin.php:2192
+#: includes/admin.php:2197
 msgid "If the check found a target unreachable, the link leads to its fallback instead – or to the default target, or the “not found” page."
 msgstr ""
 
-#: includes/admin.php:2195 includes/network.php:197
+#: includes/admin.php:2200 includes/network.php:197
 msgid "Only daily totals are stored – no IP addresses, no cookies."
 msgstr ""
 
-#: includes/admin.php:2196
+#: includes/admin.php:2201
 msgid "Also count visits of logged-in authors and editors"
 msgstr ""
 
-#: includes/admin.php:2198 includes/network.php:191
+#: includes/admin.php:2203 includes/network.php:191
 msgid "Keep statistics"
 msgstr ""
 
-#: includes/admin.php:2212 includes/network.php:233
+#: includes/admin.php:2217 includes/network.php:233
 msgid "Save settings"
 msgstr ""
 
-#: includes/admin.php:2216
+#: includes/admin.php:2221
 msgid "Short links for existing content"
 msgstr ""
 
-#: includes/admin.php:2216
+#: includes/admin.php:2221
 msgid "One click gives every published item without a short link one – with the kind chosen above."
 msgstr ""
 
-#: includes/admin.php:2220
+#: includes/admin.php:2225
 msgid "Content type"
 msgstr ""
 
-#: includes/admin.php:2226
+#: includes/admin.php:2231
 msgid "Create short links"
 msgstr ""
 
-#: includes/admin.php:2230
+#: includes/admin.php:2235
 msgid "One short link per line: short address ; target ; title – separated by semicolons or tabs. Targets on this site are recognised as posts and pages. Imported links also get the short form without prefix, so existing short links like example.com/abc keep working."
 msgstr ""
 
@@ -1837,41 +1841,41 @@ msgstr ""
 msgid "Answers with %1$d instead of %2$d – maybe a cache or another plugin is in the way."
 msgstr ""
 
-#: includes/core.php:801
+#: includes/core.php:855
 msgid "Newsletter"
 msgstr ""
 
 #. translators: E-mail share option
-#: includes/core.php:802 includes/social.php:145
+#: includes/core.php:856 includes/social.php:150
 msgid "E-mail"
 msgstr ""
 
-#: includes/core.php:803
+#: includes/core.php:857
 msgid "Print"
 msgstr ""
 
 #. translators: %s: what already uses the address, e.g. the title of a page
-#: includes/core.php:1639 includes/rest.php:403
+#: includes/core.php:1722 includes/rest.php:403
 msgid "Active"
 msgstr ""
 
-#: includes/core.php:1644 includes/rest.php:429
+#: includes/core.php:1727 includes/rest.php:429
 msgid "Temporarily unreachable"
 msgstr ""
 
-#: includes/core.php:1645 includes/rest.php:430
+#: includes/core.php:1728 includes/rest.php:430
 msgid "Permanently unreachable"
 msgstr ""
 
-#: includes/core.php:1685
+#: includes/core.php:1768
 msgid "This address belongs to an invitation link and cannot be handed over."
 msgstr ""
 
-#: includes/core.php:1689
+#: includes/core.php:1772
 msgid "This address belongs to a Nextcloud share and follows it – change it in Nextcloud."
 msgstr ""
 
-#: includes/core.php:1693
+#: includes/core.php:1776
 msgid "This is already an address of this short link."
 msgstr ""
 
@@ -2147,7 +2151,7 @@ msgstr ""
 msgid "Saved together with the content, or right away with the button."
 msgstr ""
 
-#: includes/rest.php:421 includes/store.php:866
+#: includes/rest.php:421 includes/store.php:876
 msgid "The short link could not be saved."
 msgstr ""
 
@@ -2173,71 +2177,75 @@ msgstr[1] ""
 msgid "Visits per day"
 msgstr ""
 
-#: includes/store.php:723
+#: includes/store.php:729
 msgid "Use letters, digits and dashes only."
 msgstr ""
 
-#: includes/store.php:732
+#: includes/store.php:738
 msgid "This is the address of the link-in-bio page."
 msgstr ""
 
-#: includes/store.php:741
+#: includes/store.php:747
 msgid "This short address was used before and is retired."
 msgstr ""
 
-#: includes/store.php:741 includes/store.php:797 includes/store.php:822
+#: includes/store.php:747 includes/store.php:803 includes/store.php:832
 msgid "This short address is already taken."
 msgstr ""
 
-#: includes/store.php:760
+#: includes/store.php:766
 msgid "a reserved word"
 msgstr ""
 
 #. translators: %s: title of a short link
-#: includes/store.php:765 includes/store.php:770 includes/store.php:1574
+#: includes/store.php:771 includes/store.php:776 includes/store.php:1584
 #, php-format
 msgid "“%s”"
 msgstr ""
 
-#: includes/store.php:792
+#: includes/store.php:798
 msgid "The short address is not valid."
 msgstr ""
 
-#: includes/store.php:803
+#: includes/store.php:809
 msgid "The QR short address is already taken."
 msgstr ""
 
-#: includes/store.php:807
+#: includes/store.php:813
 msgid "Please choose a target – a post, a page or a URL."
 msgstr ""
 
-#: includes/store.php:810 includes/store.php:1054
+#: includes/store.php:816 includes/store.php:1064
 msgid "A short link cannot lead to itself."
 msgstr ""
 
-#: includes/store.php:1032
+#: includes/store.php:820
+msgid "This content is not public and cannot be the target of a short link."
+msgstr ""
+
+#: includes/store.php:1042
 msgid "Handed over for a while"
 msgstr ""
 
-#: includes/store.php:1048
+#: includes/store.php:1058
 msgid "Please choose until when the change should last."
 msgstr ""
 
-#: includes/store.php:1570
+#: includes/store.php:1580
 msgid "(deleted short link)"
 msgstr ""
 
 #. translators: 1: title of the short link, 2: its short address
-#: includes/store.php:1576
+#: includes/store.php:1586
 #, php-format
 msgid "Short link %1$s (/%2$s)"
 msgstr ""
 
-#: includes/store.php:1582
+#: includes/store.php:1592
 msgid "(deleted content)"
 msgstr ""
 
-#: includes/store.php:1585
+#: includes/store.php:1595
 msgid "(no title)"
 msgstr ""
 

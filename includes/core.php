@@ -671,6 +671,60 @@ function target_permalink( \WP_Post $post ) {
 }
 
 /**
+ * Whether the content of a post may be shown through a short link: its type is public
+ * (viewable). A type that is not registered here – a podcast type on the short domain – is
+ * accepted when its address was remembered while the type was known.
+ *
+ * @param \WP_Post|null $post Post.
+ * @return bool
+ */
+function post_servable( $post ) {
+	if ( ! $post ) {
+		return false;
+	}
+	if ( post_type_exists( $post->post_type ) ) {
+		return is_post_type_viewable( $post->post_type );
+	}
+	return '' !== (string) get_post_meta( $post->ID, PERMALINK_META, true );
+}
+
+/**
+ * Every target a link can lead to: the main target, the fallback, rules and variants.
+ *
+ * @param array $data Link data (form data or a stored link).
+ * @return string[]
+ */
+function all_targets( array $data ) {
+	$out = array( clean_target( $data['target'] ?? '' ), clean_target( $data['fallback'] ?? '' ) );
+	foreach ( (array) ( $data['rules'] ?? array() ) as $r ) {
+		$out[] = clean_target( is_array( $r ) ? ( $r['target'] ?? '' ) : '' );
+	}
+	foreach ( (array) ( $data['meta']['variants'] ?? array() ) as $v ) {
+		$out[] = clean_target( is_array( $v ) ? ( $v['target'] ?? '' ) : '' );
+	}
+	return array_values( array_unique( array_filter( $out ) ) );
+}
+
+/**
+ * Targets outside the site (an address, not content or another short link) that a change
+ * adds to a link. Editors may not point a link on a further short domain to such an address:
+ * further domains are a decision for the administrators.
+ *
+ * @param array      $data New link data.
+ * @param array|null $old  The stored link, null for a new one.
+ * @return string[]
+ */
+function added_external_targets( array $data, $old ) {
+	$known = $old ? all_targets( $old ) : array();
+	return array_values(
+		array_filter(
+			all_targets( $data ),
+			fn( $t ) => ! in_array( $t, $known, true ) && 'home' !== $t && 1 !== preg_match( '/^(post|link):\d+$/', $t )
+		)
+	);
+}
+
+/**
  * Cleans a target: "post:123" for content of this site, "link:45" for another short link,
  * "home" for the home page, otherwise an http(s) URL.
  *
@@ -1365,6 +1419,35 @@ function link_state( array $link, $now, $gone_days = 30 ) {
 function is_bot( $ua ) {
 	$ua = (string) $ua;
 	return '' === trim( $ua ) || 1 === preg_match( '/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|skype|curl|wget|python|httpclient|okhttp|go-http|java\/|headless|lighthouse|monitor|pingdom|uptime|validator|scan/i', $ua );
+}
+
+/**
+ * Whether a request is one that is never counted as a visit: not a plain GET, a robot,
+ * a browser prefetching the page.
+ *
+ * @param string $method  Request method.
+ * @param string $ua      User agent.
+ * @param string $purpose The Sec-Purpose, Purpose, X-Moz and X-Purpose headers, joined.
+ * @return bool
+ */
+function uncounted_request( $method, $ua, $purpose = '' ) {
+	$method = '' !== (string) $method ? strtoupper( (string) $method ) : 'GET';
+	return 'GET' !== $method || is_bot( $ua ) || false !== stripos( (string) $purpose, 'prefetch' );
+}
+
+/**
+ * Whether the target of a link must be withheld from this request. A link with a click
+ * limit only hands its target to a visit that is counted – otherwise a HEAD request, a
+ * robot or a prefetch could read the address of a one-time invitation without using it up.
+ *
+ * @param array  $link    Link.
+ * @param string $method  Request method.
+ * @param string $ua      User agent.
+ * @param string $purpose Purpose headers, joined.
+ * @return bool
+ */
+function withhold_target( array $link, $method, $ua, $purpose = '' ) {
+	return ! empty( $link['max_clicks'] ) && uncounted_request( $method, $ua, $purpose );
 }
 
 /**

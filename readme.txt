@@ -4,7 +4,7 @@ Tags: short links, url shortener, qr code, redirect, statistics
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.7.0
+Stable tag: 0.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,14 @@ No. Clean Short Links works completely on its own. Only when the plugin Clean Mo
 Visits are only added up per day – no IP addresses, cookies or user IDs are stored. Only the host of a referring page is kept, never the full address.
 
 == Changelog ==
+
+= 0.7.1 =
+* Security: a link with a click limit (for example a one-time invitation) no longer hands its target to requests that are not counted – HEAD requests, robots, prefetching. Preview robots still get the title and image, but nothing that leads to the target.
+* Security: the route cache of a short domain is shared by the whole network, so changes on one site take effect on the short domain at once with a persistent object cache.
+* Security: a short link can only lead to content that is public; content of internal post types is no longer a target and no longer shown in previews.
+* Security: the language switch does not look into deleted, archived or spam sites and finds sites in a sub-directory by their path.
+* Security: editors cannot add an address outside the site as target to a link on a further short domain; that stays with the administrators.
+* New sites start with "pass parameters on to the target" switched off; existing sites keep their setting.
 
 = 0.7.0 =
 * Visitors whose browser prefers another language go to the published translation of the target, when the target site uses Clean Translations – also from a separate short domain in the network. Without a translation, and for search engines, nothing changes. A language prefix in the short address (/en/abc) works as well. Such redirects are never permanent (302) and send "Vary: Accept-Language".

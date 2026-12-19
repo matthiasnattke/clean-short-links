@@ -1735,6 +1735,11 @@ add_action(
 		if ( ! current_user_can( 'manage_options' ) ) {
 			$data['meta']['hosts'] = $old ? $old['meta']['hosts'] : array();
 		}
+		// ... and so is sending a link on such a domain to an address outside the site.
+		if ( ! current_user_can( 'manage_options' ) && ! empty( $data['meta']['hosts'] ) && added_external_targets( $data, $old ) ) {
+			wp_safe_redirect( admin_page_url( 'edit', array_filter( array( 'id' => $id, 'csl-error' => __( 'A link on a further domain can only lead to content of this site or to another short link. Addresses elsewhere are set by the administrators.', 'clean-short-links' ) ) ) ) );
+			exit;
+		}
 		if ( $old ) {
 			// The state of the last calendar import is not part of the form.
 			foreach ( array( 'ical_at', 'ical_error', 'ical_count' ) as $key ) {

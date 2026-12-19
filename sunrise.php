@@ -30,6 +30,11 @@ if ( defined( 'CLEAN_SHORT_LINKS_SUNRISE' ) ) {
 
 define( 'CLEAN_SHORT_LINKS_SUNRISE', true );
 
+// The routes and the list of alias hosts belong to the whole network, not to one site.
+if ( function_exists( 'wp_cache_add_global_groups' ) ) {
+	wp_cache_add_global_groups( array( 'clean_short_links_routes' ) );
+}
+
 add_filter(
 	'pre_get_site_by_path',
 	function ( $site, $domain ) {
@@ -38,13 +43,13 @@ add_filter(
 		}
 		global $wpdb;
 		// One small, cached query: the list is written by the network settings of the plugin.
-		$data = wp_cache_get( 'alias_hosts', 'clean_short_links' );
+		$data = wp_cache_get( 'alias_hosts', 'clean_short_links_routes' );
 		if ( false === $data ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Runs before the network is loaded, get_site_option() is not available yet.
 			$raw  = $wpdb->get_var( $wpdb->prepare( 'SELECT meta_value FROM %i WHERE meta_key = %s LIMIT 1', $wpdb->sitemeta, 'clean_short_links_alias_hosts' ) );
 			$data = $raw ? maybe_unserialize( $raw ) : array();
 			$data = is_array( $data ) ? $data : array();
-			wp_cache_set( 'alias_hosts', $data, 'clean_short_links', 300 );
+			wp_cache_set( 'alias_hosts', $data, 'clean_short_links_routes', 300 );
 		}
 		$domain = strtolower( (string) $domain );
 		if ( empty( $data['hosts'] ) || ! in_array( $domain, (array) $data['hosts'], true ) ) {
