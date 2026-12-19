@@ -4,7 +4,7 @@ Tags: short links, url shortener, qr code, redirect, statistics
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.6.1
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,8 +116,9 @@ Visits are only added up per day – no IP addresses, cookies or user IDs are st
 
 == Changelog ==
 
-= 0.6.1 =
-* …
+= 0.7.0 =
+* Visitors whose browser prefers another language go to the published translation of the target, when the target site uses Clean Translations – also from a separate short domain in the network. Without a translation, and for search engines, nothing changes. A language prefix in the short address (/en/abc) works as well. Such redirects are never permanent (302) and send "Vary: Accept-Language".
+* The pages of a short domain answer to a language prefix: /en/ is the English home page, /en/abc an unknown short link explained in English.
 
 = 0.6.1 =
 * A lent address no longer leads to a link whose target the link check found unreachable – it goes the same way as that link's own visitors: to its fallback, otherwise "try again later".

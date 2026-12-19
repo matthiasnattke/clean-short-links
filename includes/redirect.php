@@ -153,7 +153,9 @@ function handle_alias( $host ) {
 	// A short domain says in a few words what it is – on its home page, and instead of an
 	// unknown short address.
 	if ( '' === $home && ! defined( 'CLEAN_SHORT_LINKS_ALIAS' ) && is_short_site() ) {
-		render_short_home( '' === trim( request_path(), '/' ) ? 200 : 404 );
+		// The home page also answers with a language prefix only: /en/ is the English home page.
+		$rest = path_language( request_path(), array_keys( short_page_texts() ) )[1];
+		render_short_home( '' === trim( $rest, '/' ) ? 200 : 404 );
 	}
 	$home = '' === $home ? network_home_url( '/' ) : ( '/' === $home[0] ? network_home_url( $home ) : $home );
 	nocache_headers();
@@ -204,6 +206,9 @@ function render_short_home( $status, $known = false ) {
 	$site = strtolower( substr( (string) get_locale(), 0, 2 ) );
 	$site = isset( $all[ $site ] ) ? $site : 'en';
 	$lang = pick_language( isset( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ) : '', array_keys( $all ), $site );
+	// A language prefix in the address (/en/, /en/abc) wins over the browser.
+	$asked = path_language( request_path(), array_keys( $all ) )[0];
+	$lang  = '' !== $asked ? $asked : $lang;
 	$t    = array_merge( $all['en'], $all[ $lang ] );
 	$status = (int) $status;
 	$host   = preg_replace( '#^https?://|/$#', '', home_url( '/' ) );
@@ -631,10 +636,18 @@ function handle( array $found, $source, $slug = '', $fast = false ) {
 			}
 		}
 	}
+	// Visitors who prefer another language go to the published translation of the target.
+	$accept    = isset( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ) : '';
+	$localized = localized_url( $result['url'], (string) $result['target'], request_path(), $accept );
+	header( 'Vary: Accept-Language', false );
+	$by_lang = $localized !== $result['url'];
+	if ( $by_lang ) {
+		$result['url'] = $localized;
+	}
 	$url = final_url( $result['url'], $link, $source, $channel );
 	// "Wallet card first on Apple devices": the card page with a Continue link instead of the redirect.
 	maybe_wallet_first( $link, (string) $kind, (string) $slug, (int) $source, $channel, $result, $url, $used );
-	go_to( $url, $link, $source, $used, $channel, 'default' === $result['state'] && permanent_allowed( $link ) ? 301 : 302, true );
+	go_to( $url, $link, $source, $used, $channel, ! $by_lang && 'default' === $result['state'] && permanent_allowed( $link ) ? 301 : 302, true );
 	return 0;
 }
 
